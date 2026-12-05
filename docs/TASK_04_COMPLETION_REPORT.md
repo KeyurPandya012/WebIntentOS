@@ -123,6 +123,11 @@ Recognized demo-reset guards and reproducible fixtures remain tested. Practice o
 | Root: `backend/.venv/Scripts/python.exe -m alembic -c backend/alembic.ini check` | No new upgrade operations; remains 0002_engine |
 | Root: `.\scripts\seed.ps1 -ValidateOnly` | Counts/hash/integrity passed |
 | Root: `backend/.venv/Scripts/python.exe -m pip check` | No broken requirements |
+| Root: `backend/.venv/Scripts/python.exe -m pytest backend/tests/test_hardening.py -q --basetemp=.tmp/task04-evidence --tb=short -o junit_family=xunit1 --junitxml=.tmp/task04-integrity-results.xml` | 70 passed, 0 failed/skipped, 39.56s; richer before/after evidence |
+| frontend: `npm run smoke -- e2e/reliability.spec.ts` | Two passed, 0 failed/skipped, 28.9s; final genuine captures and exact assignee/version assertion |
+| Root: `backend/.venv/Scripts/python.exe backend/tests/export_security_evidence.py` | Validated/exported 199 full-suite outcomes, 70 integrity cases and scans |
+| Root: `backend/.venv/Scripts/python.exe scripts/audit_secrets.py` | Git-tracked/new files and built bundle passed pattern and actual server-secret checks; no values printed |
+| Root: `.\scripts\backend.ps1`, `.\scripts\frontend.ps1` | Native startup passed; `/health`, `/ready`, frontend all HTTP 200; left running locally |
 
 Two upstream test-only deprecation warnings remain (Starlette HTTPX/TestClient and AnyIO BlockingPortal). No failures are hidden/skipped. Final evidence capture reruns the 70 hardening cases with richer before/after properties and the two reliability browser cases; these are repeated checks, not extra tests added to the total. All 127 baseline tests are preserved; 95 backend, seven React and two browser cases were added, total **231**.
 
@@ -161,7 +166,7 @@ Focused source changes in backend actions/handlers, workflow API, settings/reque
 
 ## 24. Git checkpoint and working tree status
 
-Based on `e98ed24`. Task 04 source, tests, docs and evidence are recorded in a local implementation checkpoint; a final report-only checkpoint records that identifier after verification. The handoff working tree is checked after committing. Ignored runtime config/data, environments, package caches, build/test outputs and temporary fixture databases are excluded. No remote push, public deploy or submission occurred.
+Based on `e98ed24`. Implementation checkpoint **`dc21a4a`**, `fix: harden Task 04 approval integrity and workflow reliability`, contains 41 changed/new files, core fixes, tests, docs and genuine evidence. The working tree was clean after that commit and Git metadata refresh. The final verification checkpoint records this identifier, exact evidence commands and the reproducible local secret-audit utility. Ignored runtime config/data, environments, package caches, build/test outputs and temporary fixture databases are excluded. No remote push, public deploy or submission occurred.
 
 ## 25. Recommendation for Task 05
 
