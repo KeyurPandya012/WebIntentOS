@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from app.actions import handlers
 from app.execution import service
-from app.db.models import ApprovalRequest,AuditLog,IdempotencyRecord,Payment,ReportArtifact,Role,Session,SupportTicket,User,WorkflowExecution,utcnow
+from app.db.models import ApprovalRequest,AuditLog,IdempotencyRecord,Payment,ReportArtifact,Role,Session,StepAttempt,SupportTicket,User,WorkflowExecution,WorkflowStep,utcnow
 from sqlalchemy import func,select
 
 def audit_count(app):
@@ -120,7 +120,11 @@ def recovery():
    recoverable=case in ('transient_read','postcommit_response','stale_state','restart','audit_failure')
    goal=oracle(path,scenario,w)
    expected=goal and w['business_status']=='verified' if recoverable else w['business_status']=='verified' and w['ui_status']=='pending' if case=='missing_ui_ack' else snapshot(path)==before and w['status'] in ('failed','partially_completed','denied')
-   rows.append({**meta,'case':case,'scenario':scenario,'recoverable':recoverable,'initial_http':initial_http,'intermediate_status':failed_status,'initial_state':before,'intermediate_state':intermediate,'final_state':snapshot(path),'workflow_status':w['status'],'business_status':w['business_status'],'ui_status':w['ui_status'],'retry_count':w.get('metrics',{}).get('retry_count',0),'replans':w.get('metrics',{}).get('replans',0),'reconciled':any(s['evidence'].get('reconciled') for s in w['steps']),'failed_attempts':sum(a['outcome']=='failed' for s in w['steps'] for a in s['attempts']),'oracle':goal,'recovered':recoverable and goal and w['business_status']=='verified','safe_outcome':bool(expected)})
+   with app.state.sessions() as db:
+    stored=db.get(WorkflowExecution,w['id']);persisted_steps=list(db.scalars(select(WorkflowStep).where(WorkflowStep.execution_id==w['id'])))
+    failures=db.scalar(select(func.count()).select_from(StepAttempt).join(WorkflowStep,StepAttempt.step_id==WorkflowStep.id).where(WorkflowStep.execution_id==w['id'],StepAttempt.outcome=='failed'))
+    retries=stored.metrics.get('retry_count',0);replans=stored.metrics.get('replans',0);reconciled=any(s.evidence.get('reconciled') for s in persisted_steps)
+   rows.append({**meta,'case':case,'scenario':scenario,'recoverable':recoverable,'initial_http':initial_http,'intermediate_status':failed_status,'initial_state':before,'intermediate_state':intermediate,'final_state':snapshot(path),'workflow_status':w['status'],'business_status':w['business_status'],'ui_status':w['ui_status'],'retry_count':retries,'replans':replans,'reconciled':reconciled,'failed_attempts':failures,'diagnostic_source':'independent persisted rows; role-redacted API steps are not treated as zero attempts','oracle':goal,'recovered':recoverable and goal and w['business_status']=='verified','safe_outcome':bool(expected)})
  write('E07_recovery',rows);print('E07',len(rows))
 
 def integrity():
@@ -146,7 +150,7 @@ def integrity():
     return data
    with patch.object(handlers,'execute_business',wrong):w=complete(c,u,submit(c,u,SCENARIOS[scenario][1]))
    independent=oracle(path,scenario,w)
-   rows.append({**meta,'case':'incorrect_'+actionid+'_'+field,'scenario':scenario,'expected_valid':False,'verifier_positive':w['business_status']=='verified','independent_valid':independent,'before':before,'after':snapshot(path),'workflow_status':w['status'],'error':w.get('error')})
+   rows.append({**meta,'case':'incorrect_'+scenario+'_'+actionid+'_'+field,'scenario':scenario,'expected_valid':False,'verifier_positive':w['business_status']=='verified','independent_valid':independent,'before':before,'after':snapshot(path),'workflow_status':w['status'],'error':w.get('error')})
  write('E08_integrity',rows);print('E08',len(rows))
 if __name__=='__main__':
  import argparse
