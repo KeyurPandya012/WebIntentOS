@@ -56,7 +56,8 @@ def history(page:int=Query(1,ge=1),page_size:int=Query(20,ge=1,le=100),status:st
     items=[]
     for r in db.scalars(query.order_by(WorkflowExecution.created_at.desc()).offset((page-1)*page_size).limit(page_size)):
         original=db.get(IntentRequest,r.intent_id) if r.intent_id else None
-        items.append({'id':r.id,'goal':r.intent['goal'],'objective':original.objective if original else '', 'actor':actor.user.name,'mode':original.source if original and original.source=='manual' else 'intent','status':r.status,'business_status':r.business_status,'ui_status':r.ui_status,'created_at':r.created_at.isoformat(),'metrics':r.metrics,'step_count':len(r.plan.get('steps',[]))})
+        visible=current_history_scope(db,actor,r)
+        items.append({'id':r.id,'goal':r.intent['goal'],'objective':original.objective if original and visible else 'Restricted objective', 'actor':actor.user.name,'mode':original.source if original and original.source=='manual' else 'intent','status':r.status,'business_status':r.business_status,'ui_status':r.ui_status,'created_at':r.created_at.isoformat(),'metrics':r.metrics,'step_count':len(r.plan.get('steps',[]))})
     return {'items':items,'total':count,'page':page,'page_size':page_size}
 
 
@@ -77,10 +78,10 @@ def decide(approval_id:str,body:DecisionInput,request:Request,actor=Depends(requ
     execution=service.own(db,actor,approval.execution_id);step=db.get(WorkflowStep,approval.step_id)
     if approval.status!='pending': raise HTTPException(409,'Approval already decided or consumed')
     if not allowed(actor.role.code,'payments.refund'): raise HTTPException(403,'Permission revoked')
-    payment=db.get(Payment,approval.resource_id)
+    payment=db.get(Payment,step.args.get('parameters',{}).get('payment_id')) if step else None
     if approval.expires_at<=utcnow():
         approval.status='expired';execution.status='cancelled';service.audit(db,actor,execution,'approval.expired','expired',request.state.correlation_id,step);db.commit();raise HTTPException(409,'Approval expired')
-    if approval.digest!=service.approval_digest(execution,step) or approval.plan_revision!=execution.plan_revision or payment.version!=approval.resource_version:
+    if not service.approval_matches(approval,actor,execution,step,payment):
         approval.status='invalidated';db.commit();raise HTTPException(409,'Approval parameters, revision or resource changed')
     approval.status='approved' if body.decision=='approve' else 'rejected';approval.decided_at=utcnow()
     execution.metrics={**execution.metrics,'human_confirmation_wait_ms':(approval.decided_at-approval.created_at).total_seconds()*1000}
@@ -97,6 +98,7 @@ def acknowledge(execution_id:str,body:AckInput,request:Request,actor=Depends(req
     if effect['route']!=body.route or effect['artifact_id']!=body.artifact_id or row.business_status!='verified': raise HTTPException(409,'Acknowledgment does not match the issued view')
     if row.status in {'cancelled','failed','partially_completed','denied'}: raise HTTPException(409,'Workflow cannot be acknowledged')
     if service.view(db,actor,execution_id)['status']=='denied': raise HTTPException(403,'Presentation permission revoked')
+    if row.ui_status=='acknowledged': return service.view(db,actor,execution_id)
     row.ui_status='acknowledged';row.status='succeeded';service.audit(db,actor,row,'ui.ack','succeeded',request.state.correlation_id,step,{'presentation_only':True});db.commit()
     return service.view(db,actor,execution_id)
 
@@ -107,7 +109,21 @@ def audit_history(page:int=Query(1,ge=1),page_size:int=Query(20,ge=1,le=100),exe
     if execution_id:
         service.view(db,actor,execution_id);query=query.where(AuditLog.execution_id==execution_id)
     total=db.scalar(select(func.count()).select_from(query.subquery()))
-    return {'items':[{'id':r.id,'actor':actor.user.name,'execution_id':r.execution_id,'step_id':r.step_id,'action':r.action,'outcome':r.outcome,'correlation_id':r.correlation_id,'created_at':r.created_at.isoformat(),'evidence':r.evidence,'reason':r.detail} for r in db.scalars(query.order_by(AuditLog.created_at.desc()).offset((page-1)*page_size).limit(page_size))],'total':total}
+    items=[]
+    for r in db.scalars(query.order_by(AuditLog.created_at.desc()).offset((page-1)*page_size).limit(page_size)):
+        visible=not r.execution_id or current_history_scope(db,actor,db.get(WorkflowExecution,r.execution_id))
+        items.append({'id':r.id,'actor':actor.user.name,'execution_id':r.execution_id,'step_id':r.step_id,'action':r.action,'outcome':r.outcome,'correlation_id':r.correlation_id,'created_at':r.created_at.isoformat(),'evidence':r.evidence if visible else None,'reason':r.detail if visible else 'Current scope does not permit event details'})
+    return {'items':items,'total':total}
+
+
+def current_history_scope(db,actor,execution):
+    if not execution or execution.actor_id!=actor.user.id:return False
+    intent=Intent.model_validate(execution.intent)
+    if intent.goal not in GOAL_PERMISSION:return True
+    if not allowed(actor.role.code,GOAL_PERMISSION[intent.goal]):return False
+    try:handlers.resource_scope(db,actor,intent.parameters)
+    except HTTPException:return False
+    return True
 
 
 def artifact_access(db,actor,artifact_id):

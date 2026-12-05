@@ -6,3 +6,4 @@
 
 /* Prevent empty viewport-height space below an expanded Studio. */
 .main-content{min-height:0}.graph-segment{flex:0 0 auto;min-width:0}.muted,.data-note,.panel-heading p,.command-context,.stat-card small,th{color:#5d718d}.graph-node small,.graph-node-top,.engine-steps small{color:#536d8e}
+.trust-panel{margin:18px 0;border:1px solid #dce5f3;border-radius:10px;background:#f8faff;padding:18px}.trust-panel>p{font-size:12px;color:#52627c}.trust-panel dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}.trust-panel dl>div{border-top:1px solid #e0e7f2;padding-top:10px}.trust-panel dt{font-size:12px;font-weight:650;margin-bottom:6px}.trust-panel dd{margin:0}.trust-panel small{display:block;color:#52627c;font-size:11px;margin-top:6px;line-height:1.5}@media(max-width:700px){.trust-panel dl{grid-template-columns:1fr}}

@@ -2,7 +2,7 @@
 
 **From User Intent to Verified Action** · SpectoV National Hackathon 2026 · SNH-WD-05
 
-A runnable intent-native operations workspace using React/TypeScript, Vite, FastAPI, SQLAlchemy and SQLite. Task 02 adds deterministic offline interpretation, scoped clarification, genuine Dijkstra planning, verified registered actions, persistent history, ticket assignment, bounded net receipts reports/CSV and confirmed simulation refunds. No trained language model or external provider is used.
+A runnable intent-native operations workspace using React/TypeScript, Vite, FastAPI, SQLAlchemy and SQLite, hardened through Task 04. Task 02 adds deterministic offline interpretation, scoped clarification, genuine Dijkstra planning, verified registered actions, persistent history, ticket assignment, bounded net receipts reports/CSV and confirmed simulation refunds. No trained language model or external provider is used.
 
 ![Database-backed dashboard](docs/screenshots/dashboard.png)
 
@@ -100,7 +100,7 @@ API login requires JSON email/password and `Origin: http://localhost:5173`. Pres
 
 [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/SYSTEM_ARCHITECTURE.md) · [Data baseline](docs/DATA_MODEL.md) · [Security](docs/SECURITY_DESIGN.md) · [Scenarios](docs/DEMO_SCENARIOS.md) · [Task 01 decisions](docs/TASK_01_ARCHITECTURE_NOTES.md) · [AI disclosure](docs/AI_USE_DISCLOSURE.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Compliance](docs/HACKATHON_COMPLIANCE.md).
 
-Task 03 is complete for review. No remote, deployment or submission exists. Task 04 has not started and requires subsequent authorization. See the [Task 03 completion report](docs/TASK_03_COMPLETION_REPORT.md) and [screenshot index](docs/TASK_03_SCREENSHOT_INDEX.md).
+Task 04 is complete for review. No remote, deployment or submission exists. Task 05 has not started and requires subsequent authorization. See the [Task 04 report](docs/TASK_04_COMPLETION_REPORT.md). See the [Task 03 completion report](docs/TASK_03_COMPLETION_REPORT.md) and [screenshot index](docs/TASK_03_SCREENSHOT_INDEX.md).
 
 ## Using the intent engine
 
@@ -134,3 +134,19 @@ Manual controls provide product selection/comparison, payment investigation, tic
 The Interaction comparison page starts an opt-in, memory-only practice trial. It counts completed text-field changes, selections, labeled clicks, submissions, clarification responses and confirmations. Submit-button clicks are represented by one submission; raw keystrokes, field values, passwords and actor identity are excluded. Trial start/end are markers, excluded from interaction totals. Finish records the operator's declared outcome and freezes collection. Reload/sign-out clears the trial; export saves only observed event types, control labels and elapsed times. Workflow timings are separate system measurements. Controlled human trials and efficiency claims remain Task 05 work.
 
 Task 03 verification: 104 backend tests, 15 React tests and 8 browser tests passed; TypeScript/production build passed. Browser journeys cover all ten canonical scenarios using isolated data. Native startup and owner-data integrity checks are recorded in the completion report. No new dependencies were installed. Limits include bounded offline grammar, sequential synchronous execution, owner-only history, capped result sets and accessibility checks without a WCAG certification.
+
+## Task 04 hardening and production-oriented configuration
+
+Task 04 adds complete approval-field binding, strict result identity/value verification, checksum checks on workflow/history/cache paths, current-permission history redaction, bounded streamed request bodies, production Host/origin validation, and an evidence-driven Trust and Reliability panel in Studio. Production documentation endpoints are disabled. The cookie/session, approval and dispatcher architecture remains unchanged. See [security validation](docs/SECURITY_VALIDATION.md), [42-requirement matrix](docs/REQUIREMENT_VERIFICATION_MATRIX.md) and [failure matrix](docs/FAILURE_RECOVERY_MATRIX.md).
+
+The optional same-origin strategy is implemented without public deployment:
+
+1. Run `npm run build` in frontend; production browser code uses `/api/v1`, including CSV downloads.
+2. Configure production environment using `.env.production.example` as a template: fresh secret, exact HTTPS origin, Secure cookies, absolute persistent SQLite path and `SERVE_FRONTEND=true`.
+3. Apply Alembic migrations explicitly to that deployment database. Serve the API/build behind a trusted TLS reverse proxy preserving the configured Host. Restrict database/directory permissions and provide backups separately.
+
+The built app and authentication/header/static configuration are tested locally; no public proxy/TLS deployment is claimed. SQLite write decisions use BEGIN IMMEDIATE and a 10-second busy timeout; this is single-node evidence. Process-local login throttling, cooperative deadlines, hashless dependency pins, owner-only audit and incomplete accessibility certification remain limitations. Full production readiness is not claimed.
+
+A lost response after a committed write is recovered through persisted idempotency/step/artifact evidence on explicit authenticated resume. A lost browser acknowledgment leaves business verification intact and presentation pending; reopen history and use Open result view. Do not create a new financial request to repair presentation. The Trust panel reports only available persisted evidence; historical executions without new metadata show Evidence unavailable.
+
+Formal controlled trials, latency percentiles and held-out interpretation accuracy remain Task 05. The event collector excludes passwords even inside instrumented forms, freezes completed/failed/denied trials, and distinguishes observed interaction time from workflow system timing. No held-out corpus was opened or tuned. Task 04 ends at review; Task 05 is not authorized by this implementation.

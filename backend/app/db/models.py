@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, declared_attr, mapped_column
 from sqlalchemy.types import TypeDecorator
 
@@ -268,3 +268,10 @@ class ReportArtifact(Record, Base):
     data: Mapped[dict] = mapped_column(JSON)
     checksum: Mapped[str] = mapped_column(String(64))
     csv_content: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+# Application ORM audit records are append-only. Recognized fixture reset uses
+# explicit bulk SQL under its separate development/test guard, not these paths.
+@event.listens_for(AuditLog, 'before_update')
+@event.listens_for(AuditLog, 'before_delete')
+def reject_audit_mutation(mapper, connection, target):
+    raise ValueError('Audit events are append-only')

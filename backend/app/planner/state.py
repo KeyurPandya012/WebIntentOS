@@ -17,7 +17,11 @@ def initial_state(db,actor,intent,context):
         if (artifact and artifact.owner_id==actor.user.id and artifact.kind in ('products.search','products.compare')
             and set(context.selected_ids)==set(intent.parameters.product_ids)
             and set(artifact.filters.get('product_ids',[]))==set(intent.parameters.product_ids)
-            and artifact.data.get('versions')==snapshot): facts.add('products_loaded')
+            and artifact.data.get('versions')==snapshot):
+            from app.actions import handlers
+            if artifact.checksum==handlers.checksum(artifact.data):
+                handlers.authorize_artifact(db,actor,artifact)
+                facts.add('products_loaded')
     if intent.goal=='compare_products' and not all(db.get(Product,i).active for i in intent.parameters.product_ids): facts.add('inactive_products')
     return State(route,frozenset(facts)),snapshot
 

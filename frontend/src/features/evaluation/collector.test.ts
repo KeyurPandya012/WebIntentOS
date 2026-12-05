@@ -9,3 +9,9 @@ it('counts completed interactions once and stores no field values or credentials
  document.querySelector('form')!.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));document.querySelector('input[type=password]')!.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('select')!.dispatchEvent(new Event('change',{bubbles:true}));
  endTrial('completed');const data=snapshot();document.querySelector('select')!.dispatchEvent(new Event('change',{bubbles:true}));endTrial('failed');expect(snapshot()).toEqual(data);expect(data?.interactions).toBe(3);expect(data?.events.map(e=>e.event)).toEqual(['task_start','text_entry','submit','filter_selection','task_end']);expect(JSON.stringify(data)).not.toContain('private-value');expect(JSON.stringify(data)).not.toContain('secret');cleanup();
 });
+
+it('excludes password entries inside instrumented forms and preserves failed trial outcomes',()=>{
+ document.body.innerHTML='<form data-collect="practice"><input type="password"><input data-collect="objective"></form>';
+ const cleanup=installCollector();startTrial('intent');document.querySelector('input[type=password]')!.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('[data-collect=objective]')!.dispatchEvent(new Event('change',{bubbles:true}));endTrial('denied');
+ expect(snapshot()?.interactions).toBe(1);expect(snapshot()?.outcome).toBe('denied');cleanup();
+});

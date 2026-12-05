@@ -24,7 +24,8 @@ Synthetic data is designed to be generated locally from seed v1, not imported fr
 | Task 01 | Codex assistance | Source, Alembic schema, synthetic seed, authentication/RBAC, scripts, tests and documentation | Actual results in TASK_01_COMPLETION_REPORT.md; owner/PM review pending |
 | Task 02 | Codex assistance | Offline parser/resolver, state-space planner, registry/dispatcher, workflow migration, verification/recovery, confirmation/idempotency, React integration, tests and genuine evidence | Actual results in TASK_02_COMPLETION_REPORT.md; PM review pending |
 | Task 03 | Codex assistance | Enterprise UI, shared manual workflows, Studio, instrumentation, tests and actual browser evidence | TASK_03_COMPLETION_REPORT.md; PM review pending |
-| Task 04–06 | To be recorded | Hardening, benchmarks, deployment and submission | Not started |
+| Task 04 | Codex assistance | Security/reliability fixes, adversarial/concurrent/restart/oracle tests, configuration, audit and genuine evidence | TASK_04_COMPLETION_REPORT.md; PM review pending |
+| Task 05–06 | To be recorded | Benchmarks, deployment and submission | Not started |
 
 Before submission, replace provisional dependency entries with actual inventory and retain this task-level provenance. Distinguish AI-assisted development from runtime AI features. Do not imply deterministic rules are a trained language model.
 
@@ -47,3 +48,9 @@ Codex assisted with implementation and tests. Task 02 screenshots are actual Pla
 Codex assisted with the enterprise shell, dashboard aggregations, business detail views/forms, shared manual-workflow adapter, command discovery, native CSS sequential workflow graph and step inspector, focus-managed dialogs, observed UI acknowledgments, interaction collector, tests and documentation. Existing Lucide icons and plain CSS were used; no UI component library, graph/chart package or dependency was added. Actual dependency inventory remains in DEPENDENCIES.md and the existing lockfiles.
 
 The 20 Task 03 screenshots are Playwright captures of the actual application on isolated synthetic fixtures. Browser database evidence is a read-only SQL check after real UI operations. Manual/intent write parity is independently tested from cloned identical fixtures. Retry injection exists only in the test server fixture; production does not intentionally fail exports. No raw interaction values or keystrokes are collected. No frozen held-out corpus was changed, runtime LLM connected, model downloaded, paid project API used, real payment processed, public deployment performed or entry submitted. Task 04 and later stages remain unstarted.
+
+## Actual Task 04 implementation
+
+Codex assisted with the authorization/binding/verification audit, reproduced adversarial regressions, focused source fixes, concurrency/rollback/restart tests, independent planner oracle tests, streamed-body and production configuration hardening, same-origin frontend support, Trust and Reliability panel, genuine browser evidence and documentation. No prior project source or frozen held-out utterances were used. Formal benchmarks were not performed.
+
+Public package advisory queries found issues in pinned Starlette and pydantic-settings; compatible fixes pin FastAPI 0.136.3, Starlette 1.3.1 and pydantic-settings 2.14.2. No other application package was added. pip-audit 2.10.1 was installed only in an ignored audit-tool environment; package names/versions were sent to advisory services, not credentials or repository contents. Actual scan findings and limitations are recorded in SECURITY_VALIDATION.md. Genuine Task 04 Playwright screenshots show pending presentation, recovered/acknowledged execution, retry evidence and denial. No AI-generated images, runtime LLM, paid project API, real financial service, public deployment, remote push or submission was used. Task 05 remains unstarted.

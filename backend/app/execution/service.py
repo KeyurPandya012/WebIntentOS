@@ -39,6 +39,10 @@ def own(db,actor,execution_id):
     return row
 
 
+def has_committed_write(db,execution_id):
+    return bool(db.scalar(select(IdempotencyRecord.id).join(WorkflowStep,IdempotencyRecord.step_id==WorkflowStep.id).where(WorkflowStep.execution_id==execution_id).limit(1)))
+
+
 def install_plan(db,actor,execution,intent,context):
     result=plan(db,actor,intent,context)
     execution.intent=intent.model_dump();execution.snapshot=result['snapshot'];execution.plan=result
@@ -73,7 +77,7 @@ def create_intent(db,actor,body,correlation,structured=None):
         execution.status='denied' if exc.status_code==403 else 'failed';execution.error=str(exc.detail);request.status=execution.status
     execution.metrics={**execution.metrics,'resolution_and_planning_ms':(time.perf_counter()-resolution_start)*1000}
     request.resolved=intent.model_dump();execution.intent=intent.model_dump()
-    audit(db,actor,execution,'intent.plan',execution.status,correlation,evidence={'source':'offline'})
+    audit(db,actor,execution,'intent.plan',execution.status,correlation,evidence={'source':intent.source})
     db.commit();return execution.id
 
 
@@ -121,7 +125,9 @@ def view(db,actor,execution_id):
         if not allowed(actor.role.code,GOAL_PERMISSION[intent.goal]):
             return {'id':execution.id,'status':'denied','error':'Current permission no longer permits this history','steps':[],'artifacts':[],'approvals':[],'metrics':{},'intent_id':execution.intent_id,'plan_revision':execution.plan_revision,'intent':{'goal':intent.goal},'plan':{},'business_status':execution.business_status,'ui_status':execution.ui_status}
         handlers.resource_scope(db,actor,intent.parameters)
-        for artifact in artifacts: handlers.authorize_artifact(db,actor,artifact)
+        for artifact in artifacts:
+            handlers.authorize_artifact(db,actor,artifact)
+            if artifact.checksum!=handlers.checksum(artifact.data): raise HTTPException(409,'Artifact checksum disagreement')
     return {'id':execution.id,'intent_id':execution.intent_id,'objective':request.objective if request else '', 'actor':actor.user.name,'interaction_mode':'manual' if request and request.source=='manual' else 'intent', 'intent':execution.intent,'status':execution.status,'business_status':execution.business_status,'ui_status':execution.ui_status,
             'plan_revision':execution.plan_revision,'plan':execution.plan,'metrics':execution.metrics,'error':execution.error,'clarification':request.clarification if request else {},
             'steps':[{'id':s.id,'action_id':s.action_id,'action_version':s.action_version,'revision':s.plan_revision,'cost':s.cost,'status':s.status,'duration_ms':s.duration_ms,'evidence':s.evidence,'output':s.output,'args':s.args,'permissions':list(REGISTRY[s.action_id].permissions),'preconditions':sorted(REGISTRY[s.action_id].requires),'modeled_effect':REGISTRY[s.action_id].provides,'sensitivity':REGISTRY[s.action_id].sensitivity,
@@ -138,6 +144,19 @@ def approval_digest(execution,step):
     return handlers.checksum({'actor':execution.actor_id,'execution':execution.id,'revision':execution.plan_revision,'action':step.action_id,'action_version':step.action_version,'parameters':step.args})
 
 
+def approval_matches(approval,actor,execution,step,resource):
+    """The persisted display and the dispatched operation must describe one effect."""
+    return bool(step and resource and step.execution_id==execution.id and
+        approval.actor_id==actor.user.id==execution.actor_id and
+        approval.execution_id==execution.id and approval.step_id==step.id and
+        approval.plan_revision==execution.plan_revision==step.plan_revision and
+        approval.action_id==step.action_id and approval.action_version==step.action_version==REGISTRY[step.action_id].version and
+        approval.digest==approval_digest(execution,step) and
+        approval.parameters==step.args.get('parameters')==execution.intent.get('parameters') and
+        approval.resource_id==resource.id and approval.resource_version==resource.version and
+        bool(approval.nonce))
+
+
 def dispatch(app,actor,execution_id,step_id,key=None):
     """The only handler entry point. BEGIN IMMEDIATE serializes SQLite write decisions."""
     start=time.perf_counter()
@@ -148,6 +167,8 @@ def dispatch(app,actor,execution_id,step_id,key=None):
         action=REGISTRY.get(step.action_id)
         if not action: raise HTTPException(422,'Unknown action')
         args=action.input_schema.model_validate(step.args);intent=Intent.model_validate(execution.intent)
+        from app.intent.resolver import GOAL_PERMISSION
+        if intent.goal not in GOAL_PERMISSION or not allowed(actor.role.code,GOAL_PERMISSION[intent.goal]): raise HTTPException(403,'Workflow permission revoked at execution')
         if args.parameters.model_dump()!=intent.parameters.model_dump(): raise HTTPException(409,'Plan arguments changed')
         if not eligible(action,intent,actor): raise HTTPException(403,'Permission denied at execution')
         handlers.resource_scope(db,actor,intent.parameters)
@@ -155,12 +176,12 @@ def dispatch(app,actor,execution_id,step_id,key=None):
         key=key or f'{execution.id}:{step.id}'
         existing=db.scalar(select(IdempotencyRecord).where(IdempotencyRecord.actor_id==actor.user.id,IdempotencyRecord.key==key))
         if existing:
-            if existing.action_id!=action.id or existing.digest!=request_digest: raise HTTPException(409,'Idempotency payload conflict')
+            if existing.step_id!=step.id or existing.action_id!=action.id or existing.digest!=request_digest: raise HTTPException(409,'Idempotency payload conflict')
         if existing or step.status=='verified':
             output=existing.result if existing else step.output
             if action.id not in ('ui.navigate','ui.present') and not step.evidence.get('fresh_read_verified'):
                 artifact=db.get(ReportArtifact,output['artifact_id'])
-                if not artifact or not handlers.verify_business(action,db,actor,intent,artifact.data): raise HTTPException(422,'verification_disagreement_during_reconciliation')
+                if not artifact or artifact.checksum!=handlers.checksum(artifact.data) or not handlers.verify_business(action,db,actor,intent,artifact.data): raise HTTPException(422,'verification_disagreement_during_reconciliation')
                 step.evidence={**step.evidence,'fresh_read_verified':True,'reconciled':True}
             if action.write and not existing:
                 db.add(IdempotencyRecord(actor_id=actor.user.id,key=key,action_id=action.id,digest=request_digest,step_id=step.id,result=output))
@@ -189,7 +210,7 @@ def dispatch(app,actor,execution_id,step_id,key=None):
             if approval.status!='approved':
                 if approval.status!='pending': raise HTTPException(409,'Approval is not usable')
                 execution.status='awaiting_confirmation';step.status='awaiting_confirmation';audit(db,actor,execution,action.id,'awaiting_confirmation',execution.correlation_id,step);db.commit();return {'awaiting_confirmation':True}
-            if (approval.actor_id!=actor.user.id or approval.digest!=approval_digest(execution,step) or approval.plan_revision!=execution.plan_revision or approval.resource_version!=resource.version or approval.action_version!=action.version or approval.resource_id!=resource.id): raise HTTPException(409,'Approval binding changed')
+            if not approval_matches(approval,actor,execution,step,resource): raise HTTPException(409,'Approval binding changed')
             approval.status='consumed'
         step.status='running';execution.status='running'
         attempt_number=1+len(list(db.scalars(select(StepAttempt).where(StepAttempt.step_id==step.id))))
@@ -220,10 +241,10 @@ def dispatch(app,actor,execution_id,step_id,key=None):
             output={'artifact_id':artifact.id,'evidence':{'persisted_postcondition':True,'checksum':artifact.checksum},'effects':[]}
         output=ActionOutput.model_validate(output).model_dump()
         if time.perf_counter()-start>action.timeout_seconds: raise HTTPException(504,'Action exceeded cooperative deadline')
-        step.output=output;step.evidence=output['evidence'];step.status='verified';step.duration_ms=(time.perf_counter()-start)*1000
+        step.output=output;step.evidence={**output['evidence'],'authenticated_actor':actor.user.id,'permission_decision':'allowed','input_validated':True,'transaction':'committed','idempotency_key_persisted':action.write,'confirmation':'consumed' if action.approval else 'not_applicable'};step.status='verified';step.duration_ms=(time.perf_counter()-start)*1000
         db.add(StepAttempt(step_id=step.id,number=attempt_number,outcome='verified',duration_ms=step.duration_ms))
         if action.write: db.add(IdempotencyRecord(actor_id=actor.user.id,key=key,action_id=action.id,digest=request_digest,step_id=step.id,result=output))
-        audit(db,actor,execution,action.id,'committed',execution.correlation_id,step,step.evidence)
+        audit(db,actor,execution,action.id,'committed',execution.correlation_id,step,{**step.evidence,'resource_id':intent.parameters.payment_id or intent.parameters.ticket_id,'state_change':data if action.write else None})
         db.commit()
     after_commit=getattr(app.state,'after_commit_fault',None)
     if app.state.settings.app_env=='test' and after_commit: after_commit(action.id)
@@ -272,7 +293,7 @@ def execute(app,actor,execution_id,revision):
                     if isinstance(exc,OSError) and (action.retry_class=='safe_read' or committed) and retry<2:
                         row.metrics={**row.metrics,'retry_count':row.metrics.get('retry_count',0)+1}
                     else:
-                        step.status='failed';row.status='denied' if isinstance(exc,HTTPException) and exc.status_code in (401,403) else ('partially_completed' if row.result_id else 'failed');row.error=code
+                        step.status='failed';row.status=('partially_completed' if has_committed_write(db,execution_id) else 'denied') if isinstance(exc,HTTPException) and exc.status_code in (401,403) else ('partially_completed' if row.result_id else 'failed');row.error=code
                         return
                 time.sleep([.1,.3][retry])
     with app.state.sessions.begin() as db:

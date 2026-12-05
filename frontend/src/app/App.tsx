@@ -1,6 +1,6 @@
 import { useCallback,useEffect,useState } from 'react';
 import { Activity,Boxes,Command,CreditCard,FileChartColumn,GitBranch,Headphones,History,LayoutDashboard,LogOut,Menu,Package,Settings,ShieldCheck,Sparkles,ShoppingBag,Users,X } from 'lucide-react';
-import { api,ApiError,type Row,type User } from '../api/client';
+import { API_BASE, api,ApiError,type Row,type User } from '../api/client';
 import Login from '../pages/Login';
 import Dashboard from '../pages/Dashboard';
 import BusinessPage from '../pages/BusinessPage';
@@ -29,7 +29,7 @@ function useRoute(){const read=()=>location.hash.replace(/^#\/?/,'')||'dashboard
 export default function App(){
  const [user,setUser]=useState<User>();const [loading,setLoading]=useState(true);const [bootError,setBootError]=useState('');const [logoutError,setLogoutError]=useState('');const [mobile,setMobile]=useState(false);const [view,setView]=useState<ApplyView|null>(null);const [revision,setRevision]=useState(0);const [context,setContext]=useState<PageContext>({selected_ids:[],filters:{}});const [selection,setSelection]=useState<Row[]>([]);const [active,setActive]=useState(false);const [health,setHealth]=useState('Checking API');const route=useRoute();
  useEffect(()=>{api<User>('/auth/me').then(setUser).catch(e=>{if(!(e instanceof ApiError&&e.status===401))setBootError('The backend is unavailable. Start the API, then retry.');}).finally(()=>setLoading(false));},[]);
- useEffect(()=>{const base=(import.meta.env.VITE_API_BASE_URL||'http://localhost:8000/api/v1').replace(/\/api\/v1\/?$/,'');let mounted=true;const check=()=>fetch(base+'/ready').then(r=>{if(mounted)setHealth(r.ok?'API ready':'API unavailable');}).catch(()=>{if(mounted)setHealth('API unavailable');});check();const timer=setInterval(check,30000);return()=>{mounted=false;clearInterval(timer);};},[]);
+ useEffect(()=>{const base=(API_BASE).replace(/\/api\/v1\/?$/,'');let mounted=true;const check=()=>fetch(base+'/ready').then(r=>{if(mounted)setHealth(r.ok?'API ready':'API unavailable');}).catch(()=>{if(mounted)setHealth('API unavailable');});check();const timer=setInterval(check,30000);return()=>{mounted=false;clearInterval(timer);};},[]);
  useEffect(()=>{setMobile(false);if(!['orders','payments','products','inventory','customers','tickets'].includes(route))setContext(c=>({...c,filters:{}}));document.getElementById('page-title-focus')?.focus();},[route]);
  useEffect(()=>{if(!user)return;const cleanup=installCollector();const timer=setInterval(()=>api<User>('/auth/me').then(setUser).catch(e=>{if(e instanceof ApiError&&e.status===401)setUser(undefined);}),60000);return()=>{clearInterval(timer);cleanup();};},[user?.id]);
  useEffect(()=>{if(!mobile)return;const previous=document.activeElement as HTMLElement|null;const handler=(e:KeyboardEvent)=>{if(e.key==='Escape')setMobile(false);};document.addEventListener('keydown',handler);document.querySelector<HTMLElement>('.close-nav')?.focus();return()=>{document.removeEventListener('keydown',handler);if(previous?.isConnected)previous.focus();};},[mobile]);

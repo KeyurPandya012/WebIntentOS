@@ -119,9 +119,12 @@ def verify_business(action,db,actor,intent,data):
     """Queries persisted rows rather than trusting the handler's success return."""
     if action.id=='tickets.assign':
         row=db.get(SupportTicket,intent.parameters.ticket_id)
-        return bool(row and row.assignee_id==intent.parameters.assignee_id and row.version==data['version'])
+        return bool(row and row.assignee_id==intent.parameters.assignee_id and
+                    data.get('ticket_id')==row.id and data.get('ticket_code')==row.code and
+                    data.get('assignee_id')==row.assignee_id and data.get('version')==row.version)
     if action.id=='payments.refund_simulate':
         row=db.get(Refund,data.get('refund_id'));payment=db.get(Payment,intent.parameters.payment_id)
         total=db.scalar(select(func.coalesce(func.sum(Refund.amount_minor),0)).where(Refund.payment_id==payment.id))
-        return bool(row and row.payment_id==payment.id and row.amount_minor==intent.parameters.amount_minor and row.currency=='INR' and row.status=='simulated' and total<=payment.amount_minor and data['remaining_minor']==payment.amount_minor-total)
+        return bool(row and row.payment_id==payment.id and row.amount_minor==intent.parameters.amount_minor and row.currency=='INR' and row.status=='simulated' and payment.status=='captured' and total<=payment.amount_minor and
+                    data=={'refund_id':row.id,'payment_id':payment.id,'amount_minor':row.amount_minor,'currency':row.currency,'remaining_minor':payment.amount_minor-total,'simulation':True,'payment_version':payment.version})
     return action.postcondition(query_data(action.id,db,actor,intent),data)
