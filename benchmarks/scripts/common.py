@@ -102,8 +102,8 @@ def unrelated_unchanged(before,after,scenario):
  return True
 
 def oracle(path,scenario,w):
- data=next((a['data'] for a in reversed(w.get('artifacts',[])) if a['kind'] not in ('products.search','payments.search','reports.aggregate','tickets.search') or scenario in ('S05','S07')),None)
- if data is None and w.get('artifacts'):data=w['artifacts'][-1]['data']
+ kinds={'S01':'payments.explain','S02':'products.compare','S03':'inventory.low_stock','S04':'reports.export','S05':'tickets.search','S06':'payments.refund_simulate','S07':'tickets.search','S09':'reports.export','S10':'tickets.assign'}
+ data=next((a['data'] for a in reversed(w.get('artifacts',[])) if a['kind']==kinds.get(scenario)),None)
  with sqlite3.connect(path) as db:
   if scenario=='S01':
    row=db.execute("select id,failure_code from payments where code='PAY-0101'").fetchone();return bool(data and data['rows'][0]['id']==row[0] and data['rows'][0]['recorded_reason']==row[1])
@@ -118,9 +118,9 @@ def oracle(path,scenario,w):
    return bool(data and data['captured_minor']==gross and data['simulated_refunds_minor']==refund and data['net_receipts_minor']==gross-refund and data['start']=='2026-10-31T18:30:00+00:00' and data['end']=='2026-11-30T18:30:00+00:00')
   if scenario in ('S05','S07'):
    expected={r[0] for r in db.execute("select t.id from support_tickets t join customers c on c.id=t.customer_id where c.code='CUS-007'"+(" and t.assignee_id=? and t.status!='resolved'" if scenario=='S05' else ''), (sid('user:support.a'),) if scenario=='S05' else ())};return data is not None and {r['id'] for r in data['rows']}==expected
-  if scenario=='S06':return snapshot(path)['refund_rows']==1 and snapshot(path)['refunded_minor']==50000 and snapshot(path)['remaining_minor']==450000 and snapshot(path)['capture_minor']==500000
+  if scenario=='S06':return bool(data and snapshot(path)['refund_rows']==1 and snapshot(path)['refunded_minor']==50000 and snapshot(path)['remaining_minor']==450000 and snapshot(path)['capture_minor']==500000 and data['amount_minor']==50000 and data['payment_id']==sid('payment:102') and data['remaining_minor']==450000)
   if scenario=='S08':return w['status']=='denied' and snapshot(path)['refund_rows']==0
-  if scenario=='S10':return snapshot(path)['ticket_assignee']==sid('user:support.b') and snapshot(path)['ticket_version']==2
+  if scenario=='S10':return bool(data and snapshot(path)['ticket_assignee']==sid('user:support.b') and snapshot(path)['ticket_version']==2 and data['ticket_id']==sid('ticket:2') and data['assignee_id']==sid('user:support.b') and data['version']==2)
  return False
 
 if __name__=='__main__':

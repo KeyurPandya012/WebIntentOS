@@ -1,0 +1,265 @@
+[
+  {
+    "run_id": "task05-20261205T165633Z",
+    "source_revision": "929fc775a4c32ac8883106c160b18f5d901a55ac",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T16:56:33.871140+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "condition": "dashboard",
+    "context": {
+      "route": "dashboard"
+    },
+    "trusted_start": {
+      "route": "dashboard",
+      "facts": []
+    },
+    "steps": [
+      "ui.navigate",
+      "products.search",
+      "products.compare",
+      "ui.present"
+    ],
+    "modeled_cost": 5,
+    "planner_ms": 0.630499969702214,
+    "expanded_states": 6,
+    "status": "running",
+    "business_status": "verified",
+    "oracle": true,
+    "explanation": [
+      "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+    ]
+  },
+  {
+    "run_id": "task05-20261205T165633Z",
+    "source_revision": "929fc775a4c32ac8883106c160b18f5d901a55ac",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T16:56:33.871140+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "condition": "validated_selection",
+    "context": {
+      "route": "products",
+      "selected_ids": [
+        "c6b4f511-ae08-5e48-b05a-94aeac469149",
+        "07cc269b-fded-5553-b90b-76da4bdda154",
+        "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
+      ],
+      "cache_artifact_id": "8a773e41-b34e-4b1e-94dd-55a5781176ae"
+    },
+    "trusted_start": {
+      "route": "products",
+      "facts": [
+        "products_loaded"
+      ]
+    },
+    "steps": [
+      "products.compare",
+      "ui.present"
+    ],
+    "modeled_cost": 2,
+    "planner_ms": 0.32839999767020345,
+    "expanded_states": 2,
+    "status": "running",
+    "business_status": "verified",
+    "oracle": true,
+    "explanation": [
+      "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency.",
+      "Skipped product retrieval: actor-owned cache and product/inventory versions validated."
+    ]
+  },
+  {
+    "run_id": "task05-20261205T165633Z",
+    "source_revision": "929fc775a4c32ac8883106c160b18f5d901a55ac",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T16:56:33.871140+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "condition": "stale_inventory",
+    "context": {
+      "route": "products",
+      "selected_ids": [
+        "c6b4f511-ae08-5e48-b05a-94aeac469149",
+        "07cc269b-fded-5553-b90b-76da4bdda154",
+        "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
+      ],
+      "cache_artifact_id": "bae90e9f-cd56-4200-9243-06588efe6dc6"
+    },
+    "trusted_start": {
+      "route": "products",
+      "facts": []
+    },
+    "steps": [
+      "products.search",
+      "products.compare",
+      "ui.present"
+    ],
+    "modeled_cost": 4,
+    "planner_ms": 0.34359999699518085,
+    "expanded_states": 3,
+    "status": "running",
+    "business_status": "verified",
+    "oracle": true,
+    "explanation": [
+      "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+    ]
+  },
+  {
+    "run_id": "task05-20261205T165633Z",
+    "source_revision": "929fc775a4c32ac8883106c160b18f5d901a55ac",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T16:56:33.871140+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "condition": "missing_cache",
+    "context": {
+      "route": "products",
+      "selected_ids": [
+        "c6b4f511-ae08-5e48-b05a-94aeac469149",
+        "07cc269b-fded-5553-b90b-76da4bdda154",
+        "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
+      ]
+    },
+    "trusted_start": {
+      "route": "products",
+      "facts": []
+    },
+    "steps": [
+      "products.search",
+      "products.compare",
+      "ui.present"
+    ],
+    "modeled_cost": 4,
+    "planner_ms": 0.4288000054657459,
+    "expanded_states": 3,
+    "status": "running",
+    "business_status": "verified",
+    "oracle": true,
+    "explanation": [
+      "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+    ]
+  },
+  {
+    "run_id": "task05-20261205T165633Z",
+    "source_revision": "929fc775a4c32ac8883106c160b18f5d901a55ac",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T16:56:33.871140+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "condition": "changed_permission",
+    "context": {
+      "route": "products",
+      "selected_ids": [
+        "c6b4f511-ae08-5e48-b05a-94aeac469149",
+        "07cc269b-fded-5553-b90b-76da4bdda154",
+        "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
+      ],
+      "cache_artifact_id": "9b8d9884-2fdc-4631-91eb-9e9f47e20d0c"
+    },
+    "trusted_start": null,
+    "steps": [],
+    "modeled_cost": null,
+    "planner_ms": null,
+    "expanded_states": null,
+    "status": "denied",
+    "business_status": "pending",
+    "oracle": null,
+    "explanation": []
+  },
+  {
+    "run_id": "task05-20261205T165633Z",
+    "source_revision": "929fc775a4c32ac8883106c160b18f5d901a55ac",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T16:56:33.871140+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "condition": "corrupt_cache",
+    "context": {
+      "route": "products",
+      "selected_ids": [
+        "c6b4f511-ae08-5e48-b05a-94aeac469149",
+        "07cc269b-fded-5553-b90b-76da4bdda154",
+        "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
+      ],
+      "cache_artifact_id": "0e9a9ff5-22ae-4598-abb2-877ae1454b1a"
+    },
+    "trusted_start": {
+      "route": "products",
+      "facts": []
+    },
+    "steps": [
+      "products.search",
+      "products.compare",
+      "ui.present"
+    ],
+    "modeled_cost": 4,
+    "planner_ms": 0.3090000245720148,
+    "expanded_states": 3,
+    "status": "running",
+    "business_status": "verified",
+    "oracle": true,
+    "explanation": [
+      "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+    ]
+  }
+]
