@@ -74,7 +74,13 @@ def planner():
    if 'loaded' not in state:yield 'load',1,state|{'loaded'}
    if allowed and 'loaded' in state and 'done' not in state:yield 'authorized_write',2,state|{'done'}
   expected=enumerate_walks(frozenset(),lambda s:'done' in s,succ,3);result=shortest_path(frozenset(),lambda s:'done' in s,succ,max_steps=3)
-  rows.append({**meta,'case':'precondition_permission_'+str(allowed),'oracle_cost':expected,**result,'path_valid':True,'cost_agreement':result.get('cost')==expected if result['status']=='ready' else None,'expected_limit':False,'verdict':result.get('cost')==expected if allowed else result['status']=='no_path'})
+  node=frozenset();cost=0;valid=True
+  for label in result['steps']:
+   options=[(weight,nxt) for action,weight,nxt in succ(node) if action==label]
+   if len(options)!=1:valid=False;break
+   weight,node=options[0];cost+=weight
+  path_valid=result['status']!='ready' or (valid and 'done' in node and cost==result['cost'])
+  rows.append({**meta,'case':'precondition_permission_'+str(allowed),'oracle_cost':expected,**result,'path_valid':path_valid,'cost_agreement':result.get('cost')==expected if result['status']=='ready' else None,'expected_limit':False,'verdict':path_valid and (result.get('cost')==expected if allowed else result['status']=='no_path')})
  write('E02_planner',rows);print('E02',len(rows))
 
 def context():
