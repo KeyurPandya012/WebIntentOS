@@ -106,6 +106,15 @@ def test_vertical_scenarios(client,app,command,account,kind):
         if kind=='tickets.assign': assert db.get(SupportTicket,artifact['data']['ticket_id']).assignee_id==artifact['data']['assignee_id']
         if kind=='reports.export':
             response=client.get('/api/v1/reports/'+artifact['id']+'/download');assert response.status_code==200 and 'net_receipts_minor' in response.text
+            from datetime import datetime
+            start,end=[datetime.fromisoformat(artifact['data'][key]) for key in ('start','end')]
+            # Independent Python oracle over raw rows, not the handler's SQL aggregate.
+            captured=sum(p.amount_minor for p in db.scalars(select(Payment)) if p.status=='captured' and start<=p.attempted_at<end)
+            refunded=sum(r.amount_minor for r in db.scalars(select(Refund)) if start<=r.created_at<end)
+            assert artifact['data']['net_receipts_minor']==captured-refunded
+        if kind=='inventory.low_stock':
+            expected={r.product_id for r in db.scalars(select(Inventory)) if r.on_hand-r.reserved<r.reorder_point}
+            assert {r['id'] for r in artifact['data']['rows']}==expected
 
 
 def test_context_cache_is_owned_and_fresh(client,app):
@@ -219,7 +228,8 @@ def test_safe_csv():
     assert "'=HYPERLINK" in handlers.safe_csv({'danger':'=HYPERLINK("bad")'})
 
 
-def test_concurrent_refunds_and_persistent_idempotency(client,app):
+@pytest.mark.parametrize('independent_round',range(5))
+def test_concurrent_refunds_and_persistent_idempotency(client,app,independent_round):
     from fastapi.testclient import TestClient
     user=login(client,'ops.a');w=run(client,user,refund_plan(client,user));approval=w['approvals'][0]
     w=post(client,user,'approvals/'+approval['id']+'/decision',{'decision':'approve'}).json()

@@ -62,8 +62,8 @@ def create_app(settings: Settings | None = None):
         else:
             try:
                 response = await call_next(request)
-            except Exception:
-                logger.error(json.dumps({'event': 'request_error', 'correlation_id': request.state.correlation_id}))
+            except Exception as exc:
+                logger.error(json.dumps({'event': 'request_error', 'error_type':type(exc).__name__, 'correlation_id': request.state.correlation_id}))
                 response = error(request, 500, 'Internal server error')
         response.headers['X-Request-ID'] = request.state.correlation_id
         response.headers['X-Content-Type-Options'] = 'nosniff'

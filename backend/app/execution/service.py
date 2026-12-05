@@ -225,6 +225,7 @@ def dispatch(app,actor,execution_id,step_id,key=None):
     # Fresh connection/session verification is additional to transactional invariant checks.
     if action.id not in ('ui.navigate','ui.present'):
         with app.state.sessions() as check:
+            check.execute(text('BEGIN IMMEDIATE'))
             fresh_actor=reload_actor(check,actor);artifact=check.get(ReportArtifact,output['artifact_id']);verify_start=time.perf_counter()
             valid=bool(artifact and artifact.checksum==handlers.checksum(artifact.data) and handlers.verify_business(action,check,fresh_actor,intent,artifact.data))
             checked=check.get(WorkflowStep,step_id);checked.evidence={**checked.evidence,'fresh_read_verified':valid,'verification_ms':(time.perf_counter()-verify_start)*1000}
@@ -252,6 +253,7 @@ def execute(app,actor,execution_id,revision):
             except (HTTPException,OSError,ValidationError) as exc:
                 code=str(exc.detail) if isinstance(exc,HTTPException) else ('invalid_action_output' if isinstance(exc,ValidationError) else 'transient_read')
                 with app.state.sessions.begin() as db:
+                    db.execute(text('BEGIN IMMEDIATE'))
                     row=own(db,actor,execution_id);step=db.get(WorkflowStep,step_id)
                     attempt=1+len(list(db.scalars(select(StepAttempt).where(StepAttempt.step_id==step.id))))
                     db.add(StepAttempt(step_id=step.id,number=attempt,outcome='failed',error_code=code[:60],duration_ms=(time.perf_counter()-attempt_start)*1000))
@@ -269,6 +271,7 @@ def execute(app,actor,execution_id,revision):
                         return
                 time.sleep([.1,.3][retry])
     with app.state.sessions.begin() as db:
+        db.execute(text('BEGIN IMMEDIATE'))
         row=own(db,actor,execution_id)
         if row.status not in TERMINAL:
             row.business_status='verified';row.ui_status='pending';row.status='running';row.metrics={**row.metrics,'execution_ms':(time.perf_counter()-start)*1000}

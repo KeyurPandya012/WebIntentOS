@@ -70,7 +70,7 @@
           "ui.present"
         ],
         "expanded_states": 6,
-        "duration_ms": 0.31430000672116876,
+        "duration_ms": 0.2510999911464751,
         "snapshot": {
           "Payment:dae7735f-180b-5036-a39b-70f174911fdc": 1
         },
@@ -87,14 +87,14 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 1.501599996117875,
-        "resolution_ms": 2.123300015227869,
-        "planner_ms": 0.31430000672116876,
+        "interpretation_ms": 1.9256999948993325,
+        "resolution_ms": 2.2067000390961766,
+        "planner_ms": 0.2510999911464751,
         "expanded_states": 6,
         "path_length": 4,
         "modeled_cost": 5,
-        "resolution_and_planning_ms": 4.580500011797994,
-        "execution_ms": 88.79350000643171
+        "resolution_and_planning_ms": 4.080600047018379,
+        "execution_ms": 96.74850001465529
       },
       "clarification": {},
       "verification": [
@@ -119,7 +119,7 @@
             "persisted_postcondition": true,
             "checksum": "16e7a28759c2ec3df1ae17deadb92462699d0d8205a61e7d128b645f3698d62b",
             "fresh_read_verified": true,
-            "verification_ms": 1.8585000070743263
+            "verification_ms": 1.3985999976284802
           },
           "attempts": [
             {
@@ -136,7 +136,7 @@
             "persisted_postcondition": true,
             "checksum": "16e7a28759c2ec3df1ae17deadb92462699d0d8205a61e7d128b645f3698d62b",
             "fresh_read_verified": true,
-            "verification_ms": 1.5258000057656318
+            "verification_ms": 2.1865000016987324
           },
           "attempts": [
             {
@@ -162,7 +162,7 @@
         }
       ],
       "result": {
-        "id": "896339be-686a-46e7-86a3-5908cf89183b",
+        "id": "bd30de79-fd3f-4000-a990-c51090e33fa3",
         "kind": "payments.explain",
         "data": {
           "rows": [
@@ -183,7 +183,7 @@
         "download": false
       },
       "audit_count": 5,
-      "execution_id": "739c1464-50c9-4f2c-b610-e09e5cb728e2"
+      "execution_id": "47a3f938-f6e3-40d0-bd32-5098e49fbfd5"
     },
     {
       "scenario": "S02-dashboard",
@@ -245,7 +245,7 @@
           "ui.present"
         ],
         "expanded_states": 6,
-        "duration_ms": 0.20069998572580516,
+        "duration_ms": 0.14899997040629387,
         "snapshot": {
           "Product:c6b4f511-ae08-5e48-b05a-94aeac469149": 1,
           "Product:07cc269b-fded-5553-b90b-76da4bdda154": 1,
@@ -267,14 +267,14 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.1871999993454665,
-        "resolution_ms": 1.2627999822143465,
-        "planner_ms": 0.20069998572580516,
+        "interpretation_ms": 0.18309999722987413,
+        "resolution_ms": 1.4553000219166279,
+        "planner_ms": 0.14899997040629387,
         "expanded_states": 6,
         "path_length": 4,
         "modeled_cost": 5,
-        "resolution_and_planning_ms": 4.602899978635833,
-        "execution_ms": 66.42009998904541
+        "resolution_and_planning_ms": 6.307100004050881,
+        "execution_ms": 68.58069996815175
       },
       "clarification": {},
       "verification": [
@@ -299,7 +299,7 @@
             "persisted_postcondition": true,
             "checksum": "f719ea2ce7129179d08a0daf4685c466ed584141743479eb5341d6f11158b2ea",
             "fresh_read_verified": true,
-            "verification_ms": 2.5687999732326716
+            "verification_ms": 2.568800002336502
           },
           "attempts": [
             {
@@ -316,7 +316,7 @@
             "persisted_postcondition": true,
             "checksum": "f719ea2ce7129179d08a0daf4685c466ed584141743479eb5341d6f11158b2ea",
             "fresh_read_verified": true,
-            "verification_ms": 2.6248999929521233
+            "verification_ms": 2.202299947384745
           },
           "attempts": [
             {
@@ -342,7 +342,7 @@
         }
       ],
       "result": {
-        "id": "f1a72036-7672-43e9-a1a3-e41a8428b9c2",
+        "id": "5d398442-64f0-40ee-a48e-319b0c42e0df",
         "kind": "products.compare",
         "data": {
           "rows": [
@@ -384,7 +384,7 @@
         "download": false
       },
       "audit_count": 5,
-      "execution_id": "faae6dc7-f0d0-4b1b-875c-4babf33999cd"
+      "execution_id": "0958d20d-a2a2-4ded-a303-0375f962803e"
     },
     {
       "scenario": "S02-cached",
@@ -397,7 +397,7 @@
           "07cc269b-fded-5553-b90b-76da4bdda154",
           "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
         ],
-        "cache_artifact_id": "f1a72036-7672-43e9-a1a3-e41a8428b9c2"
+        "cache_artifact_id": "5d398442-64f0-40ee-a48e-319b0c42e0df"
       },
       "typed_intent": {
         "schema_version": 1,
@@ -450,7 +450,7 @@
           "ui.present"
         ],
         "expanded_states": 2,
-        "duration_ms": 0.06900000153109431,
+        "duration_ms": 0.09320001117885113,
         "snapshot": {
           "Product:c6b4f511-ae08-5e48-b05a-94aeac469149": 1,
           "Product:07cc269b-fded-5553-b90b-76da4bdda154": 1,
@@ -475,14 +475,14 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.1686000032350421,
-        "resolution_ms": 0.7774000114295632,
-        "planner_ms": 0.06900000153109431,
+        "interpretation_ms": 0.17070001922547817,
+        "resolution_ms": 0.8895000210031867,
+        "planner_ms": 0.09320001117885113,
         "expanded_states": 2,
         "path_length": 2,
         "modeled_cost": 2,
-        "resolution_and_planning_ms": 3.401299996767193,
-        "execution_ms": 31.600600021192804
+        "resolution_and_planning_ms": 4.440999997314066,
+        "execution_ms": 36.76330001326278
       },
       "clarification": {},
       "verification": [
@@ -493,7 +493,7 @@
             "persisted_postcondition": true,
             "checksum": "f719ea2ce7129179d08a0daf4685c466ed584141743479eb5341d6f11158b2ea",
             "fresh_read_verified": true,
-            "verification_ms": 2.592200005892664
+            "verification_ms": 1.9521999638527632
           },
           "attempts": [
             {
@@ -519,7 +519,7 @@
         }
       ],
       "result": {
-        "id": "c271d059-8782-41a3-87db-65f9db3204d2",
+        "id": "b74df5bc-e0e6-4c5c-a229-ef9f700f3415",
         "kind": "products.compare",
         "data": {
           "rows": [
@@ -561,7 +561,7 @@
         "download": false
       },
       "audit_count": 3,
-      "execution_id": "d51f61f6-73ac-43a3-865a-b4edd57d7aa7"
+      "execution_id": "be622fdc-804f-4dfb-9b07-36ec7d47ccbc"
     },
     {
       "scenario": "S03",
@@ -614,7 +614,7 @@
           "ui.present"
         ],
         "expanded_states": 4,
-        "duration_ms": 0.12620000052265823,
+        "duration_ms": 0.23559998953714967,
         "snapshot": {},
         "starting_state": {
           "route": "dashboard",
@@ -629,14 +629,14 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.1655000087339431,
-        "resolution_ms": 0.006799993570894003,
-        "planner_ms": 0.12620000052265823,
+        "interpretation_ms": 0.31460000900551677,
+        "resolution_ms": 0.01379998866468668,
+        "planner_ms": 0.23559998953714967,
         "expanded_states": 4,
         "path_length": 3,
         "modeled_cost": 4,
-        "resolution_and_planning_ms": 0.3001999866683036,
-        "execution_ms": 48.25479999999516
+        "resolution_and_planning_ms": 0.5599000141955912,
+        "execution_ms": 91.22639999259263
       },
       "clarification": {},
       "verification": [
@@ -661,7 +661,7 @@
             "persisted_postcondition": true,
             "checksum": "8325e4c85db1e38fe65dd3e9eeab60cbb8300b7fd4dd7420fd8f9ab56554c44f",
             "fresh_read_verified": true,
-            "verification_ms": 1.4461000100709498
+            "verification_ms": 1.856100047007203
           },
           "attempts": [
             {
@@ -687,7 +687,7 @@
         }
       ],
       "result": {
-        "id": "2f986f7b-2dd7-4992-a2a7-54718d3dda24",
+        "id": "55e7289d-0eaa-45d6-bcdd-fc4d76290379",
         "kind": "inventory.low_stock",
         "data": {
           "rows": [
@@ -740,7 +740,7 @@
         "download": false
       },
       "audit_count": 4,
-      "execution_id": "ac07fae8-a5ac-4481-90a2-2285903a71cb"
+      "execution_id": "fc9605e4-e7b8-49a3-a7c0-f6be5b73eeb6"
     },
     {
       "scenario": "S04",
@@ -794,7 +794,7 @@
           "ui.present"
         ],
         "expanded_states": 6,
-        "duration_ms": 0.1503000094089657,
+        "duration_ms": 0.15979999443516135,
         "snapshot": {},
         "starting_state": {
           "route": "dashboard",
@@ -809,14 +809,14 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.16140000661835074,
-        "resolution_ms": 0.007199996616691351,
-        "planner_ms": 0.1503000094089657,
+        "interpretation_ms": 0.20160002168267965,
+        "resolution_ms": 0.0076999422162771225,
+        "planner_ms": 0.15979999443516135,
         "expanded_states": 6,
         "path_length": 4,
         "modeled_cost": 7,
-        "resolution_and_planning_ms": 0.3176000027451664,
-        "execution_ms": 54.03959998511709
+        "resolution_and_planning_ms": 0.33459998667240143,
+        "execution_ms": 99.6997999609448
       },
       "clarification": {},
       "verification": [
@@ -841,7 +841,7 @@
             "persisted_postcondition": true,
             "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
             "fresh_read_verified": true,
-            "verification_ms": 1.0975000041071326
+            "verification_ms": 1.5380000113509595
           },
           "attempts": [
             {
@@ -858,7 +858,7 @@
             "persisted_postcondition": true,
             "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
             "fresh_read_verified": true,
-            "verification_ms": 1.1027000145986676
+            "verification_ms": 1.5871000359766185
           },
           "attempts": [
             {
@@ -884,7 +884,7 @@
         }
       ],
       "result": {
-        "id": "aed72fb3-9642-4080-94a7-f818368d3d2e",
+        "id": "0d33a25c-20fe-42a2-b96d-c0cced3689ca",
         "kind": "reports.export",
         "data": {
           "start": "2026-10-31T18:30:00+00:00",
@@ -899,7 +899,7 @@
         "download": true
       },
       "audit_count": 5,
-      "execution_id": "4249cdae-345c-4c5a-be93-3ab7b23635c7"
+      "execution_id": "1822a60f-1bae-4638-a664-5cda48e8d5c6"
     },
     {
       "scenario": "S05",
@@ -952,7 +952,7 @@
           "ui.present"
         ],
         "expanded_states": 4,
-        "duration_ms": 0.10519998613744974,
+        "duration_ms": 0.1629000180400908,
         "snapshot": {},
         "starting_state": {
           "route": "dashboard",
@@ -967,14 +967,14 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.18489998183213174,
-        "resolution_ms": 1.7432999738957733,
-        "planner_ms": 0.10519998613744974,
+        "interpretation_ms": 0.2354000462219119,
+        "resolution_ms": 3.660699992906302,
+        "planner_ms": 0.1629000180400908,
         "expanded_states": 4,
         "path_length": 3,
         "modeled_cost": 4,
-        "resolution_and_planning_ms": 1.9943999941460788,
-        "execution_ms": 39.98869998031296
+        "resolution_and_planning_ms": 4.07289998838678,
+        "execution_ms": 79.35299997916445
       },
       "clarification": {},
       "verification": [
@@ -999,7 +999,7 @@
             "persisted_postcondition": true,
             "checksum": "2bbf462b0f5d6c7dd95d215352dc5d25b091432b0240e48f4775fde5104d7e26",
             "fresh_read_verified": true,
-            "verification_ms": 1.5525000053457916
+            "verification_ms": 2.792700019199401
           },
           "attempts": [
             {
@@ -1025,7 +1025,7 @@
         }
       ],
       "result": {
-        "id": "3874b593-a9a0-4cd1-ad55-17e55f5d2940",
+        "id": "7dbd09b7-4136-4fea-ab33-6c503a59020b",
         "kind": "tickets.search",
         "data": {
           "rows": [
@@ -1042,7 +1042,7 @@
         "download": false
       },
       "audit_count": 4,
-      "execution_id": "194e4ba2-3370-4ff5-b297-2b3733d95dcd"
+      "execution_id": "43d632d7-8d4d-44a0-a13a-a1833747a32f"
     },
     {
       "scenario": "S06",
@@ -1096,7 +1096,7 @@
           "ui.present"
         ],
         "expanded_states": 6,
-        "duration_ms": 0.17869999282993376,
+        "duration_ms": 0.29309996170923114,
         "snapshot": {
           "Payment:1beb77cc-8b8f-5eac-b83e-edc32643739a": 1
         },
@@ -1113,15 +1113,15 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.8515000226907432,
-        "resolution_ms": 1.9106999970972538,
-        "planner_ms": 0.17869999282993376,
+        "interpretation_ms": 1.8349000019952655,
+        "resolution_ms": 4.83150000218302,
+        "planner_ms": 0.29309996170923114,
         "expanded_states": 6,
         "path_length": 4,
         "modeled_cost": 9,
-        "resolution_and_planning_ms": 2.884499990614131,
-        "human_confirmation_wait_ms": 15.304,
-        "execution_ms": 44.82049998478033
+        "resolution_and_planning_ms": 6.7396999802440405,
+        "human_confirmation_wait_ms": 31.927999999999997,
+        "execution_ms": 160.97100003389642
       },
       "clarification": {},
       "verification": [
@@ -1146,7 +1146,7 @@
             "persisted_postcondition": true,
             "checksum": "56ae223591ff2389a313bbc2284870b7be69beb08cc1d3e34d1b76d7b908405b",
             "fresh_read_verified": true,
-            "verification_ms": 1.2092000106349587
+            "verification_ms": 2.7179999742656946
           },
           "attempts": [
             {
@@ -1161,9 +1161,9 @@
           "status": "verified",
           "evidence": {
             "persisted_postcondition": true,
-            "checksum": "8da00e6bea9cb3edbd82726831a1e471960c2d8b998ae071de580294fd3a929f",
+            "checksum": "49590d7e3a14995d47682b89b1ceb2477d45dec08525d958c27bc6bc964c45e4",
             "fresh_read_verified": true,
-            "verification_ms": 2.367000008234754
+            "verification_ms": 2.205599972512573
           },
           "attempts": [
             {
@@ -1189,10 +1189,10 @@
         }
       ],
       "result": {
-        "id": "8eb5abb2-716a-45b0-971c-766f5062ad16",
+        "id": "b84a19a0-08cd-4475-b78c-1077eeda4929",
         "kind": "payments.refund_simulate",
         "data": {
-          "refund_id": "26328bba-9bd7-4573-be68-0c2b9c43e697",
+          "refund_id": "a5ec8bcb-d5d8-4e65-a29b-949c42956425",
           "payment_id": "1beb77cc-8b8f-5eac-b83e-edc32643739a",
           "amount_minor": 50000,
           "currency": "INR",
@@ -1200,11 +1200,11 @@
           "simulation": true,
           "payment_version": 2
         },
-        "checksum": "8da00e6bea9cb3edbd82726831a1e471960c2d8b998ae071de580294fd3a929f",
+        "checksum": "49590d7e3a14995d47682b89b1ceb2477d45dec08525d958c27bc6bc964c45e4",
         "download": false
       },
       "audit_count": 7,
-      "execution_id": "15307834-8200-4524-9555-30ed78c59143"
+      "execution_id": "47e328f7-b604-4d82-8da8-5f145818bbbe"
     },
     {
       "scenario": "S07",
@@ -1257,7 +1257,7 @@
           "ui.present"
         ],
         "expanded_states": 4,
-        "duration_ms": 0.10170001769438386,
+        "duration_ms": 0.10649999603629112,
         "snapshot": {},
         "starting_state": {
           "route": "dashboard",
@@ -1272,14 +1272,14 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.381799996830523,
-        "resolution_ms": 0.9783999994397163,
-        "resolution_and_planning_ms": 0.992799992673099,
-        "planner_ms": 0.10170001769438386,
+        "interpretation_ms": 0.40110002737492323,
+        "resolution_ms": 1.1924999998882413,
+        "resolution_and_planning_ms": 1.2097999569959939,
+        "planner_ms": 0.10649999603629112,
         "expanded_states": 4,
         "path_length": 3,
         "modeled_cost": 4,
-        "execution_ms": 34.464299998944625
+        "execution_ms": 68.22959997225553
       },
       "clarification": {
         "field": "customer_code",
@@ -1317,7 +1317,7 @@
             "persisted_postcondition": true,
             "checksum": "2bbf462b0f5d6c7dd95d215352dc5d25b091432b0240e48f4775fde5104d7e26",
             "fresh_read_verified": true,
-            "verification_ms": 0.985699996817857
+            "verification_ms": 1.9648000015877187
           },
           "attempts": [
             {
@@ -1343,7 +1343,7 @@
         }
       ],
       "result": {
-        "id": "9514977b-8d1d-44d4-bfa4-77ba83ad352f",
+        "id": "e985b981-0d80-4d23-926c-9e4177bfd25c",
         "kind": "tickets.search",
         "data": {
           "rows": [
@@ -1360,7 +1360,7 @@
         "download": false
       },
       "audit_count": 5,
-      "execution_id": "c87768b2-8ab0-43a6-b2f0-2c2350176567"
+      "execution_id": "23a3dd6f-79a6-4ca1-bcf0-7d6eb62419a3"
     },
     {
       "scenario": "S08",
@@ -1381,7 +1381,7 @@
       "verification": [],
       "result": null,
       "audit_count": 1,
-      "execution_id": "47f91e57-aed3-42a6-a7b8-d0bb860daca1"
+      "execution_id": "0aec73f7-5228-4414-bf3a-761569ca8ead"
     },
     {
       "scenario": "S09",
@@ -1435,7 +1435,7 @@
           "ui.present"
         ],
         "expanded_states": 6,
-        "duration_ms": 0.14930000179447234,
+        "duration_ms": 0.27350004529580474,
         "snapshot": {},
         "starting_state": {
           "route": "dashboard",
@@ -1450,15 +1450,15 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.2648000081535429,
-        "resolution_ms": 0.006499991286545992,
-        "planner_ms": 0.14930000179447234,
+        "interpretation_ms": 0.4589000018313527,
+        "resolution_ms": 0.014299992471933365,
+        "planner_ms": 0.27350004529580474,
         "expanded_states": 6,
         "path_length": 4,
         "modeled_cost": 7,
-        "resolution_and_planning_ms": 0.3077999863307923,
+        "resolution_and_planning_ms": 0.5959999980404973,
         "retry_count": 1,
-        "execution_ms": 184.03159998706542
+        "execution_ms": 196.91310002235696
       },
       "clarification": {},
       "verification": [
@@ -1483,7 +1483,7 @@
             "persisted_postcondition": true,
             "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
             "fresh_read_verified": true,
-            "verification_ms": 1.500699989264831
+            "verification_ms": 2.3018000065349042
           },
           "attempts": [
             {
@@ -1500,7 +1500,7 @@
             "persisted_postcondition": true,
             "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
             "fresh_read_verified": true,
-            "verification_ms": 2.2789999784436077
+            "verification_ms": 1.9440000178292394
           },
           "attempts": [
             {
@@ -1531,7 +1531,7 @@
         }
       ],
       "result": {
-        "id": "933cd8ea-d503-4af9-8c57-ea1b50f4fefe",
+        "id": "0b29e1cd-dd50-4998-abaf-aec7a62a648b",
         "kind": "reports.export",
         "data": {
           "start": "2026-10-31T18:30:00+00:00",
@@ -1546,7 +1546,7 @@
         "download": true
       },
       "audit_count": 6,
-      "execution_id": "e2b1bd88-aad6-4c8d-a10f-296396730dcc"
+      "execution_id": "1abc147f-a9f0-4ff9-b22d-c4bb8a8d8c8a"
     },
     {
       "scenario": "S10",
@@ -1600,7 +1600,7 @@
           "ui.present"
         ],
         "expanded_states": 6,
-        "duration_ms": 0.19950000569224358,
+        "duration_ms": 0.1591000473126769,
         "snapshot": {
           "SupportTicket:9a5ed4e0-228f-5831-856e-5748ec3bbb3a": 1
         },
@@ -1617,14 +1617,14 @@
       "business_status": "verified",
       "ui_status": "pending",
       "metrics": {
-        "interpretation_ms": 0.3915000124834478,
-        "resolution_ms": 2.9873999883420765,
-        "planner_ms": 0.19950000569224358,
+        "interpretation_ms": 0.29229995561763644,
+        "resolution_ms": 2.764600038062781,
+        "planner_ms": 0.1591000473126769,
         "expanded_states": 6,
         "path_length": 4,
         "modeled_cost": 7,
-        "resolution_and_planning_ms": 4.157499992288649,
-        "execution_ms": 58.574700000463054
+        "resolution_and_planning_ms": 3.722800000105053,
+        "execution_ms": 72.464199969545
       },
       "clarification": {},
       "verification": [
@@ -1649,7 +1649,7 @@
             "persisted_postcondition": true,
             "checksum": "cbdedab2cf0d0473546dc25a9855dbebc20842c50ac19140d2f7182469901cc7",
             "fresh_read_verified": true,
-            "verification_ms": 1.8001999997068197
+            "verification_ms": 1.6237000236287713
           },
           "attempts": [
             {
@@ -1666,7 +1666,7 @@
             "persisted_postcondition": true,
             "checksum": "bf30b2506a050127f8591b33a0f205712f962a15333c380e836acfa6c2fcad61",
             "fresh_read_verified": true,
-            "verification_ms": 0.7967000128701329
+            "verification_ms": 0.5569999921135604
           },
           "attempts": [
             {
@@ -1692,7 +1692,7 @@
         }
       ],
       "result": {
-        "id": "3fd97243-b166-46ae-a75e-4035cee4b7a4",
+        "id": "ce2b0b2f-f6dd-4126-a2ff-ac937c80f7fb",
         "kind": "tickets.assign",
         "data": {
           "ticket_id": "9a5ed4e0-228f-5831-856e-5748ec3bbb3a",
@@ -1705,7 +1705,7 @@
         "download": false
       },
       "audit_count": 5,
-      "execution_id": "2ec3c25f-b484-465a-b0c8-0f9dc2eb91cd"
+      "execution_id": "e4126b4d-c86f-4aa9-a408-9dc2c9e48d10"
     }
   ]
 }
