@@ -4,6 +4,7 @@ import fs from 'node:fs';import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'../..'),python=path.join(root,'backend/.venv/Scripts/python.exe'),tmp=path.join(root,'.tmp/task05-benchmark');fs.mkdirSync(tmp,{recursive:true});
 const config=JSON.parse(fs.readFileSync(path.join(root,'benchmarks/configs/evaluation.json'),'utf8').replace(/^\uFEFF/,''));
 const env={...process.env,PYTHONPATH:path.join(root,'backend')};
+const hashes=JSON.parse(fs.readFileSync(path.join(root,'benchmarks/datasets/manifest.json'),'utf8')).sha256;
 const source=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const scenarios={S01:['ops.a','Find why the payment for ORD-0101 failed'],S02:['analyst.a','Compare SKU-001, SKU-002 and SKU-003'],S03:['ops.a','Show products below their reorder point'],S04:['analyst.a','Export November 2026 net receipts report as CSV'],S05:['support.a','Open my unresolved tickets for customer CUS-007'],S06:['ops.a','Simulate a refund of INR 500 for PAY-0102 because of a damaged item'],S07:['ops.a',"Show Asha Demo's tickets"],S09:['analyst.a','Export November 2026 net receipts report'],S10:['ops.a','Assign TKT-002 to support agent B']};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -18,11 +19,11 @@ try{
  browser=await chromium.launch({channel:'msedge',headless:true});
  const selected=process.env.BENCH_SCENARIO?[process.env.BENCH_SCENARIO]:config.eligible_scenarios;
  const repetitions=process.env.BENCH_REPETITIONS?Number(process.env.BENCH_REPETITIONS):3;
- for(const scenario of selected)for(let rep=0;rep<repetitions;rep++)for(const mode of (rep%2?['intent','manual']:['manual','intent'])){
+ for(const scenario of selected)for(let rep=-1;rep<repetitions;rep++)for(const mode of ((config.eligible_scenarios.indexOf(scenario)+rep)%2?['intent','manual']:['manual','intent'])){
   const trial=`${scenario}-${rep}-${mode}-${Date.now()}`,startedServer=performance.now();
   const server=spawn(python,[path.join(root,'benchmarks/scripts/browser_server.py'),'--scenario',scenario,'--trial',trial],{cwd:root,env,stdio:['ignore',log,log],windowsHide:true});
   let context,page;const ledger=[];let workflow=null;let samples=[];let requestStart=new WeakMap();
-  const result={run_id:trial,source_revision:source,application_source:'57364f1',scenario,repetition:rep,mode,trial_order:rep%2?'intent-manual':'manual-intent',timestamp_utc:new Date().toISOString(),fixture_version:config.fixture_version,study_type:config.study_type,viewport:config.viewport,browser_version:browser.version(),human_duration_ms:null,human_wait_ms:null};
+  const result={run_id:trial,source_revision:source,application_source:'57364f1',scenario,repetition:rep,mode,phase:rep<0?'practice':'measured',dataset_hashes:hashes,business_clock:config.business_clock,trial_order:(config.eligible_scenarios.indexOf(scenario)+rep)%2?'intent-manual':'manual-intent',timestamp_utc:new Date().toISOString(),fixture_version:config.fixture_version,study_type:config.study_type,viewport:config.viewport,browser_version:browser.version(),human_duration_ms:null,human_wait_ms:null};
   try{
    await ready('http://localhost:8000/ready',server);result.server_startup_ms=performance.now()-startedServer;
    context=await browser.newContext({viewport:config.viewport,acceptDownloads:true});page=await context.newPage();
@@ -31,7 +32,7 @@ try{
    page.on('request',request=>{if(request.url().includes('/api/v1/')&&!request.url().includes('/auth/'))requestStart.set(request,performance.now());});
    page.on('response',async response=>{const request=response.request();if(requestStart.has(request)){samples.push({path:new URL(response.url()).pathname,http_status:response.status(),network_ms:performance.now()-requestStart.get(request)});try{const body=await response.json();if(body.id&&body.intent&&body.plan_revision)workflow=body;}catch{}}});
    async function click(locator,name,type='click'){ledger.push({event:type,control:name});await locator.click();}
-   async function fill(locator,value,name){ledger.push({event:'text_entry',control:name});await locator.fill(value);await locator.blur();}
+   async function fill(locator,value,name){const response=name.endsWith('search')?page.waitForResponse(r=>r.request().method()==='GET'&&new URL(r.url()).searchParams.get('q')===value):null;ledger.push({event:'text_entry',control:name});await locator.fill(value);await locator.blur();if(response){await response;await page.locator('.table-panel .loading').waitFor({state:'hidden'});}}
    async function select(locator,value,name){ledger.push({event:'selection',control:name});await locator.selectOption(value);}
    async function nav(name){await click(page.getByRole('link',{name,exact:true}),name);}
    async function success(){await page.getByText('Presentation: acknowledged',{exact:true}).waitFor({timeout:15000});}
@@ -77,4 +78,5 @@ try{
   finally{if(context)await context.close();await stop(server);rows.push(result);fs.writeFileSync(outFile,JSON.stringify(rows,null,2)+'\n');process.stdout.write(JSON.stringify({scenario,rep,mode,count:result.interaction_count,valid:result.count_validation,oracle:result.goal_verified,error:result.error})+'\n');}
  }
 }finally{if(browser)await browser.close();if(vite)await stop(vite);fs.closeSync(log);}
+
 
