@@ -1,161 +1,168 @@
 # WebIntentOS
 
-**From User Intent to Verified Action** · SpectoV National Hackathon 2026 · SNH-WD-05
+**From User Intent to Verified Action**
 
-A runnable intent-native operations workspace using React/TypeScript, Vite, FastAPI, SQLAlchemy and SQLite, hardened through Task 04. Task 02 adds deterministic offline interpretation, scoped clarification, genuine Dijkstra planning, verified registered actions, persistent history, ticket assignment, bounded net receipts reports/CSV and confirmed simulation refunds. No trained language model or external provider is used.
+An enterprise operations web application that turns supported written objectives into reviewable, permission-aware plans and verifies their business results. Built for the Web Development track of **SpectoV National Hackathon 2026**, challenge **SNH-WD-05**. The assigned submission Project ID remains owner-supplied.
 
-![Database-backed dashboard](docs/screenshots/dashboard.png)
+![Enterprise dashboard](benchmarks/screenshots/QA-dashboard.png)
+
+[Submission package](submission/README.md) · [Five-minute demo](docs/DEMO_VIDEO_SCRIPT.md) · [Measured results](docs/FINAL_EVALUATION_SUMMARY.md) · [Architecture](docs/RELEASE_ARCHITECTURE.md) · [AI disclosure](docs/AI_USE_DISCLOSURE.md)
+
+## Problem and solution
+
+Investigating a failed payment or assigning a ticket can require several screens, record lookups and knowledge of the allowed sequence. WebIntentOS lets a user state a supported objective, inspect its plan and execute through the same authorization gateway as conventional controls. Business verification and browser presentation have separate statuses, so a lost screen update does not imply a failed or duplicated write.
+
+The interpreter uses a bounded deterministic offline grammar. No trained language model, provider key or external payment service participates in execution. Unsupported requests can be rejected or clarified. Refunds are synthetic simulations only.
+
+## Key capabilities
+
+- Database-backed dashboard, orders, payments, products, inventory, customers, support tickets and monthly reports/CSV.
+- Scoped entity clarification and actual bounded Dijkstra search over grounded actions and application state.
+- Manual and intent controls share registered actions, role/resource scope and current-state checks.
+- Exact refund confirmation, transactional idempotency and optimistic versions protect supported writes.
+- Workflow Intelligence Studio, step details, persisted history, Trust and Reliability evidence and explicit recovery.
+- Fresh database verification and allowlisted browser effects with rendered-result acknowledgment.
+
+```mermaid
+flowchart LR
+ U[Business user] --> UI[React workspace]
+ UI --> API[FastAPI session / CSRF / scope]
+ API --> IR[Offline interpreter and resolver]
+ IR --> P[State registry and bounded Dijkstra]
+ P --> E[Executor / registered-action gateway]
+ API --> E
+ E --> DB[(SQLite business state / workflows / artifacts / audits)]
+ E --> V[Fresh-state verifier]
+ V --> DB
+ V --> UI
+ UI --> ACK[Rendered-result acknowledgment]
+ ACK --> API
+```
+
+Stack: React 19, TypeScript, Vite, Lucide, FastAPI, Pydantic, SQLAlchemy, Alembic, Argon2 and SQLite. pytest, Vitest/Testing Library and Playwright/Edge verify behavior. [Exact versions and licenses](docs/DEPENDENCIES.md).
 
 ## Native Windows quick start
 
-Requirements: Python 3.13, Node 24/npm, and free ports 8000/5173. Docker is unnecessary. Run from PowerShell in `B:\SpectoVX`. Scripts stop on errors and do not terminate unrelated processes or change global settings.
+Tested with Windows 11, Python 3.13.6, Node 24.16.0 and npm 11.13.0. Edge is needed for browser tests. Docker is unnecessary. From PowerShell:
 
 ```powershell
 cd B:\SpectoVX
 .\scripts\setup.ps1
+# Only for a NEW empty database; secure password prompt:
 .\scripts\seed.ps1
+.\scripts\start.ps1
 ```
 
-Setup creates `backend/.venv`, installs locked dependencies, creates an ignored `.env` with a fresh secret, and applies Alembic migrations. npm cache is tried first, then public npm with a command-specific offline override; Python uses public PyPI. No paid service or model is needed. If PowerShell policy blocks scripts, review them and use equivalent commands below; respect organization-managed policy.
+Setup creates the backend venv, installs locked dependencies, creates an ignored `.env` with a fresh secret if absent and applies migrations. Existing configuration and business records are preserved. Seed refuses populated databases. Python uses public PyPI; npm tries cache then its public registry. Respect organization-managed PowerShell policy.
 
-Seed prompts for a password of at least 12 characters without echoing it. It initializes an empty migrated database and refuses populated databases. **This delivered workspace already contains the full dataset with an unretained random password. Set your own password now:**
+**Existing workspace:** skip seeding. Run `scripts/passwords.ps1` if you need to set your own password. This guarded, explicitly invoked procedure updates seven recognized synthetic accounts and revokes sessions without changing business records. It refuses production/non-demo databases.
 
-```powershell
-.\scripts\passwords.ps1
-```
+The launcher checks dependencies, configuration, migrated database/accounts and ports. It starts both services, prints URLs and never resets data or terminates unrelated processes. `scripts/start.ps1 -CheckOnly` performs preflight without launching. Stop with `scripts/stop.ps1`. Logs and process identity records are ignored under `.tmp/native-launch/`.
 
-This prompts twice, updates all seven recognized demo accounts and revokes sessions while preserving business records. It refuses production/non-demo databases. No passwords are printed or stored in source. Setup preserves existing `.env`; edit it locally only when intentionally changing configuration.
+| Service | Actual local URL |
+| --- | --- |
+| Application | http://localhost:5173 |
+| API / development OpenAPI | http://localhost:8000 / http://localhost:8000/docs |
+| Health / readiness | http://localhost:8000/health / http://localhost:8000/ready |
 
-Open two terminals from the repository root:
+Use `localhost` consistently for cookies and origins. Fallback: run `scripts/backend.ps1` and `scripts/frontend.ps1` in separate terminals, then Ctrl+C in each to stop.
 
-```powershell
-# Terminal 1
-.\scripts\backend.ps1
-```
+## Demo accounts and safe recording
 
-```powershell
-# Terminal 2
-.\scripts\frontend.ps1
-```
+No shared plaintext password is published. Each synthetic account uses the password configured locally.
 
-Application: **http://localhost:5173** · API: **http://localhost:8000** · OpenAPI: **http://localhost:8000/docs**. Use `localhost` consistently; mixing `127.0.0.1` with cookie/origin settings fails authentication. Stop servers with Ctrl+C. Backend startup never resets data; restart preserves records.
-
-| Account email | Role |
+| Exact email | Role |
 | --- | --- |
 | admin@webintent.example | Administrator |
-| ops.a@webintent.example / ops.b@webintent.example | Operations Manager |
-| support.a@webintent.example / support.b@webintent.example | Support Agent A / B |
-| analyst.a@webintent.example / analyst.b@webintent.example | Analyst |
+| ops.a@webintent.example | Operations Manager |
+| ops.b@webintent.example | Operations Manager |
+| support.a@webintent.example | Support Agent |
+| support.b@webintent.example | Support Agent |
+| analyst.a@webintent.example | Analyst |
+| analyst.b@webintent.example | Analyst |
 
-All use the password you set locally. Addresses are synthetic. Support users receive assigned tickets and minimum associated customer/order/payment context. Analysts cannot access customer/ticket detail and receive masked customer fields in orders. Roles come from server sessions.
+Stop existing servers, then use `scripts/start.ps1 -Demo` to record writes on a separate fixture. The first launch securely prompts for a password and creates `.tmp/task06-demo/recording.db`. Later launches preserve that state. For an existing recording fixture, `scripts/start.ps1 -Demo -SetDemoPassword` securely configures a new password. No fault injector or test-only HTTP control runs in this mode. [Recording and reset runbook](docs/DEMO_RUNBOOK.md).
 
-## Data maintenance
+## Supported objectives
 
-Fixture `webintentos-demo-v1.1`: 4 roles, 7 users, 120 customers, 60 products/inventory rows, 600 orders, 1,200 items, 700 payment attempts, 100 tickets and 3 historical simulated refunds. About 12 months of business activity; fixed demo clock 5 December 2026 at 12:00 Asia/Kolkata. Real UTC time governs sessions. Canonical Task 00 fixtures are preserved.
+Enter one objective in **Business objective**, choose **Plan objective**, review the steps and choose **Execute workflow**. Refund simulation requires exact confirmation.
+
+| Exact objective | Suggested account |
+| --- | --- |
+| `Find why the payment for ORD-0101 failed` | ops.a |
+| `Compare SKU-001, SKU-002 and SKU-003` | analyst.a or ops.a |
+| `Show products below their reorder point` | analyst.a or ops.a |
+| `Export November 2026 net receipts report as CSV` | analyst.a |
+| `Open my unresolved tickets for customer CUS-007` | support.a |
+| `Show Asha Demo's tickets` | ops.a, then clarify |
+| `Assign TKT-002 to support agent B` | ops.a or admin |
+| `Simulate a refund of INR 500 for PAY-0102 because of a damaged item` | ops.a or admin |
+
+An Analyst requesting the refund must receive a denial. Support users see assigned tickets and limited related context. Analysts cannot access customer/ticket detail. Manual forms use the same gateway.
+
+Comparison costs 5 from dashboard and 2 after validating a current actor-owned Products result. These are modeled operation weights. Route/selection alone cannot prove freshness. Reports use Asia/Kolkata boundaries with exclusive end dates. The fixture business clock stays at **5 December 2026, 12:00 Asia/Kolkata**, even when recorded later.
+
+## Actual evaluation
+
+Accepted Task 05 checkpoint: `1437068`. Evaluated application source: `57364f1`. Task 06 preserves application code and frozen benchmark evidence.
+
+| Measure | Observed result |
+| --- | --- |
+| Intent recognition | **21/30, 70%** |
+| Parameter exact match | **25/30, 83.33%** |
+| Scripted UI goals | **54/54** |
+| Manual / intent interactions | **111 / 96** |
+| Aggregate / median paired reduction | **13.51% / 0%** |
+| Returned optimal plans / total bounded cases | **60/60 / 129** |
+| Forbidden requests blocked | **17/17** |
+| Correlated rejection audits | **3/17**, incomplete |
+| Recoverable faults recovered | **5/5** |
+| Integrity agreement | **21/21**, zero false successes |
+| Accepted regression baseline | **199 backend + 22 frontend + 10 browser = 231**, build passed |
+
+The 90% recognition, 85% extraction and 30% median interaction-reduction proposals were missed. The same development agent authored the post-development corpus and froze labels before execution. This is a controlled scripted study with **zero human participants** and no measured human speedup. Returned-plan optimality is separate from 129 bounded outcomes, including no-path and budget exhaustion.
+
+API sequence p95 spans **365.59–889.00 ms**, 30 samples per eight workflows, excluding auth/setup/human/UI. Real local HTTP read p95 was **22.29/96.12/207.83/412.66 ms** at 1/5/10/20 clients, 60 requests each, zero failures among 240 requests. Twenty-client p95 missed the 300 ms proposal. [Methods and all CSV/JSON/chart assets](benchmarks/README.md).
+
+![Measured interaction reductions, including regressions](benchmarks/charts/04-interaction-reduction.png)
+
+## Security, persistence and recovery
+
+Argon2 hashes, HttpOnly sessions, exact Origin and per-session CSRF protect mutations. The server supplies trusted role/scope facts. Protected writes recheck approval fields, current permissions and versions, then atomically commit business changes and execution/audit evidence. Persistent idempotency reconciles duplicate execution and lost postcommit responses. A missing browser acknowledgment leaves presentation pending. Reopen the result rather than submit a new financial request.
+
+Search limits: 5,000 states, 12 actions, 500 ms. Retry/replan limits: two each. Deadlines are cooperative. SQLite persists business data, workflows, report artifacts, approvals, idempotency and audit. Startup never reseeds or calls `create_all`.
+
+[Same-origin deployment preparation](docs/DEPLOYMENT.md) covers built frontend serving, HTTPS proxying, Secure cookies, persistent database paths and backup. **Actual status: local only. No public deployment, remote push or submission.**
+
+## Verify and explore
 
 ```powershell
 .\scripts\seed.ps1 -ValidateOnly
-# Explicitly replaces recognized demo records/history; prompts for a new password:
-.\scripts\seed.ps1 -ResetDemo
-```
-
-Reset requires the exact demo marker and development/test mode and is transactional. It refuses unrecognized databases. Do not reset while collecting benchmark evidence. Password setup is the non-destructive alternative for account access.
-
-Schema is Alembic-backed at `0002_engine`; startup does not call `create_all`. Run setup (or Alembic upgrade head) before launching an older checkout. The workflow migration preserves existing business data. Foreign keys, money/stock checks, uniqueness and optimistic versions are enforced. Simulation-only refund writes require exact approval and transactional idempotency; PostgreSQL is untested.
-
-## Verification
-
-```powershell
 .\scripts\test.ps1
-# With both app servers stopped and Microsoft Edge installed:
+# Stop servers first; browser tests use isolated databases on ports 8000/5173:
 .\scripts\test.ps1 -Browser
+backend/.venv/Scripts/python.exe scripts/audit_secrets.py
+backend/.venv/Scripts/python.exe benchmarks/scripts/validate_artifacts.py
 ```
 
-Browser tests start their own servers on 8000/5173 with separate fresh `.tmp/browser-*.db` files, then stop their own processes. They refuse occupied ports. Test credentials live only in isolated fixtures. [Screenshots](docs/screenshots) come from that actual app and equivalent synthetic data.
+Tests use separate fixtures. Browser regression refreshes historical screenshot paths. Frozen Task 05 captures remain in `benchmarks/`. [Final release verification](docs/TASK_06_COMPLETION_REPORT.md) · [Machine-readable release evidence](submission/release-verification.json).
 
-Equivalent commands, from the repository root unless noted:
+| Directory | Contents |
+| --- | --- |
+| `backend/app`, `backend/migrations` | Application and schema migrations |
+| `frontend/src` | Enterprise workspace and UI tests |
+| `backend/tests`, `frontend/e2e` | Security, integrity and genuine browser regression |
+| `scripts` | Setup, seed, password configuration, native launcher and release tooling |
+| `benchmarks` | Frozen datasets, raw/results, reproducible scripts, charts and captures |
+| `submission` | Exact asset index, diagrams, release checklist and dependency notices |
+| `docs` | Architecture, security, evaluation, presentation, demo and submission text |
 
-```powershell
-python -m venv backend/.venv
-backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.lock.txt --index-url https://pypi.org/simple
-backend/.venv/Scripts/python.exe scripts/configure_local.py
-backend/.venv/Scripts/python.exe -m alembic -c backend/alembic.ini upgrade head
-$env:PYTHONPATH = (Resolve-Path backend).Path
-backend/.venv/Scripts/python.exe -m app.db.seed
-backend/.venv/Scripts/python.exe -m pytest backend/tests -q
-# In frontend/:
-npm ci --offline=false --registry=https://registry.npmjs.org/ --no-audit --no-fund
-npm test
-npm run build
-npm run smoke
-```
+## Limits and future scope
 
-Actual results: [Task 02 completion report](docs/TASK_02_COMPLETION_REPORT.md), with the earlier [Task 01 baseline](docs/TASK_01_COMPLETION_REPORT.md). Exact versions: [dependency inventory](docs/DEPENDENCIES.md), `backend/requirements.lock.txt` and `frontend/package-lock.json`. Python lock freezes all transitive versions but does not provide package hashes. Production deployment/hardening is future work.
+Limited paraphrase coverage, single-node SQLite, process-local throttling, sequential synchronous execution, cooperative deadlines, partial rejection auditing, owner-only history, capped reads and incomplete accessibility certification remain. Local static/configuration tests do not certify a deployed TLS service or enterprise capacity. [Known limitations](docs/KNOWN_LIMITATIONS.md).
 
-## API and task boundaries
+Future work includes independently evaluated language coverage, complete rejection auditing, human usability research, accessibility review and separately validated production persistence/execution. No distributed architecture or runtime LLM integration is claimed.
 
-Implemented: `/health`, `/ready`; `/api/v1/auth/login`, `/auth/logout`, `/auth/me`, `/dashboard/summary`, `/customers`, `/products`, `/inventory`, `/orders`, `/payments`, `/tickets` (all business/auth routes share `/api/v1`). Lists have bounded `page`, `page_size`, `q`; orders/payments/tickets accept status, inventory accepts `low_stock`. OpenAPI documents typed schemas.
+## AI and third-party disclosure
 
-API login requires JSON email/password and `Origin: http://localhost:5173`. Preserve the HttpOnly cookie. `/auth/me` returns a per-session CSRF token; every mutation endpoint requires the cookie, exact Origin and `X-CSRF-Token`. Blank/short secrets and insecure production settings fail validation. Refund execution is simulation-only and cannot bypass the persistent approval/idempotency gateway.
-
-[Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/SYSTEM_ARCHITECTURE.md) · [Data baseline](docs/DATA_MODEL.md) · [Security](docs/SECURITY_DESIGN.md) · [Scenarios](docs/DEMO_SCENARIOS.md) · [Task 01 decisions](docs/TASK_01_ARCHITECTURE_NOTES.md) · [AI disclosure](docs/AI_USE_DISCLOSURE.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Compliance](docs/HACKATHON_COMPLIANCE.md).
-
-Task 05 is complete for review. No remote, deployment or submission exists. Task 06 has not started and requires subsequent authorization. See the [Task 05 report](docs/TASK_05_COMPLETION_REPORT.md) and [measured summary](docs/FINAL_EVALUATION_SUMMARY.md). See the [Task 03 completion report](docs/TASK_03_COMPLETION_REPORT.md) and [screenshot index](docs/TASK_03_SCREENSHOT_INDEX.md).
-
-## Using the intent engine
-
-Enter an objective in the command bar, review the generated plan and modeled cost, then choose **Execute workflow**. Examples:
-
-- `Find why the payment for ORD-0101 failed`
-- `Compare SKU-001, SKU-002 and SKU-003`
-- `Show products below their reorder point`
-- `Export last month net receipts report as CSV`
-- `Open my unresolved tickets for customer CUS-007`
-- `Show Asha Demo's tickets` (requires authorized customer selection)
-- `Assign TKT-002 to support agent B` (Operations Manager or Administrator)
-- `Simulate a refund of INR 500 for PAY-0102 because of a damaged item` (exact self-confirmation required)
-
-Comparison from dashboard costs 5 in the current model; repeating it on Products with a validated actor-owned cache costs 2. These are modeled operation weights, not human click counts or measured latency. Route/selection alone cannot prove freshness. Changing product/inventory versions forces retrieval again.
-
-Business status and presentation status are separate. The browser acknowledges only after a matching result is rendered on the issued route. A disconnected browser can leave verified business state with presentation pending. Open the persisted workflow from Workflow center to resume/display it. Stale-state replanning increments the revision and requires another explicit execute; changed refund approvals are invalidated and must be confirmed again. Retries are bounded to two, replans to two, search to 5,000 states / 12 actions / 500ms. Handler deadlines are cooperative checks, not interruptible worker timeouts.
-
-New APIs: POST `/api/v1/intents`, POST `/intents/{id}/clarify`; GET `/workflows`, GET `/workflows/{id}`; POST `/workflows/{id}/execute`, `/cancel`, `/ui-ack`; POST `/approvals/{id}/decision`; GET `/audit`; GET `/reports/{id}` and `/download`. All share `/api/v1`. POST `/actions/{registered_action_id}` is the manual-step dispatch boundary: it accepts an owned workflow ID, matching step ID and idempotency key, and uses the same execution gateway. It cannot execute arbitrary arguments or skip prerequisites. Task 03 adds POST `/manual-workflows`, a strict structured adapter into that same planner and dispatcher, plus scoped detail GETs for orders, payments, products, customers and tickets, `/eligible-agents`, `/report-artifacts` and `/dashboard/analytics`. Order/payment lists accept ISO `start` and exclusive `end`; products accept category and tickets accept priority.
-
-Read results are capped at 100 rows; bounded monthly reports contain aggregate synthetic values, not raw customer exports. Supported dates: today, yesterday, this/last month, named month with optional year, or `YYYY-MM-DD to YYYY-MM-DD` with an exclusive end (maximum 366 days). Negated, conditional, compound and unsupported objectives are rejected/clarified. The parser is a limited deterministic grammar, not unrestricted natural-language understanding.
-
-Evidence: [Task 02 report](docs/TASK_02_COMPLETION_REPORT.md), [actual plans and measured development observations](docs/evidence/task02-scenarios.json), and `docs/screenshots/task02-*.png`. TestClient evidence intentionally leaves presentation pending; live browser tests independently verify acknowledgment. No Task 05 benchmark or held-out accuracy claim exists.
-
-## Task 03 workspace
-
-Use **Ctrl+K / Cmd+K** to focus the global objective input. Examples opens a searchable, role-aware supported-command guide. Review the generated plan before execution. Workflow Intelligence Studio renders persisted sequential steps; select a node to inspect permissions, inputs, preconditions, modeled effects, actual output and verification/retry evidence. Execution history reopens owned workflows; Audit center shows owned events, not organization-wide audit access.
-
-Manual controls provide product selection/comparison, payment investigation, ticket assignment, report preview/CSV and confirmed simulation refunds. Open a row's detail view for related records and authorized actions. Manual forms use the same workflow policies as intent commands. Refund amounts preserve paise and require exact confirmation; no real payment integration exists. Reports use Asia/Kolkata business boundaries with an exclusive end date. Dashboard labels distinguish gross receipts, simulated refunds and net receipts.
-
-The Interaction comparison page starts an opt-in, memory-only practice trial. It counts completed text-field changes, selections, labeled clicks, submissions, clarification responses and confirmations. Submit-button clicks are represented by one submission; raw keystrokes, field values, passwords and actor identity are excluded. Trial start/end are markers, excluded from interaction totals. Finish records the operator's declared outcome and freezes collection. Reload/sign-out clears the trial; export saves only observed event types, control labels and elapsed times. Workflow timings are separate system measurements. Controlled human trials and efficiency claims remain Task 05 work.
-
-Task 03 verification: 104 backend tests, 15 React tests and 8 browser tests passed; TypeScript/production build passed. Browser journeys cover all ten canonical scenarios using isolated data. Native startup and owner-data integrity checks are recorded in the completion report. No new dependencies were installed. Limits include bounded offline grammar, sequential synchronous execution, owner-only history, capped result sets and accessibility checks without a WCAG certification.
-
-## Task 04 hardening and production-oriented configuration
-
-Task 04 adds complete approval-field binding, strict result identity/value verification, checksum checks on workflow/history/cache paths, current-permission history redaction, bounded streamed request bodies, production Host/origin validation, and an evidence-driven Trust and Reliability panel in Studio. Production documentation endpoints are disabled. The cookie/session, approval and dispatcher architecture remains unchanged. See [security validation](docs/SECURITY_VALIDATION.md), [42-requirement matrix](docs/REQUIREMENT_VERIFICATION_MATRIX.md) and [failure matrix](docs/FAILURE_RECOVERY_MATRIX.md).
-
-The optional same-origin strategy is implemented without public deployment:
-
-1. Run `npm run build` in frontend; production browser code uses `/api/v1`, including CSV downloads.
-2. Configure production environment using `.env.production.example` as a template: fresh secret, exact HTTPS origin, Secure cookies, absolute persistent SQLite path and `SERVE_FRONTEND=true`.
-3. Apply Alembic migrations explicitly to that deployment database. Serve the API/build behind a trusted TLS reverse proxy preserving the configured Host. Restrict database/directory permissions and provide backups separately.
-
-The built app and authentication/header/static configuration are tested locally; no public proxy/TLS deployment is claimed. SQLite write decisions use BEGIN IMMEDIATE and a 10-second busy timeout; this is single-node evidence. Process-local login throttling, cooperative deadlines, hashless dependency pins, owner-only audit and incomplete accessibility certification remain limitations. Full production readiness is not claimed.
-
-A lost response after a committed write is recovered through persisted idempotency/step/artifact evidence on explicit authenticated resume. A lost browser acknowledgment leaves business verification intact and presentation pending; reopen history and use Open result view. Do not create a new financial request to repair presentation. The Trust panel reports only available persisted evidence; historical executions without new metadata show Evidence unavailable.
-
-Task 05 now records scripted controlled trials and latency percentiles; its corpus is post-development rather than independently pre-frozen. The event collector excludes passwords even inside instrumented forms, freezes completed/failed/denied trials, and distinguishes observed interaction time from workflow system timing. No held-out corpus was opened or tuned. Task 04 ended at review; the separately authorized Task 05 results appear below.
-
-
-## Task 05 measured evaluation
-
-Application source remains `57364f1`; only evaluation infrastructure/evidence changed. [Reproduce benchmarks](benchmarks/README.md), [read results](docs/BENCHMARK_RESULTS.md), or use the [judge summary](docs/FINAL_EVALUATION_SUMMARY.md).
-
-Post-development corpus: **21/30 goal recognition, 25/30 parameter exact match**. Nine scenarios / 54 scripted UI trials all met independent goals and three-way event-count validation. Manual versus intent used **111 versus 96 interactions**: **13.51% aggregate, 0% median paired reduction**, missing the proposed 30% median target. This is scripted behavior, not a human usability/speed study.
-
-Returned planner paths matched the exhaustive optimum **60/60** (129 total bounded cases retained); actual context cost is **5→2**. Defined forbidden/unapproved requests blocked **17/17**, with zero unauthorized/extra duplicate effects, but only **3/17** correlated rejection audits. Recoverable faults **5/5**; independent integrity **21/21**, zero false successes. Latency profiles contain 30 samples for each of eight workflows; final tests remain **199 backend + 22 frontend + 10 browser**, build passed. These are limited measured results, not unrestricted language understanding, universal security or enterprise capacity. Task 06 remains unstarted.
+Codex assisted implementation, tests, evaluation and release materials. The owner must verify and understand the work. Data comes from the deterministic synthetic generator. Product screenshots are genuine, and charts derive from measured artifacts. [Full disclosure](docs/AI_USE_DISCLOSURE.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md). Original project licensing remains the owner's decision. Upstream license terms continue to apply.

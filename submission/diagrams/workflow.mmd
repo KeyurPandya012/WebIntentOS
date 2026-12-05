@@ -1,0 +1,14 @@
+flowchart TD
+  N0["1. User submits an objective from an authenticated workspace"]
+  N1["2. Parse typed goal, resolve scoped entities or request clarification"]
+  N2["3. Build current state and review a bounded least-cost plan"]
+  N3["4. User executes; sensitive refund simulation pauses for exact approval"]
+  N4["5. Recheck authority / versions; execute registered action transactionally"]
+  N5["6. Verify fresh persisted state; reconcile durable evidence on safe resume"]
+  N6["7. Apply allowlisted UI effects; acknowledge the matching rendered result"]
+  N0 --> N1
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N4 --> N5
+  N5 --> N6

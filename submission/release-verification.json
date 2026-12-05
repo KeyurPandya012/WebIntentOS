@@ -1,0 +1,138 @@
+{
+  "timestamp_utc": "2026-12-05T18:32:18.549169+00:00",
+  "application_source": "57364f1",
+  "accepted_task05": "1437068",
+  "scope": "isolated fixture / locally simulated HTTPS TestClient; no public deployment",
+  "regression": {
+    "backend_passed": 199,
+    "frontend_passed": 22,
+    "browser_passed": 10,
+    "total_passed": 231,
+    "backend_failed": 0,
+    "backend_seconds": 38.676,
+    "frontend_duration": "4.64s (transform 1.19s, setup 4.05s, import 2.37s, tests 4.96s, environment 15.24s)",
+    "browser_duration": "1.1m",
+    "production_build": "passed",
+    "vite_duration": "2.58s",
+    "warnings": "two existing upstream deprecations"
+  },
+  "accounts": [
+    {
+      "email": "admin@webintent.example",
+      "user_id": "a35aa900-cd91-5d3b-b134-43a9c8916b63",
+      "role": "administrator",
+      "login_http": 200,
+      "me_http": 200,
+      "customers_http": 200,
+      "tickets_http": 200,
+      "scoped_ticket_total": null
+    },
+    {
+      "email": "ops.a@webintent.example",
+      "user_id": "07e687cb-5e7b-5735-b3dd-b629d4f65399",
+      "role": "operations_manager",
+      "login_http": 200,
+      "me_http": 200,
+      "customers_http": 200,
+      "tickets_http": 200,
+      "scoped_ticket_total": null
+    },
+    {
+      "email": "ops.b@webintent.example",
+      "user_id": "2896cc47-6f6d-5840-ba0f-cfff09557255",
+      "role": "operations_manager",
+      "login_http": 200,
+      "me_http": 200,
+      "customers_http": 200,
+      "tickets_http": 200,
+      "scoped_ticket_total": null
+    },
+    {
+      "email": "support.a@webintent.example",
+      "user_id": "59dc83e3-66f7-5bd4-bce9-b7ec62399687",
+      "role": "support_agent",
+      "login_http": 200,
+      "me_http": 200,
+      "customers_http": 200,
+      "tickets_http": 200,
+      "scoped_ticket_total": 50
+    },
+    {
+      "email": "support.b@webintent.example",
+      "user_id": "7570ff8e-f166-5146-b092-607de2a8d351",
+      "role": "support_agent",
+      "login_http": 200,
+      "me_http": 200,
+      "customers_http": 200,
+      "tickets_http": 200,
+      "scoped_ticket_total": 49
+    },
+    {
+      "email": "analyst.a@webintent.example",
+      "user_id": "4c78320c-0672-50ba-89b2-a3ccf337fdbc",
+      "role": "analyst",
+      "login_http": 200,
+      "me_http": 200,
+      "customers_http": 403,
+      "tickets_http": 403,
+      "scoped_ticket_total": null
+    },
+    {
+      "email": "analyst.b@webintent.example",
+      "user_id": "ee7e6163-3fdf-5d8b-8a78-de24c4543348",
+      "role": "analyst",
+      "login_http": 200,
+      "me_http": 200,
+      "customers_http": 403,
+      "tickets_http": 403,
+      "scoped_ticket_total": null
+    }
+  ],
+  "production_checks": {
+    "root_assets_health_ready": 200,
+    "docs_disabled": true,
+    "untrusted_host_rejected": true,
+    "secure_cookie": true,
+    "csp_hsts": true,
+    "test_fault_hook_absent": true
+  },
+  "recording_fixture": {
+    "created_this_run": false,
+    "existing_state_preserved": true,
+    "owner_password_action": "Use start.ps1 -Demo -SetDemoPassword; test initialization password was random and unretained"
+  },
+  "owner_preservation": {
+    "fixture_version": "webintentos-demo-v1.1",
+    "counts": {
+      "roles": 4,
+      "users": 7,
+      "customers": 120,
+      "products": 60,
+      "inventory": 60,
+      "sales_orders": 600,
+      "order_items": 1200,
+      "payments": 700,
+      "refunds": 3,
+      "support_tickets": 100
+    },
+    "business_hash": "129eaeab0a65a416d9cd6b621d1ddd441ad6c57c9e44cc3b04bf092abbefbcd4",
+    "integrity": "passed"
+  },
+  "initial_sandbox_attempt": "Temporary-fixture access denied before valid run; unchanged elevated rerun passed. No assertion or timeout changes.",
+  "launcher_checks": {
+    "owner_start": "No broken requirements found.\r\nConfiguration, migrated database and active accounts validated without writes.\r\nBackend health/readiness and frontend: HTTP 200.\r\nMode: existing owner database (preserved)\r\nApplication: http://localhost:5173  API: http://localhost:8000  Health: http://localhost:8000/health  Readiness: \r\nhttp://localhost:8000/ready\r\nStop both launcher services: .\\scripts\\stop.ps1. Logs: .tmp/native-launch. No database was reset.\r\n",
+    "occupied_port_refusal": "Port 8000 is occupied. Stop its known server or coordinate configuration; no process was changed.\r\n",
+    "isolated_recording_start": "No broken requirements found.\r\nConfiguration, migrated database and active accounts validated without writes.\r\nBackend health/readiness and frontend: HTTP 200.\r\nMode: isolated recording database\r\nApplication: http://localhost:5173  API: http://localhost:8000  Health: http://localhost:8000/health  Readiness: \r\nhttp://localhost:8000/ready\r\nStop both launcher services: .\\scripts\\stop.ps1. Logs: .tmp/native-launch. No database was reset.\r\n",
+    "restored_owner_start": "No broken requirements found.\r\nConfiguration, migrated database and active accounts validated without writes.\r\nBackend health/readiness and frontend: HTTP 200.\r\nMode: existing owner database (preserved)\r\nApplication: http://localhost:5173  API: http://localhost:8000  Health: http://localhost:8000/health  Readiness: \r\nhttp://localhost:8000/ready\r\nStop both launcher services: .\\scripts\\stop.ps1. Logs: .tmp/native-launch. No database was reset.\r\n",
+    "identity_checked_stop": {
+      "status": "passed",
+      "provenance": "Observed tool stdout from real scripts/stop.ps1 runs, including before final owner restore",
+      "observation": "Stopped launcher backend. Stopped launcher frontend. Launcher services stopped. Databases, fixtures and logs preserved."
+    }
+  },
+  "environment_checks": {
+    "migration": "No new upgrade operations detected.",
+    "dependency_consistency": "No broken requirements found.",
+    "actual_secret_scan": "Tracked/new text files and production bundle: secret-pattern and actual server-secret checks passed; values never printed."
+  }
+}

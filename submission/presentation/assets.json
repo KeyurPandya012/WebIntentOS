@@ -1,0 +1,321 @@
+{
+  "policy": "References original measured figures and genuine captures; no large files copied",
+  "application_source": "57364f1",
+  "assets": [
+    {
+      "path": "benchmarks/charts/01-intent-confusion.png",
+      "bytes": 185708,
+      "sha256": "477f975987dbbcc2b72945e73819fa89e4c7747a184c45002fdc7aa76f2d0f82"
+    },
+    {
+      "path": "benchmarks/charts/01-intent-confusion.source.json",
+      "bytes": 95,
+      "sha256": "01c26b39a2f347c43e8a6197ba7130774c66da47c60e23666c05521e914262c2"
+    },
+    {
+      "path": "benchmarks/charts/01-intent-confusion.svg",
+      "bytes": 82344,
+      "sha256": "158f2d5ce8f520d9065401986239eb71e83f829e928eb527ddad627f18e9c41b"
+    },
+    {
+      "path": "benchmarks/charts/02-recognition-parameters.png",
+      "bytes": 57312,
+      "sha256": "3bf462c90a5b49be2e5119410e5f7cb6d9ff09bc94ec96c4cac6973b76a24fb3"
+    },
+    {
+      "path": "benchmarks/charts/02-recognition-parameters.source.json",
+      "bytes": 92,
+      "sha256": "bb4723d946f27ffd2709de6ad5442f065090253e60822e713917c15e801c050d"
+    },
+    {
+      "path": "benchmarks/charts/02-recognition-parameters.svg",
+      "bytes": 38372,
+      "sha256": "d097d94bb183eea4be1a228eb150d857de7e59417b72912202967dcf6e70c718"
+    },
+    {
+      "path": "benchmarks/charts/03-interaction-counts.png",
+      "bytes": 59497,
+      "sha256": "f80353a2c574f5f51c5576979424aecae3913367e2b83b6891b5813c43a5a3a7"
+    },
+    {
+      "path": "benchmarks/charts/03-interaction-counts.source.json",
+      "bytes": 94,
+      "sha256": "78041e2ad0c786fd81a52eca7e45e42bd96d9e448944b786dd9b3a0bdeae6fa5"
+    },
+    {
+      "path": "benchmarks/charts/03-interaction-counts.svg",
+      "bytes": 47513,
+      "sha256": "0b5ab09b7b74fb001eed227177bb88a95318c52a26df4672ed8af41960eeed52"
+    },
+    {
+      "path": "benchmarks/charts/04-interaction-reduction.png",
+      "bytes": 57149,
+      "sha256": "6e229bbb46e189e479107b2df4d4a853c00204da209b116e1d1f2163bb0f64dd"
+    },
+    {
+      "path": "benchmarks/charts/04-interaction-reduction.source.json",
+      "bytes": 94,
+      "sha256": "78041e2ad0c786fd81a52eca7e45e42bd96d9e448944b786dd9b3a0bdeae6fa5"
+    },
+    {
+      "path": "benchmarks/charts/04-interaction-reduction.svg",
+      "bytes": 39026,
+      "sha256": "982eca3f3f574a253c8d7993e03594f8063845df180c34258797974b96081668"
+    },
+    {
+      "path": "benchmarks/charts/05-context-cost.png",
+      "bytes": 84637,
+      "sha256": "127a9cb94d0676cfccfb0e08aa00777be0d524c806f8874b8ac6c6ff1784385f"
+    },
+    {
+      "path": "benchmarks/charts/05-context-cost.source.json",
+      "bytes": 93,
+      "sha256": "333d42990c1afee813c1beb441e0713e76db734ff7e7b6451fc5ae76e2ab32d8"
+    },
+    {
+      "path": "benchmarks/charts/05-context-cost.svg",
+      "bytes": 50827,
+      "sha256": "9f7f326b7168d41192e5a89389364728ed3cfe6af8fbe71f5e29784ee8615d8d"
+    },
+    {
+      "path": "benchmarks/charts/06-planning-latency.png",
+      "bytes": 59191,
+      "sha256": "0a633d374bb7756622e098a4b11db825525582046eb069528b4a0cdd418c610b"
+    },
+    {
+      "path": "benchmarks/charts/06-planning-latency.source.json",
+      "bytes": 92,
+      "sha256": "6fa99ad2828cea4dc5aa07e2bf45b2852d80654a7865f9542f461a660c8b53b0"
+    },
+    {
+      "path": "benchmarks/charts/06-planning-latency.svg",
+      "bytes": 50624,
+      "sha256": "4dbef31aff34bf1ead8c25aa0160397818c73c473cfcbe14d4cd6c110af8ba4f"
+    },
+    {
+      "path": "benchmarks/charts/07-execution-latency.png",
+      "bytes": 75221,
+      "sha256": "df7802af243dec6818be450b5ce76fb4fbb86d0a3151aa580f87e0b8c4bfe84d"
+    },
+    {
+      "path": "benchmarks/charts/07-execution-latency.source.json",
+      "bytes": 92,
+      "sha256": "6fa99ad2828cea4dc5aa07e2bf45b2852d80654a7865f9542f461a660c8b53b0"
+    },
+    {
+      "path": "benchmarks/charts/07-execution-latency.svg",
+      "bytes": 57220,
+      "sha256": "db234ac048bc52fe8558615e86a32c6f4120b821a88798aea10f418b97cd9009"
+    },
+    {
+      "path": "benchmarks/charts/08-latency-breakdown.png",
+      "bytes": 97854,
+      "sha256": "74d06467a9c838eb6e4430e0d19aff595fd467bc6091ead05fb30e3076fbbd3b"
+    },
+    {
+      "path": "benchmarks/charts/08-latency-breakdown.source.json",
+      "bytes": 92,
+      "sha256": "6fa99ad2828cea4dc5aa07e2bf45b2852d80654a7865f9542f461a660c8b53b0"
+    },
+    {
+      "path": "benchmarks/charts/08-latency-breakdown.svg",
+      "bytes": 67791,
+      "sha256": "7d9bb54821b39d7729b19517d3418b9e021926bd55ae0ab0a0f709b0cfad7a09"
+    },
+    {
+      "path": "benchmarks/charts/09-security-outcomes.png",
+      "bytes": 58331,
+      "sha256": "2daac8399a25efe508bcc96f196ee2e818a8633c69e90a304c35d606f8d97215"
+    },
+    {
+      "path": "benchmarks/charts/09-security-outcomes.source.json",
+      "bytes": 85,
+      "sha256": "606260505fc3785e52ac79848686356f85b3364b26512616536664922da44b47"
+    },
+    {
+      "path": "benchmarks/charts/09-security-outcomes.svg",
+      "bytes": 41639,
+      "sha256": "be4c8a9cc11fbb2ee997e39812f6a0d52d883686e7b0b884c17a1f82c7b6f64c"
+    },
+    {
+      "path": "benchmarks/charts/10-recovery-outcomes.png",
+      "bytes": 53557,
+      "sha256": "cd26ecaee90961a85f3bfc440dd248b4cc334d867fad40115595535712d3b8a0"
+    },
+    {
+      "path": "benchmarks/charts/10-recovery-outcomes.source.json",
+      "bytes": 93,
+      "sha256": "a330527fe067b70c58150831bd72859cb609fbff86404ee985f8fda7e06db346"
+    },
+    {
+      "path": "benchmarks/charts/10-recovery-outcomes.svg",
+      "bytes": 39875,
+      "sha256": "5d12b967dc76ab04b3e6b826af73e3dbb914426e24cfab6ab3793afd707ec2ce"
+    },
+    {
+      "path": "benchmarks/charts/11-concurrency-throughput.png",
+      "bytes": 67301,
+      "sha256": "635e582a138fd6e66e1760e72bc94053e47e8a5886069154ebb0424a69d913ba"
+    },
+    {
+      "path": "benchmarks/charts/11-concurrency-throughput.source.json",
+      "bytes": 98,
+      "sha256": "df4633151a9c3b236baa3e0edfbe1dd9ed2193d8f2fe11a990f1c03f1f306f48"
+    },
+    {
+      "path": "benchmarks/charts/11-concurrency-throughput.svg",
+      "bytes": 37263,
+      "sha256": "cfe48b1eeac06ce54e6397e0810948fdc3b7a3b26fd3c87e6ff327b8c8c97171"
+    },
+    {
+      "path": "benchmarks/charts/12-concurrency-p95.png",
+      "bytes": 86439,
+      "sha256": "7085c16c0f27e8ec4a646dc0fc84eba57a154d62906b95764ae9f1216c4d8206"
+    },
+    {
+      "path": "benchmarks/charts/12-concurrency-p95.source.json",
+      "bytes": 98,
+      "sha256": "df4633151a9c3b236baa3e0edfbe1dd9ed2193d8f2fe11a990f1c03f1f306f48"
+    },
+    {
+      "path": "benchmarks/charts/12-concurrency-p95.svg",
+      "bytes": 40212,
+      "sha256": "2ae251cde20b6ce7a9fe3f87474ecc0b7959aa01cef19d250ecc58235ed636e3"
+    },
+    {
+      "path": "benchmarks/charts/13-test-progression.png",
+      "bytes": 64292,
+      "sha256": "cc8f4f480ba97ba0ea0faa3e209fb501244e382525b2f125d0868a09cd151041"
+    },
+    {
+      "path": "benchmarks/charts/13-test-progression.source.json",
+      "bytes": 129,
+      "sha256": "c8518b37b00633306dd78093c8edbcbbadb80ad68db95d9bc3a42174b33b0b72"
+    },
+    {
+      "path": "benchmarks/charts/13-test-progression.svg",
+      "bytes": 43019,
+      "sha256": "9717557fd75ea4b338c97ea609ec570c7d4c3e99e565b2240e9d3a9dc24b8d2a"
+    },
+    {
+      "path": "benchmarks/charts/14-browser-scripted-times.png",
+      "bytes": 86629,
+      "sha256": "5ee338ca529ccb4a050d12b99f02ba3f9f3c91ab8912fd4200b5a5bbfa92e6b7"
+    },
+    {
+      "path": "benchmarks/charts/14-browser-scripted-times.source.json",
+      "bytes": 95,
+      "sha256": "5729cd2d37f7064b8aaa60dda9dff35315bd92a8f6eca5f717228583754e4224"
+    },
+    {
+      "path": "benchmarks/charts/14-browser-scripted-times.svg",
+      "bytes": 51653,
+      "sha256": "4862029446bcbb613c785da1dd3dab7de9842f6699a9e1a5d29aac19a738a09d"
+    },
+    {
+      "path": "benchmarks/charts/15-ui-presentation-probe.png",
+      "bytes": 61767,
+      "sha256": "bd8a3426c0ea083103faee3ba471512247b7ec053094eec70efcf60b88ebdc2e"
+    },
+    {
+      "path": "benchmarks/charts/15-ui-presentation-probe.source.json",
+      "bytes": 98,
+      "sha256": "6b904770368cd59b717339c056f4fecf31401b2de626bfc1457be2905d88b100"
+    },
+    {
+      "path": "benchmarks/charts/15-ui-presentation-probe.svg",
+      "bytes": 38768,
+      "sha256": "1b22e66fbcdc33bd0fbcae9ee420b2c439a1859cd356b55bf87222b5f7d0c832"
+    },
+    {
+      "path": "benchmarks/screenshots/QA-command-guide.png",
+      "bytes": 180865,
+      "sha256": "480daf725c4c864cdd898fd41f538d90704c4c82d53c4983562de22b809a464b"
+    },
+    {
+      "path": "benchmarks/screenshots/QA-context-plan.png",
+      "bytes": 119798,
+      "sha256": "7f31392f90928bf55f6de78e3437099108c29c9219add10753c27bb58198d674"
+    },
+    {
+      "path": "benchmarks/screenshots/QA-dashboard.png",
+      "bytes": 154313,
+      "sha256": "ad57ee9ecc52701839d82e3d9e1b1a6f44f6b56f581e1e796c1959ad2ce19c8f"
+    },
+    {
+      "path": "benchmarks/screenshots/QA-denied.png",
+      "bytes": 142283,
+      "sha256": "07ac4164347439d6af7f1accf1f189cc7e911fc42698032cbb72a7423741e138"
+    },
+    {
+      "path": "benchmarks/screenshots/QA-generated-plan.png",
+      "bytes": 199056,
+      "sha256": "1425ab3e9ed8ee6662d4e2c8e12bb6c5b057cb46d28dbc44ec7c8247993b35b2"
+    },
+    {
+      "path": "benchmarks/screenshots/QA-recovery.png",
+      "bytes": 214524,
+      "sha256": "ffbd4909878b9f40af09554fb34a5e4156493fcdfa9c3139337b7bce8f005363"
+    },
+    {
+      "path": "benchmarks/screenshots/QA-refund-confirmation.png",
+      "bytes": 161091,
+      "sha256": "c4f16a6d9aa34c4389c60daccc0f2e84992957e2570c91de28f91921c37c0102"
+    },
+    {
+      "path": "benchmarks/screenshots/QA-trust.png",
+      "bytes": 196551,
+      "sha256": "800d75a35b7d3cc82e9cc546abf01ad7524346136e4053a926665189309923ba"
+    },
+    {
+      "path": "benchmarks/screenshots/S01-intent-result.png",
+      "bytes": 144568,
+      "sha256": "4f3298f7fb756026ecbc1fa9dde9879cd430b3815cabdfb81abd3e0f7f2f2f8e"
+    },
+    {
+      "path": "benchmarks/screenshots/S01-studio-trust.png",
+      "bytes": 202220,
+      "sha256": "dce2823e6892944ace6ab583e12e2c1e0ed6b95263da8b59b9a88163b346853b"
+    },
+    {
+      "path": "benchmarks/screenshots/S02-intent-result.png",
+      "bytes": 217511,
+      "sha256": "838edd8315c110f73a06375a184eb56a5840e9c345646367ca077f01365bd1f1"
+    },
+    {
+      "path": "benchmarks/screenshots/S03-intent-result.png",
+      "bytes": 156029,
+      "sha256": "374e6aed549653d0d9d5abf88dd346971f168880083faf60b917dbfe9541c146"
+    },
+    {
+      "path": "benchmarks/screenshots/S04-intent-result.png",
+      "bytes": 179604,
+      "sha256": "37930435d7ba197214cb6ce1d6ca277fa9a786bedf58d36bc20150b2ef5a6364"
+    },
+    {
+      "path": "benchmarks/screenshots/S05-intent-result.png",
+      "bytes": 132283,
+      "sha256": "d9d26ba9aeef1f3dcb1932ddda8ba0dfb73a599514c91e23ba428fe1e4cf4549"
+    },
+    {
+      "path": "benchmarks/screenshots/S06-intent-result.png",
+      "bytes": 144888,
+      "sha256": "1dba2d5dc093fe9aba714ce86e19d2344ba77afe2a93a7976027da11a9d5c36b"
+    },
+    {
+      "path": "benchmarks/screenshots/S07-intent-result.png",
+      "bytes": 131029,
+      "sha256": "847ae93ebca5373e9fef7b095e2b02f3744ba071a74226b9f5c7e6a16d96691e"
+    },
+    {
+      "path": "benchmarks/screenshots/S09-intent-result.png",
+      "bytes": 179467,
+      "sha256": "78b825a049a1a4785d173cdc5b37440b7793913ca659d571426dd48f23e62c05"
+    },
+    {
+      "path": "benchmarks/screenshots/S10-intent-result.png",
+      "bytes": 135978,
+      "sha256": "df720a196e0f2d2a3f3b75c4ea52c7f2244250e2213870a9a3edaba4409a8f59"
+    }
+  ]
+}

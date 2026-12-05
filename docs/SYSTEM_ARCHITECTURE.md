@@ -1,5 +1,7 @@
 # System architecture
 
+Historical Task 00 design proposal. For implemented release components and actual module paths, read [RELEASE_ARCHITECTURE.md](RELEASE_ARCHITECTURE.md). The optional LLM concept below was not implemented; the released interpreter is deterministic and offline.
+
 Proposed architecture; no modules below have been implemented. One React SPA and one FastAPI modular monolith share one SQLite database. A single API process is the MVP execution boundary. No autonomous browser, arbitrary code tool, microservices or external payment provider is part of runtime execution.
 
 ## 1. High-level system

@@ -1,0 +1,1596 @@
+{
+  "source": "Actual locked and installed package metadata; license metadata is not a legal review",
+  "packages": [
+    {
+      "ecosystem": "python",
+      "name": "alembic",
+      "locked_version": "1.17.2",
+      "installed_version": "1.17.2",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "annotated-doc",
+      "locked_version": "0.0.7",
+      "installed_version": "0.0.7",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "annotated-types",
+      "locked_version": "0.8.0",
+      "installed_version": "0.8.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "anyio",
+      "locked_version": "4.16.0",
+      "installed_version": "4.16.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "argon2-cffi",
+      "locked_version": "25.1.0",
+      "installed_version": "25.1.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "argon2-cffi-bindings",
+      "locked_version": "26.2.0",
+      "installed_version": "26.2.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "certifi",
+      "locked_version": "2026.11.20",
+      "installed_version": "2026.11.20",
+      "license": "MPL-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "cffi",
+      "locked_version": "2.1.1",
+      "installed_version": "2.1.1",
+      "license": "MIT-0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "click",
+      "locked_version": "8.5.1",
+      "installed_version": "8.5.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "colorama",
+      "locked_version": "0.4.6",
+      "installed_version": "0.4.6",
+      "license": "not declared in metadata"
+    },
+    {
+      "ecosystem": "python",
+      "name": "fastapi",
+      "locked_version": "0.136.3",
+      "installed_version": "0.136.3",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "greenlet",
+      "locked_version": "3.5.6",
+      "installed_version": "3.5.6",
+      "license": "MIT AND PSF-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "h11",
+      "locked_version": "0.16.0",
+      "installed_version": "0.16.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httpcore",
+      "locked_version": "1.0.9",
+      "installed_version": "1.0.9",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httpx",
+      "locked_version": "0.28.1",
+      "installed_version": "0.28.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "idna",
+      "locked_version": "3.21",
+      "installed_version": "3.21",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "iniconfig",
+      "locked_version": "2.3.1",
+      "installed_version": "2.3.1",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "Mako",
+      "locked_version": "1.4.3",
+      "installed_version": "1.4.3",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "MarkupSafe",
+      "locked_version": "3.0.4",
+      "installed_version": "3.0.4",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "packaging",
+      "locked_version": "26.4",
+      "installed_version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pluggy",
+      "locked_version": "1.7.0",
+      "installed_version": "1.7.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pycparser",
+      "locked_version": "3.12",
+      "installed_version": "3.12",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pydantic",
+      "locked_version": "2.12.5",
+      "installed_version": "2.12.5",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pydantic-settings",
+      "locked_version": "2.14.2",
+      "installed_version": "2.14.2",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pydantic_core",
+      "locked_version": "2.41.5",
+      "installed_version": "2.41.5",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "Pygments",
+      "locked_version": "2.21.0",
+      "installed_version": "2.21.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pytest",
+      "locked_version": "9.2.0",
+      "installed_version": "9.2.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "python-dotenv",
+      "locked_version": "1.2.4",
+      "installed_version": "1.2.4",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "SQLAlchemy",
+      "locked_version": "2.0.44",
+      "installed_version": "2.0.44",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "starlette",
+      "locked_version": "1.3.1",
+      "installed_version": "1.3.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "typing-inspection",
+      "locked_version": "0.4.5",
+      "installed_version": "0.4.5",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "typing_extensions",
+      "locked_version": "4.16.0",
+      "installed_version": "4.16.0",
+      "license": "PSF-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "uvicorn",
+      "locked_version": "0.40.0",
+      "installed_version": "0.40.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@acemir/cssom",
+      "locked_version": "0.9.33",
+      "installed_version": "0.9.33",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@adobe/css-tools",
+      "locked_version": "4.5.0",
+      "installed_version": "4.5.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@asamuzakjp/css-color",
+      "locked_version": "4.1.2",
+      "installed_version": "4.1.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@asamuzakjp/dom-selector",
+      "locked_version": "6.8.1",
+      "installed_version": "6.8.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@asamuzakjp/nwsapi",
+      "locked_version": "2.3.9",
+      "installed_version": "2.3.9",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/code-frame",
+      "locked_version": "7.29.17",
+      "installed_version": "7.29.17",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/helper-validator-identifier",
+      "locked_version": "7.29.17",
+      "installed_version": "7.29.17",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/runtime",
+      "locked_version": "7.29.17",
+      "installed_version": "7.29.17",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@csstools/color-helpers",
+      "locked_version": "6.1.3",
+      "installed_version": "6.1.3",
+      "license": "MIT-0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@csstools/css-calc",
+      "locked_version": "3.4.4",
+      "installed_version": "3.4.4",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@csstools/css-color-parser",
+      "locked_version": "4.2.8",
+      "installed_version": "4.2.8",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@csstools/css-parser-algorithms",
+      "locked_version": "4.0.3",
+      "installed_version": "4.0.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@csstools/css-syntax-patches-for-csstree",
+      "locked_version": "1.1.17",
+      "installed_version": "1.1.17",
+      "license": "MIT-0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@csstools/css-tokenizer",
+      "locked_version": "4.0.3",
+      "installed_version": "4.0.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/aix-ppc64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/android-arm",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/android-arm64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/android-x64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/darwin-arm64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/darwin-x64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/freebsd-arm64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/freebsd-x64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-arm",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-arm64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-ia32",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-loong64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-mips64el",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-ppc64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-riscv64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-s390x",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/linux-x64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/netbsd-arm64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/netbsd-x64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/openbsd-arm64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/openbsd-x64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/openharmony-arm64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/sunos-x64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/win32-arm64",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@esbuild/win32-ia32",
+      "locked_version": "0.28.2",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@esbuild/win32-x64",
+      "locked_version": "0.28.2",
+      "installed_version": "0.28.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@exodus/bytes",
+      "locked_version": "1.16.0",
+      "installed_version": "1.16.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@jridgewell/sourcemap-codec",
+      "locked_version": "1.6.0",
+      "installed_version": "1.6.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@playwright/test",
+      "locked_version": "1.65.2",
+      "installed_version": "1.65.2",
+      "license": "Apache-2.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-android-arm-eabi",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-android-arm64",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-android-x64",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-darwin-arm64",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-darwin-x64",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-freebsd-arm64",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-freebsd-x64",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-arm-gnueabihf",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-arm-musleabihf",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-arm64-gnu",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-arm64-musl",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-loong64-gnu",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-loong64-musl",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-ppc64-gnu",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-ppc64-musl",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-riscv64-gnu",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-riscv64-musl",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-s390x-gnu",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-x64-gnu",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-linux-x64-musl",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-openbsd-x64",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-openharmony-arm64",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-win32-arm64-msvc",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/@rollup/rollup-win32-ia32-msvc",
+      "locked_version": "4.70.0",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rollup/rollup-win32-x64-gnu",
+      "locked_version": "4.70.0",
+      "installed_version": "4.70.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rollup/rollup-win32-x64-msvc",
+      "locked_version": "4.70.0",
+      "installed_version": "4.70.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@standard-schema/spec",
+      "locked_version": "1.1.0",
+      "installed_version": "1.1.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/dom",
+      "locked_version": "10.4.2",
+      "installed_version": "10.4.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/jest-dom",
+      "locked_version": "6.9.1",
+      "installed_version": "6.9.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dom-accessibility-api",
+      "locked_version": "0.6.3",
+      "installed_version": "0.6.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/react",
+      "locked_version": "16.3.3",
+      "installed_version": "16.3.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/aria-query",
+      "locked_version": "5.0.4",
+      "installed_version": "5.0.4",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/chai",
+      "locked_version": "5.2.3",
+      "installed_version": "5.2.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/deep-eql",
+      "locked_version": "4.0.2",
+      "installed_version": "4.0.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/estree",
+      "locked_version": "1.0.11",
+      "installed_version": "1.0.11",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "locked_version": "19.3.3",
+      "installed_version": "19.3.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react-dom",
+      "locked_version": "19.3.0",
+      "installed_version": "19.3.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/expect",
+      "locked_version": "4.1.12",
+      "installed_version": "4.1.12",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/mocker",
+      "locked_version": "4.1.12",
+      "installed_version": "4.1.12",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/pretty-format",
+      "locked_version": "4.1.12",
+      "installed_version": "4.1.12",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/runner",
+      "locked_version": "4.1.12",
+      "installed_version": "4.1.12",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/snapshot",
+      "locked_version": "4.1.12",
+      "installed_version": "4.1.12",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/spy",
+      "locked_version": "4.1.12",
+      "installed_version": "4.1.12",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/utils",
+      "locked_version": "4.1.12",
+      "installed_version": "4.1.12",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "agent-base",
+      "locked_version": "7.1.4",
+      "installed_version": "7.1.4",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ansi-regex",
+      "locked_version": "5.0.1",
+      "installed_version": "5.0.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ansi-styles",
+      "locked_version": "5.2.0",
+      "installed_version": "5.2.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "aria-query",
+      "locked_version": "5.3.0",
+      "installed_version": "5.3.0",
+      "license": "Apache-2.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "assertion-error",
+      "locked_version": "2.0.1",
+      "installed_version": "2.0.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "bidi-js",
+      "locked_version": "1.1.0",
+      "installed_version": "1.1.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chai",
+      "locked_version": "6.3.0",
+      "installed_version": "6.3.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "convert-source-map",
+      "locked_version": "2.0.0",
+      "installed_version": "2.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css-tree",
+      "locked_version": "3.2.1",
+      "installed_version": "3.2.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css.escape",
+      "locked_version": "1.5.1",
+      "installed_version": "1.5.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cssstyle",
+      "locked_version": "5.3.7",
+      "installed_version": "5.3.7",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "csstype",
+      "locked_version": "3.2.4",
+      "installed_version": "3.2.4",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "data-urls",
+      "locked_version": "6.0.1",
+      "installed_version": "6.0.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "whatwg-mimetype",
+      "locked_version": "5.0.0",
+      "installed_version": "5.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "debug",
+      "locked_version": "4.4.3",
+      "installed_version": "4.4.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "decimal.js",
+      "locked_version": "10.6.0",
+      "installed_version": "10.6.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dequal",
+      "locked_version": "2.0.3",
+      "installed_version": "2.0.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dom-accessibility-api",
+      "locked_version": "0.5.16",
+      "installed_version": "0.5.16",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "entities",
+      "locked_version": "9.0.0",
+      "installed_version": "9.0.0",
+      "license": "BSD-2-Clause",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "es-module-lexer",
+      "locked_version": "2.3.2",
+      "installed_version": "2.3.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "esbuild",
+      "locked_version": "0.28.2",
+      "installed_version": "0.28.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "estree-walker",
+      "locked_version": "3.0.3",
+      "installed_version": "3.0.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expect-type",
+      "locked_version": "1.4.0",
+      "installed_version": "1.4.0",
+      "license": "Apache-2.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fdir",
+      "locked_version": "6.5.0",
+      "installed_version": "6.5.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node_modules/fsevents",
+      "locked_version": "2.3.3",
+      "installed_version": null,
+      "license": "MIT",
+      "note": "platform-specific lock entry not installed locally"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "html-encoding-sniffer",
+      "locked_version": "6.0.0",
+      "installed_version": "6.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "http-proxy-agent",
+      "locked_version": "7.0.2",
+      "installed_version": "7.0.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "https-proxy-agent",
+      "locked_version": "7.0.6",
+      "installed_version": "7.0.6",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "indent-string",
+      "locked_version": "4.0.0",
+      "installed_version": "4.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "is-potential-custom-element-name",
+      "locked_version": "1.0.1",
+      "installed_version": "1.0.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "js-tokens",
+      "locked_version": "4.0.0",
+      "installed_version": "4.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jsdom",
+      "locked_version": "27.4.0",
+      "installed_version": "27.4.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lru-cache",
+      "locked_version": "11.5.4",
+      "installed_version": "11.5.4",
+      "license": "BlueOak-1.0.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lucide-react",
+      "locked_version": "0.468.0",
+      "installed_version": "0.468.0",
+      "license": "ISC",
+      "development": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lz-string",
+      "locked_version": "1.5.0",
+      "installed_version": "1.5.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "magic-string",
+      "locked_version": "0.30.21",
+      "installed_version": "0.30.21",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mdn-data",
+      "locked_version": "2.27.1",
+      "installed_version": "2.27.1",
+      "license": "CC0-1.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "min-indent",
+      "locked_version": "1.0.1",
+      "installed_version": "1.0.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ms",
+      "locked_version": "2.1.3",
+      "installed_version": "2.1.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nanoid",
+      "locked_version": "3.3.20",
+      "installed_version": "3.3.20",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "obug",
+      "locked_version": "2.2.1",
+      "installed_version": "2.2.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "parse5",
+      "locked_version": "8.1.1",
+      "installed_version": "8.1.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pathe",
+      "locked_version": "2.0.3",
+      "installed_version": "2.0.3",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "picocolors",
+      "locked_version": "1.1.1",
+      "installed_version": "1.1.1",
+      "license": "ISC",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "picomatch",
+      "locked_version": "4.0.7",
+      "installed_version": "4.0.7",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "playwright",
+      "locked_version": "1.65.2",
+      "installed_version": "1.65.2",
+      "license": "Apache-2.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "playwright-core",
+      "locked_version": "1.65.2",
+      "installed_version": "1.65.2",
+      "license": "Apache-2.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss",
+      "locked_version": "8.5.34",
+      "installed_version": "8.5.34",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pretty-format",
+      "locked_version": "27.5.1",
+      "installed_version": "27.5.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "punycode",
+      "locked_version": "2.3.1",
+      "installed_version": "2.3.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "locked_version": "19.3.1",
+      "installed_version": "19.3.1",
+      "license": "MIT",
+      "development": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "locked_version": "19.3.1",
+      "installed_version": "19.3.1",
+      "license": "MIT",
+      "development": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-is",
+      "locked_version": "17.0.2",
+      "installed_version": "17.0.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "redent",
+      "locked_version": "3.0.0",
+      "installed_version": "3.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "require-from-string",
+      "locked_version": "2.0.2",
+      "installed_version": "2.0.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rollup",
+      "locked_version": "4.70.0",
+      "installed_version": "4.70.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "saxes",
+      "locked_version": "6.0.0",
+      "installed_version": "6.0.0",
+      "license": "ISC",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "scheduler",
+      "locked_version": "0.28.0",
+      "installed_version": "0.28.0",
+      "license": "MIT",
+      "development": false
+    },
+    {
+      "ecosystem": "npm",
+      "name": "siginfo",
+      "locked_version": "2.0.0",
+      "installed_version": "2.0.0",
+      "license": "ISC",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "source-map-js",
+      "locked_version": "1.3.0",
+      "installed_version": "1.3.0",
+      "license": "BSD-3-Clause",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "stackback",
+      "locked_version": "0.0.2",
+      "installed_version": "0.0.2",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "std-env",
+      "locked_version": "4.3.0",
+      "installed_version": "4.3.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "strip-indent",
+      "locked_version": "3.0.0",
+      "installed_version": "3.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "symbol-tree",
+      "locked_version": "3.2.4",
+      "installed_version": "3.2.4",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tinybench",
+      "locked_version": "2.9.0",
+      "installed_version": "2.9.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tinyexec",
+      "locked_version": "1.4.0",
+      "installed_version": "1.4.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tinyglobby",
+      "locked_version": "0.2.17",
+      "installed_version": "0.2.17",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tinyrainbow",
+      "locked_version": "3.2.0",
+      "installed_version": "3.2.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tldts",
+      "locked_version": "7.6.4",
+      "installed_version": "7.6.4",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tldts-core",
+      "locked_version": "7.6.4",
+      "installed_version": "7.6.4",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tough-cookie",
+      "locked_version": "6.1.0",
+      "installed_version": "6.1.0",
+      "license": "BSD-3-Clause",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tr46",
+      "locked_version": "6.0.0",
+      "installed_version": "6.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript",
+      "locked_version": "5.9.3",
+      "installed_version": "5.9.3",
+      "license": "Apache-2.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite",
+      "locked_version": "7.3.8",
+      "installed_version": "7.3.8",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vitest",
+      "locked_version": "4.1.12",
+      "installed_version": "4.1.12",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "w3c-xmlserializer",
+      "locked_version": "5.0.0",
+      "installed_version": "5.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webidl-conversions",
+      "locked_version": "8.0.1",
+      "installed_version": "8.0.1",
+      "license": "BSD-2-Clause",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "whatwg-mimetype",
+      "locked_version": "4.0.0",
+      "installed_version": "4.0.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "whatwg-url",
+      "locked_version": "15.1.0",
+      "installed_version": "15.1.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "why-is-node-running",
+      "locked_version": "2.3.0",
+      "installed_version": "2.3.0",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ws",
+      "locked_version": "8.23.1",
+      "installed_version": "8.23.1",
+      "license": "MIT",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "xml-name-validator",
+      "locked_version": "5.0.0",
+      "installed_version": "5.0.0",
+      "license": "Apache-2.0",
+      "development": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "xmlchars",
+      "locked_version": "2.2.0",
+      "installed_version": "2.2.0",
+      "license": "MIT",
+      "development": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Third-party technology and licensing
+
+Exact direct versions and declared licenses: [DEPENDENCIES.md](DEPENDENCIES.md). Complete locked/installed metadata: [submission/dependencies.json](../submission/dependencies.json). Upstream license/notice texts found in the installed distributions accompany the package as [THIRD_PARTY_NOTICES.txt](../submission/THIRD_PARTY_NOTICES.txt). Generate them from installed locked dependencies with `backend/.venv/Scripts/python.exe scripts/prepare_submission_assets.py`.
+
+React/React DOM, FastAPI, Pydantic, SQLAlchemy, Alembic, Argon2 and many tools declare MIT-family terms. Uvicorn/Starlette use BSD terms, Lucide uses ISC, and TypeScript/Playwright declare Apache-2.0. Preserve actual upstream texts rather than infer every transitive license from this short list. Platform-specific npm lock entries that are not installed locally are labeled in metadata; inspect their upstream notices if distributing those platforms. The generated metadata and notices are an attribution aid, not completed legal advice or an assertion that all dependencies share one license.
+
+The owner has not assigned an open-source license to the original project. No license grant is invented in this task. Third-party rights remain with their respective authors, and dependency distributions retain their own terms. Repositories can be shared for hackathon evaluation after owner review without claiming an unchosen project license.
+
+Synthetic business data originates in `backend/app/db/seed.py`, fixture webintentos-demo-v1.1, fixed seed 20261205. Codex authored the post-development evaluation corpus; its same-agent provenance and freeze hashes are explicit in `benchmarks/datasets/manifest.json`. No external training dataset, pretrained model or runtime model provider is used. Product screenshots are genuine Edge captures. Benchmark charts use Matplotlib 3.10.8 and NumPy 2.4.4 from an existing separate tooling environment. Their package licenses apply to those tools; no app dependency was added for plotting.
+
+Lucide supplies interface icons. Repository SVG architecture/workflow diagrams are code-authored vector diagrams; they do not imitate product screenshots. No stock photo or AI-generated bitmap asset was needed. Codex assistance is fully described in [AI_USE_DISCLOSURE.md](AI_USE_DISCLOSURE.md).
+
+Public npm/Python advisory queries in Task 04/05 sent package identifiers, not project credentials or business data. Task 05 found zero known advisories among 33 Python pins and the npm lock graph at scan time. That result is time-limited and does not guarantee absence of unknown/future vulnerabilities. Python pins lack hashes, which remains a reproducibility limitation.

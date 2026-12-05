@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="734" viewBox="0 0 1200 734" role="img" aria-label="Implemented application boundaries">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#356ee5"/></marker></defs>
+<rect width="100%" height="100%" fill="#f6f8fc"/><text x="60" y="55" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#172b49">Implemented application boundaries</text>
+<rect x="130" y="95" width="940" height="56" rx="10" fill="white" stroke="#cbd5e1"/><text x="155" y="130" font-family="Arial,sans-serif" font-size="21" fill="#172b49">React / TypeScript workspace: manual controls and written objectives</text>
+<path d="M600,152 L600,173" stroke="#356ee5" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="130" y="177" width="940" height="56" rx="10" fill="white" stroke="#cbd5e1"/><text x="155" y="212" font-family="Arial,sans-serif" font-size="21" fill="#172b49">FastAPI: authenticated session, Origin / CSRF, trusted role and resource scope</text>
+<path d="M600,234 L600,255" stroke="#356ee5" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="130" y="259" width="940" height="56" rx="10" fill="white" stroke="#cbd5e1"/><text x="155" y="294" font-family="Arial,sans-serif" font-size="21" fill="#172b49">Offline grammar and scoped entity resolver; current state and validated cache</text>
+<path d="M600,316 L600,337" stroke="#356ee5" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="130" y="341" width="940" height="56" rx="10" fill="white" stroke="#cbd5e1"/><text x="155" y="376" font-family="Arial,sans-serif" font-size="21" fill="#172b49">Bounded state-space Dijkstra: grounded actions, policy and preconditions</text>
+<path d="M600,398 L600,419" stroke="#356ee5" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="130" y="423" width="940" height="56" rx="10" fill="white" stroke="#cbd5e1"/><text x="155" y="458" font-family="Arial,sans-serif" font-size="21" fill="#172b49">Shared registered-action gateway: manual and intent execution</text>
+<path d="M600,480 L600,501" stroke="#356ee5" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="130" y="505" width="940" height="56" rx="10" fill="white" stroke="#cbd5e1"/><text x="155" y="540" font-family="Arial,sans-serif" font-size="21" fill="#172b49">SQLite transaction: business state, workflow, approval, artifact and audit</text>
+<path d="M600,562 L600,583" stroke="#356ee5" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="130" y="587" width="940" height="56" rx="10" fill="white" stroke="#cbd5e1"/><text x="155" y="622" font-family="Arial,sans-serif" font-size="21" fill="#172b49">Fresh-state verification; browser renders result and separately acknowledges</text>
+</svg>
