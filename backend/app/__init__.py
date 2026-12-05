@@ -1,0 +1,1 @@
+"""WebIntentOS application foundation."""

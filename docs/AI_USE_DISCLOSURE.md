@@ -21,6 +21,15 @@ Synthetic data is designed to be generated locally from seed v1, not imported fr
 | Stage | Tool/resource | Contribution | Verification / status |
 | --- | --- | --- | --- |
 | Task 00 | Codex / ChatGPT assistance | Documentation, research, design, repository initialization | File checks recorded in completion report; owner/PM review pending |
-| Task 01–06 | To be recorded | Code, libraries, seed generation, testing, deployment and media | Not started |
+| Task 01 | Codex assistance | Source, Alembic schema, synthetic seed, authentication/RBAC, scripts, tests and documentation | Actual results in TASK_01_COMPLETION_REPORT.md; owner/PM review pending |
+| Task 02–06 | To be recorded | Intent engine, actions, benchmarks, deployment and submission | Not started |
 
 Before submission, replace provisional dependency entries with actual inventory and retain this task-level provenance. Distinguish AI-assisted development from runtime AI features. Do not imply deterministic rules are a trained language model.
+
+## Actual Task 01 implementation
+
+Implemented with React/ReactDOM, TypeScript, Vite, Lucide icons, plain CSS, FastAPI, Pydantic/settings, SQLAlchemy, Alembic, Uvicorn and argon2-cffi. Tests use Pytest, HTTPX, Vitest, Testing Library, jsdom and Playwright with installed Microsoft Edge. Exact transitive versions are locked. Direct dependency license identifiers were inspected locally and listed in DEPENDENCIES.md; full transitive/license review remains a submission task.
+
+No Tailwind, shadcn, Recharts, React Flow, runtime LLM, external payment service or downloaded model is part of Task 01. Data was generated locally from deterministic Python logic. No prior project code was accessed/imported, paid project service used or public deployment performed.
+
+Screenshots in `docs/screenshots/` were captured by Playwright from the actual running application and a fresh isolated synthetic fixture database. They are not AI-generated images. The intent bar is scaffolding only. Test passwords are confined to isolated test fixtures; owner demo passwords are set through hidden local input and are not committed.

@@ -44,5 +44,7 @@ exports/
 Thumbs.db
 Desktop.ini
 *.tmp
+.tmp/
+artifacts/local/
 
 # Keep dependency lockfiles and Alembic migrations tracked.
