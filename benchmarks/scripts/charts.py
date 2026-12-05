@@ -41,6 +41,16 @@ def main():
  fig,ax=plt.subplots(figsize=(9,5));bottom=np.zeros(len(history))
  for index,label,color in [(1,'Backend',NAVY),(2,'Frontend',BLUE),(3,'Browser',GREEN)]:values=[r[index] for r in history];ax.bar([r[0] for r in history],values,bottom=bottom,label=label,color=color);bottom+=values
  ax.set_ylabel('Passing regression tests');ax.set_title('Recorded automated regression progression (not benchmark trial counts)');ax.legend();save('13-test-progression',fig,'Task completion reports 01–05; results/final_regression.json')
- print('Generated 13 measured PNG/SVG chart pairs')
+ browser=read('interaction_trials');fig,ax=plt.subplots(figsize=(11,5))
+ for offset,mode,color in [(-.14,'manual',NAVY),(.14,'intent',BLUE)]:
+  for i,scenario in enumerate(scenarios):
+   values=[r['scripted_completion_ms'] for r in browser if r['mode']==mode and r['scenario']==scenario and r.get('scripted_completion_ms') is not None];ax.scatter([i+offset]*len(values),values,color=color,s=35,label=mode if i==0 else None)
+ ax.set_xticks(range(len(scenarios)),scenarios);ax.set_ylabel('Scripted browser milliseconds (not human time)');ax.set_title('Observed browser goal completion · 3 samples/mode/scenario');ax.legend();ax.set_ylim(bottom=0);save('14-browser-scripted-times',fig,'results/interaction_trials.json')
+ probes=read('ui_presentation_probe');fig,ax=plt.subplots(figsize=(8,5))
+ for i,mode in enumerate(['manual','intent']):
+  values=[r['ui_result_to_ack_observed_ms'] for r in probes if r['mode']==mode and r.get('ui_result_to_ack_observed_ms') is not None];ax.scatter([i]*len(values),values,color=NAVY if i==0 else BLUE,s=50)
+ ax.set_xticks([0,1],['Manual','Intent']);ax.set_ylabel('Observed result-response to UI-ack milliseconds');ax.set_title('Presentation probe · S01, 3 samples/mode; no p95 claim');ax.set_xlim(-.6,1.6);ax.set_ylim(bottom=0);save('15-ui-presentation-probe',fig,'results/ui_presentation_probe.json')
+ print('Generated 15 measured PNG/SVG chart pairs')
 if __name__=='__main__':main()
+
 
