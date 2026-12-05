@@ -140,7 +140,7 @@ No known blocking regression remains in the verified scope. Production readiness
 
 ## 18. Git checkpoint and working tree status
 
-Based on `3d7f9c0`; Task 03 implementation, tests, documentation and genuine evidence are committed locally as the next checkpoint (`git log -1 --oneline` gives its exact identifier). The handoff working tree is checked after that commit. Ignored `.env`, owner database, temporary fixtures, virtual environment and node_modules are excluded. No remote push, public deployment or submission occurred. Earlier Task 00–02 history remains intact.
+Based on `3d7f9c0`; implementation checkpoint **`d8fac85`**, `feat: complete Task 03 enterprise workspace and workflow studio`, contains all 72 changed/new files, tests, documentation and genuine evidence. The working tree was clean after that commit. This final report-only checkpoint records that identifier; `git log -1 --oneline` identifies the handoff commit. Ignored `.env`, owner database, temporary fixtures, virtual environment and node_modules are excluded. No remote push, public deployment or submission occurred. Earlier Task 00–02 history remains intact.
 
 ## 19. Recommendation for Task 04
 
