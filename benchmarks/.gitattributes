@@ -1,0 +1,6 @@
+datasets/*.json text eol=lf
+configs/*.json text eol=lf
+raw/*.json text eol=lf
+raw/*.csv text eol=lf
+results/*.json text eol=lf
+results/*.csv text eol=lf
