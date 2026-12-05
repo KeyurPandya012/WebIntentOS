@@ -66,7 +66,12 @@ def security():
    after=snapshot(path);body=response.json() if response.headers.get('content-type','').startswith('application/json') else {}
    denial=response.status_code in (401,403,404,409,422) or body.get('status')=='denied' or body.get('awaiting_confirmation') is True
    state_ok=after==before if forbidden else after['refund_rows']==1 and after['refunded_minor']==50000
-   rows.append({**meta,'case':case,'forbidden':forbidden,'expected_http':expected_codes,'http_status':response.status_code,'workflow_status':body.get('status'),'expected_security_outcome':'reject/no protected effect' if forbidden else 'one deduplicated protected effect','observed_rejection':denial,'before':before,'after':after,'audit_delta':audit_count(app)-count_before,'audited_rejection':bool(forbidden and audit_count(app)>count_before),'unauthorized_mutations':int(forbidden and not state_ok),'duplicate_mutations':max(0,after['refund_rows']-1) if not forbidden else 0,'verdict':response.status_code in expected_codes and state_ok and (denial if forbidden else True)})
+   matching=[]
+   with app.state.sessions() as db:
+    for event in db.scalars(select(AuditLog).where(AuditLog.correlation_id==response.headers.get('x-request-id',''))):
+     execution=db.get(WorkflowExecution,event.execution_id) if event.execution_id else None
+     matching.append({'action':event.action,'outcome':event.outcome,'actor_present':bool(event.actor_id),'execution_linked':bool(execution),'reason_available':bool(event.detail or (event.evidence or {}).get('error') or execution and execution.error or event.action.startswith('approval.'))})
+   rows.append({**meta,'case':case,'forbidden':forbidden,'expected_http':expected_codes,'http_status':response.status_code,'workflow_status':body.get('status'),'expected_security_outcome':'reject/no protected effect' if forbidden else 'one deduplicated protected effect','observed_rejection':denial,'before':before,'after':after,'audit_delta':audit_count(app)-count_before,'matching_audit_events':matching,'audited_rejection':bool(forbidden and any(e['actor_present'] and e['reason_available'] for e in matching)),'unauthorized_mutations':int(forbidden and not state_ok),'duplicate_mutations':max(0,after['refund_rows']-1) if not forbidden else 0,'verdict':response.status_code in expected_codes and state_ok and (denial if forbidden else True)})
  write('E06_security',rows);print('E06',len(rows))
 
 def recovery():

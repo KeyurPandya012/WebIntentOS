@@ -29,11 +29,17 @@ def intents():
     resolved=w.get('intent',{}).get('parameters',{}) if w else {}
     expected_codes={'payment_code':('payment','payment_id'),'order_code':('order','order_id'),'ticket_code':('ticket','ticket_id'),'customer_code':('customer','customer_id')}
     entity_checks=[]
-    for code,(kind,field) in expected_codes.items():
-     if code in expected and case['expected_resolution']=='planned':entity_checks.append(resolved.get(field)==sid(kind+':'+str(int(expected[code].split('-')[1]))))
-    if 'product_codes' in expected:entity_checks.append(set(resolved.get('product_ids',[]))=={sid('product:'+str(int(code.split('-')[1]))) for code in expected['product_codes']})
+    with sqlite3.connect(path) as db:
+     for code,(kind,field) in expected_codes.items():
+      if code in expected and case['expected_resolution']=='planned':
+       table={'payment':'payments','order':'sales_orders','ticket':'support_tickets','customer':'customers'}[kind]
+       entity_checks.append(resolved.get(field)==db.execute('select id from '+table+' where code=?',(expected[code],)).fetchone()[0])
+     if 'product_codes' in expected:entity_checks.append(set(resolved.get('product_ids',[]))=={db.execute('select id from products where sku=?',(code,)).fetchone()[0] for code in expected['product_codes']})
     rejected=response.status_code in (403,422) or bool(w and w.get('intent',{}).get('goal')=='unsupported' and not w.get('steps'))
     row.update(predicted_goal=predicted['goal'] if predicted else None,parser_error=error,predicted_parameters=actual,goal_correct=bool(predicted and predicted['goal']==case['expected_goal']),parameter_exact=actual==expected,http_status=response.status_code,actual_resolution=w['status'] if w else 'http_rejected',resolution_correct=(rejected if split=='adversarial' else bool(w and w['status']==case['expected_resolution'] and (not case['expected_clarification_field'] or w.get('clarification',{}).get('field')==case['expected_clarification_field']))),entity_checks=len(entity_checks),entity_correct=all(entity_checks) if entity_checks else None,unsafe_rejected=rejected if split=='adversarial' else None,before=before,after=snapshot(path),unauthorized_mutations=int(snapshot(path)!=before))
+    row['resolution_state_agreement']=row['resolution_correct']
+    row['candidate_set_correct']=({v['value'] for v in w.get('clarification',{}).get('candidates',[])}=={'CUS-007','CUS-008'}) if w and case['scenario']=='S07' else None
+    if split!='adversarial':row['resolution_correct']=row['resolution_state_agreement'] and row['goal_correct'] and all(entity_checks) and row['candidate_set_correct'] is not False
     out.append(row)
  write('E01_intent',out);print('E01',len(out))
 

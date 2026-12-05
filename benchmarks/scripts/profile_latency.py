@@ -39,9 +39,10 @@ def main():
    with fixture(role) as (app,c,u,path):
     with Profiler() as profile:
      start=time.perf_counter_ns();w=submit(c,u,command);w=complete(c,u,w);total=(time.perf_counter_ns()-start)/1e6
-    rows.append({**meta,'scenario':scenario,'sample':index,'phase':phase,'mode':'TestClient in-process, new fixture/app per sample; warmed Python process','total_request_sequence_ms':total,'stages_ms':profile.summarize(total),'raw_spans':profile.spans,'server_metrics':w['metrics'],'approval_wait_driver_ms':w['metrics'].get('human_confirmation_wait_ms'),'human_wait_ms':None,'ui_presentation_ms':None,'business_status':w['business_status'],'ui_status':w['ui_status'],'oracle':oracle(path,scenario,w),'failure':w.get('error') is not None,'timeout':any(x in (w.get('error') or '') for x in ('deadline','timeout')),'error':w.get('error')})
+    rows.append({**meta,'sample_ended_utc':stamp(),'scenario':scenario,'sample':index,'phase':phase,'mode':'TestClient in-process, new fixture/app per sample; warmed Python process','total_request_sequence_ms':total,'stages_ms':profile.summarize(total),'raw_spans':profile.spans,'server_metrics':w['metrics'],'approval_wait_driver_ms':w['metrics'].get('human_confirmation_wait_ms'),'human_wait_ms':None,'ui_presentation_ms':None,'business_status':w['business_status'],'ui_status':w['ui_status'],'oracle':oracle(path,scenario,w),'failure':w.get('error') is not None,'timeout':any(x in (w.get('error') or '') for x in ('deadline','timeout')),'error':w.get('error')})
   print('E05',scenario,len(rows),flush=True)
  write('E05_latency',rows)
 if __name__=='__main__':
  logging.getLogger().setLevel(logging.ERROR);main()
+
 

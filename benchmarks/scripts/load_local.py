@@ -1,4 +1,4 @@
-"""E09 modest local HTTP load, with measured Windows process resources."""
+﻿"""E09 modest local HTTP load, with measured Windows process resources."""
 import ctypes,math,statistics,subprocess,threading,time
 from ctypes import wintypes
 from concurrent.futures import ThreadPoolExecutor
@@ -52,8 +52,9 @@ def main():
    elapsed=time.perf_counter()-start;after=resources(server.pid);done.set();monitor_thread.join()
    for client in clients:client.close()
    times=sorted(s['latency_ms'] for s in samples)
-   rows.append({**meta,'concurrent_clients':concurrent,'sample_count':len(samples),'completed':sum(s['valid'] for s in samples),'failures':sum(not s['valid'] for s in samples),'duration_seconds':elapsed,'throughput_requests_per_second':len(samples)/elapsed,'median_ms':statistics.median(times),'p95_ms':times[math.ceil(.95*len(times))-1],'cpu_process_core_equivalent_percent':(after['cpu_seconds']-before['cpu_seconds'])/elapsed*100,'cpu_machine_capacity_percent':(after['cpu_seconds']-before['cpu_seconds'])/elapsed*100/os.cpu_count(),'peak_observed_working_set_bytes':max(v for v in memory if v is not None),'cpu_memory_source':'Windows GetProcessTimes/GetProcessMemoryInfo; 50ms RSS sampling','lock_or_timeout_responses':sum(s.get('http_status') in (500,503,504) or s.get('error') is not None for s in samples),'samples':samples,'warmup':'3 untimed server reads; fresh client connections per level'})
+   rows.append({**meta,'batch_ended_utc':stamp(),'concurrent_clients':concurrent,'sample_count':len(samples),'completed':sum(s['valid'] for s in samples),'failures':sum(not s['valid'] for s in samples),'duration_seconds':elapsed,'throughput_requests_per_second':len(samples)/elapsed,'median_ms':statistics.median(times),'p95_ms':times[math.ceil(.95*len(times))-1],'cpu_process_core_equivalent_percent':(after['cpu_seconds']-before['cpu_seconds'])/elapsed*100,'cpu_machine_capacity_percent':(after['cpu_seconds']-before['cpu_seconds'])/elapsed*100/os.cpu_count(),'peak_observed_working_set_bytes':max(v for v in memory if v is not None),'cpu_memory_source':'Windows GetProcessTimes/GetProcessMemoryInfo; 50ms RSS sampling','lock_or_timeout_responses':sum(s.get('http_status') in (500,503,504) or s.get('error') is not None for s in samples),'samples':samples,'warmup':'3 untimed server reads; fresh client connections per level'})
    print('E09',concurrent,len(samples),flush=True)
   write('E09_concurrency',rows)
  finally:server.terminate();server.wait(timeout=20)
 if __name__=='__main__':logging.getLogger().setLevel(logging.ERROR);main()
+
