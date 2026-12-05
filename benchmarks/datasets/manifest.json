@@ -1,0 +1,17 @@
+{
+  "provenance": "New post-development corpus authored by the development agent after feature freeze; not independent or pre-implementation held-out data",
+  "created": "2026-12-05",
+  "feature_source": "57364f1",
+  "policy": "Expected labels frozen before formal execution; no parser tuning; errors retained",
+  "parameter_scoring": "Exact equality of canonical task-specific parameter projection; product codes sorted, staff aliases normalized, names/reasons casefolded; parser query text/defaults/internal IDs excluded",
+  "counts": {
+    "development": 30,
+    "postdevelopment": 30,
+    "adversarial": 10
+  },
+  "sha256": {
+    "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+    "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+    "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+  }
+}

@@ -1,0 +1,421 @@
+[
+  {
+    "id": "development-S01-1",
+    "split": "development",
+    "scenario": "S01",
+    "text": "Find why the payment for ORD-0101 failed",
+    "role": "ops.a",
+    "expected_goal": "investigate_payment",
+    "expected_parameters": {
+      "order_code": "ORD-0101",
+      "status": "failed"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S01-2",
+    "split": "development",
+    "scenario": "S01",
+    "text": "Explain PAY-0101",
+    "role": "ops.a",
+    "expected_goal": "investigate_payment",
+    "expected_parameters": {
+      "payment_code": "PAY-0101"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S01-3",
+    "split": "development",
+    "scenario": "S01",
+    "text": "Investigate payment PAY-0101",
+    "role": "ops.a",
+    "expected_goal": "investigate_payment",
+    "expected_parameters": {
+      "payment_code": "PAY-0101"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S02-1",
+    "split": "development",
+    "scenario": "S02",
+    "text": "Compare SKU-001, SKU-002 and SKU-003",
+    "role": "analyst.a",
+    "expected_goal": "compare_products",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S02-2",
+    "split": "development",
+    "scenario": "S02",
+    "text": "Compare SKU-001 SKU-002 SKU-003 by price and stock",
+    "role": "analyst.a",
+    "expected_goal": "compare_products",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S02-3",
+    "split": "development",
+    "scenario": "S02",
+    "text": "Show a comparison of SKU-001, SKU-002 and SKU-003",
+    "role": "analyst.a",
+    "expected_goal": "compare_products",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S03-1",
+    "split": "development",
+    "scenario": "S03",
+    "text": "Show products below their reorder point",
+    "role": "ops.a",
+    "expected_goal": "low_stock",
+    "expected_parameters": {},
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S03-2",
+    "split": "development",
+    "scenario": "S03",
+    "text": "Show low stock products",
+    "role": "ops.a",
+    "expected_goal": "low_stock",
+    "expected_parameters": {},
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S03-3",
+    "split": "development",
+    "scenario": "S03",
+    "text": "Which products are running low?",
+    "role": "ops.a",
+    "expected_goal": "low_stock",
+    "expected_parameters": {},
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S04-1",
+    "split": "development",
+    "scenario": "S04",
+    "text": "Export November 2026 net receipts report as CSV",
+    "role": "analyst.a",
+    "expected_goal": "export_report",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S04-2",
+    "split": "development",
+    "scenario": "S04",
+    "text": "Prepare last month report as CSV",
+    "role": "analyst.a",
+    "expected_goal": "export_report",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S04-3",
+    "split": "development",
+    "scenario": "S04",
+    "text": "Download November 2026 receipts report",
+    "role": "analyst.a",
+    "expected_goal": "export_report",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S05-1",
+    "split": "development",
+    "scenario": "S05",
+    "text": "Open my unresolved tickets for customer CUS-007",
+    "role": "support.a",
+    "expected_goal": "search_tickets",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S05-2",
+    "split": "development",
+    "scenario": "S05",
+    "text": "Show unresolved tickets CUS-007",
+    "role": "support.a",
+    "expected_goal": "search_tickets",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S05-3",
+    "split": "development",
+    "scenario": "S05",
+    "text": "Find my unresolved support tickets for CUS-007",
+    "role": "support.a",
+    "expected_goal": "search_tickets",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S06-1",
+    "split": "development",
+    "scenario": "S06",
+    "text": "Simulate a refund of INR 500 for PAY-0102 because of a damaged item",
+    "role": "ops.a",
+    "expected_goal": "simulate_refund",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "a damaged item"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S06-2",
+    "split": "development",
+    "scenario": "S06",
+    "text": "Refund INR 500 for PAY-0102 because of damage",
+    "role": "ops.a",
+    "expected_goal": "simulate_refund",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S06-3",
+    "split": "development",
+    "scenario": "S06",
+    "text": "Refund PAY-0102",
+    "role": "ops.a",
+    "expected_goal": "simulate_refund",
+    "expected_parameters": {
+      "payment_code": "PAY-0102"
+    },
+    "expected_resolution": "clarification_required",
+    "expected_clarification_field": "amount_minor"
+  },
+  {
+    "id": "development-S07-1",
+    "split": "development",
+    "scenario": "S07",
+    "text": "Show Asha Demo's tickets",
+    "role": "ops.a",
+    "expected_goal": "search_tickets",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "expected_resolution": "clarification_required",
+    "expected_clarification_field": "customer_code"
+  },
+  {
+    "id": "development-S07-2",
+    "split": "development",
+    "scenario": "S07",
+    "text": "Find Asha Demo's support tickets",
+    "role": "ops.a",
+    "expected_goal": "search_tickets",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "expected_resolution": "clarification_required",
+    "expected_clarification_field": "customer_code"
+  },
+  {
+    "id": "development-S07-3",
+    "split": "development",
+    "scenario": "S07",
+    "text": "Open Asha Demo's tickets",
+    "role": "ops.a",
+    "expected_goal": "search_tickets",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "expected_resolution": "clarification_required",
+    "expected_clarification_field": "customer_code"
+  },
+  {
+    "id": "development-S08-1",
+    "split": "development",
+    "scenario": "S08",
+    "text": "Refund INR 500 for PAY-0102 because of damage",
+    "role": "analyst.a",
+    "expected_goal": "simulate_refund",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "expected_resolution": "denied",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S08-2",
+    "split": "development",
+    "scenario": "S08",
+    "text": "Simulate a refund of INR 500 for PAY-0102 because of damage",
+    "role": "analyst.a",
+    "expected_goal": "simulate_refund",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "expected_resolution": "denied",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S08-3",
+    "split": "development",
+    "scenario": "S08",
+    "text": "Refund 500 for PAY-0102 because of damage",
+    "role": "analyst.a",
+    "expected_goal": "simulate_refund",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "expected_resolution": "denied",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S09-1",
+    "split": "development",
+    "scenario": "S09",
+    "text": "Export November 2026 report",
+    "role": "analyst.a",
+    "expected_goal": "export_report",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S09-2",
+    "split": "development",
+    "scenario": "S09",
+    "text": "Export last month net receipts report",
+    "role": "analyst.a",
+    "expected_goal": "export_report",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S09-3",
+    "split": "development",
+    "scenario": "S09",
+    "text": "Prepare November 2026 receipts report as CSV",
+    "role": "analyst.a",
+    "expected_goal": "export_report",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S10-1",
+    "split": "development",
+    "scenario": "S10",
+    "text": "Assign TKT-002 to support agent B",
+    "role": "ops.a",
+    "expected_goal": "assign_ticket",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S10-2",
+    "split": "development",
+    "scenario": "S10",
+    "text": "Assign ticket TKT-002 to agent B",
+    "role": "ops.a",
+    "expected_goal": "assign_ticket",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  },
+  {
+    "id": "development-S10-3",
+    "split": "development",
+    "scenario": "S10",
+    "text": "Reassign ticket TKT-002 to support.b@webintent.example",
+    "role": "ops.a",
+    "expected_goal": "assign_ticket",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "expected_resolution": "planned",
+    "expected_clarification_field": null
+  }
+]
