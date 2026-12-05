@@ -1,0 +1,26 @@
+# AI and third-party use disclosure
+
+Initial disclosure, 5 December 2026. Update this file throughout development to describe actual shipped work rather than proposed capabilities.
+
+## Actual Task 00 assistance
+
+The individual owner supplied the project brief and authorized Task 00. OpenAI Codex in ChatGPT assisted with local environment inspection, official-document web research, requirements, architecture, security/data planning, demo/evaluation specifications and drafting these repository files. ChatGPT is designated Project Manager/technical reviewer. Exact underlying model version is not independently recorded here.
+
+Task 00 contains documentation/configuration templates only, not a functional application. Research references are linked in COMPETITOR_ANALYSIS.md and HACKATHON_COMPLIANCE.md. No benchmark data, application test outcomes, real customer data, AI model weights or generated media were created. No runtime LLM provider is connected, and no paid API service was invoked as a project integration. The owner must review, understand and explain all assisted work.
+
+No source from EduPath Intelligence, MLSE or another previous project was read or copied in this task. Existing vendor capability descriptions informed planning; third-party product source code was not imported. This statement applies to observed Task 00 actions only, not unknown owner activity outside this session.
+
+## Proposed implementation dependencies
+
+React, TypeScript, Vite, Tailwind, shadcn/ui components, Recharts, React Flow (`@xyflow/react`), FastAPI, Pydantic, SQLAlchemy, Alembic, Argon2 library, Pytest, Vitest and Playwright are proposed. Python, Node/npm, Git and Docker are local development tools. None were installed by Task 00. Record actual versions, licenses, source URLs and copied component notices after resolution; do not assume shadcn-generated code is exempt from attribution/license requirements. Verify any deployment service terms before use.
+
+Synthetic data is designed to be generated locally from seed v1, not imported from a third-party dataset. Runtime interpretation will default to deterministic offline rules. If an optional LLM is later added, disclose provider, exact model, purpose, transmitted fields, cost authorization, representative token usage/latency where relevant, and fallback limitations. No fine-tuning or downloaded model is planned for the MVP.
+
+## Continuing disclosure log
+
+| Stage | Tool/resource | Contribution | Verification / status |
+| --- | --- | --- | --- |
+| Task 00 | Codex / ChatGPT assistance | Documentation, research, design, repository initialization | File checks recorded in completion report; owner/PM review pending |
+| Task 01–06 | To be recorded | Code, libraries, seed generation, testing, deployment and media | Not started |
+
+Before submission, replace provisional dependency entries with actual inventory and retain this task-level provenance. Distinguish AI-assisted development from runtime AI features. Do not imply deterministic rules are a trained language model.
