@@ -1,6 +1,6 @@
-datasets/*.json text eol=lf
-configs/*.json text eol=lf
-raw/*.json text eol=lf
-raw/*.csv text eol=lf
-results/*.json text eol=lf
-results/*.csv text eol=lf
+# Preserve the exact bytes used by the frozen hashes and exported artifacts.
+# Windows-authored JSON uses CRLF; never rewrite it on checkout.
+*.json -text
+*.csv -text
+*.svg -text
+*.png -text

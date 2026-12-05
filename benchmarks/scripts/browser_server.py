@@ -14,5 +14,6 @@ if args.scenario=='S09':
  def transient(action,attempt):
   if action=='reports.export' and attempt==1:raise OSError('Task05 test fixture transient read')
  app.state.workflow_fault=transient
-(TMP/'active-browser.json').write_text(json.dumps({'path':str(target),'scenario':args.scenario,'trial':args.trial,'environment':'test'}),encoding='utf-8')
+(TMP/'active-browser.json').write_text(json.dumps({'path':str(target),'scenario':args.scenario,'trial':args.trial,'environment':'test','pid':os.getpid()}),encoding='utf-8')
 uvicorn.run(app,host='localhost',port=8000,access_log=False,log_level='error')
+

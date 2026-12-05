@@ -33,12 +33,13 @@ def main():
    response=control.post('/api/v1/auth/login',headers={'Origin':ORIGIN},json={'email':'ops.a@webintent.example','password':PASSWORD});assert response.status_code==200
    cookies=dict(control.cookies)
    for _ in range(3):assert control.get('/api/v1/products?page_size=20').status_code==200
+  resource_pid=load(TMP/'active-browser.json')['pid']
   for concurrent in (1,5,10,20):
    clients=[httpx.Client(base_url='http://localhost:8000',cookies=cookies,timeout=15) for _ in range(concurrent)];barrier=threading.Barrier(concurrent);samples=[];errors=[];memory=[];done=threading.Event()
    def monitor():
     while not done.is_set():
-     memory.append(resources(server.pid)['working_set_bytes']);done.wait(.05)
-   before=resources(server.pid);monitor_thread=threading.Thread(target=monitor);monitor_thread.start()
+     memory.append(resources(resource_pid)['working_set_bytes']);done.wait(.05)
+   before=resources(resource_pid);monitor_thread=threading.Thread(target=monitor);monitor_thread.start()
    def worker(index):
     local=[];barrier.wait(timeout=15)
     for repetition in range(60//concurrent):
@@ -49,12 +50,13 @@ def main():
    start=time.perf_counter()
    with ThreadPoolExecutor(max_workers=concurrent) as pool:
     for result in pool.map(worker,range(concurrent)):samples.extend(result)
-   elapsed=time.perf_counter()-start;after=resources(server.pid);done.set();monitor_thread.join()
+   elapsed=time.perf_counter()-start;after=resources(resource_pid);done.set();monitor_thread.join()
    for client in clients:client.close()
    times=sorted(s['latency_ms'] for s in samples)
-   rows.append({**meta,'batch_ended_utc':stamp(),'concurrent_clients':concurrent,'sample_count':len(samples),'completed':sum(s['valid'] for s in samples),'failures':sum(not s['valid'] for s in samples),'duration_seconds':elapsed,'throughput_requests_per_second':len(samples)/elapsed,'median_ms':statistics.median(times),'p95_ms':times[math.ceil(.95*len(times))-1],'cpu_process_core_equivalent_percent':(after['cpu_seconds']-before['cpu_seconds'])/elapsed*100,'cpu_machine_capacity_percent':(after['cpu_seconds']-before['cpu_seconds'])/elapsed*100/os.cpu_count(),'peak_observed_working_set_bytes':max(v for v in memory if v is not None),'cpu_memory_source':'Windows GetProcessTimes/GetProcessMemoryInfo; 50ms RSS sampling','lock_or_timeout_responses':sum(s.get('http_status') in (500,503,504) or s.get('error') is not None for s in samples),'samples':samples,'warmup':'3 untimed server reads; fresh client connections per level'})
+   rows.append({**meta,'batch_ended_utc':stamp(),'resource_pid':resource_pid,'concurrent_clients':concurrent,'sample_count':len(samples),'completed':sum(s['valid'] for s in samples),'failures':sum(not s['valid'] for s in samples),'duration_seconds':elapsed,'throughput_requests_per_second':len(samples)/elapsed,'median_ms':statistics.median(times),'p95_ms':times[math.ceil(.95*len(times))-1],'cpu_process_core_equivalent_percent':(after['cpu_seconds']-before['cpu_seconds'])/elapsed*100,'cpu_machine_capacity_percent':(after['cpu_seconds']-before['cpu_seconds'])/elapsed*100/os.cpu_count(),'peak_observed_working_set_bytes':max(v for v in memory if v is not None),'cpu_memory_source':'Windows GetProcessTimes/GetProcessMemoryInfo; 50ms RSS sampling','lock_or_timeout_responses':sum(s.get('http_status') in (500,503,504) or s.get('error') is not None for s in samples),'samples':samples,'warmup':'3 untimed server reads; fresh client connections per level'})
    print('E09',concurrent,len(samples),flush=True)
   write('E09_concurrency',rows)
  finally:server.terminate();server.wait(timeout=20)
 if __name__=='__main__':logging.getLogger().setLevel(logging.ERROR);main()
+
 
