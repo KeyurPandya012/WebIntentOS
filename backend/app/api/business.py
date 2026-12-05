@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select
 
 from app.auth.dependencies import database, require
+from app.auth.policy import allowed
 from app.db.models import Customer, Inventory, Payment, Product, SalesOrder, SupportTicket, User
 from app.domain.queries import scoped_query
 from app.schemas.contracts import CustomerRow, DashboardOutput, InventoryRow, OrderRow, PageOutput, PaymentRow, ProductRow, TicketRow
@@ -26,11 +27,12 @@ def date_text(value):
 
 
 @router.get('/products', response_model=PageOutput[ProductRow])
-def products(page: Page = 1, page_size: Size = 20, q: Search = '', actor=Depends(require('products.read')), db=Depends(database)):
-    query = select(Product).where(Product.name.contains(q, autoescape=True) | Product.sku.contains(q, autoescape=True)).order_by(Product.sku)
+def products(page: Page = 1, page_size: Size = 20, q: Search = '', category: Search = '', actor=Depends(require('products.read')), db=Depends(database)):
+    query = select(Product,Inventory).join(Inventory,Inventory.product_id==Product.id).where(Product.name.contains(q, autoescape=True) | Product.sku.contains(q, autoescape=True)).order_by(Product.sku)
+    if category:query=query.where(Product.category==category)
     return page_result(db, query, page, page_size, lambda r: {
         'id': r.Product.id, 'sku': r.Product.sku, 'name': r.Product.name, 'category': r.Product.category,
-        'price_minor': r.Product.price_minor, 'currency': r.Product.currency, 'status': 'active' if r.Product.active else 'inactive'})
+        'price_minor': r.Product.price_minor, 'currency': r.Product.currency, 'status': 'active' if r.Product.active else 'inactive','available_stock':r.Inventory.on_hand-r.Inventory.reserved if allowed(actor.role.code,'inventory.read') else None})
 
 
 @router.get('/inventory', response_model=PageOutput[InventoryRow])
@@ -59,10 +61,16 @@ def customers(page: Page = 1, page_size: Size = 20, q: Search = '', actor=Depend
 
 
 @router.get('/orders', response_model=PageOutput[OrderRow])
-def orders(page: Page = 1, page_size: Size = 20, q: Search = '', status: Search = '',
+def orders(page: Page = 1, page_size: Size = 20, q: Search = '', status: Search = '', start: Search = '', end: Search = '',
            actor=Depends(require('orders.read')), db=Depends(database)):
     query = scoped_query(SalesOrder, actor).join(Customer).add_columns(Customer.code, Customer.name)
     query = query.where(SalesOrder.code.contains(q, autoescape=True))
+    if start or end:
+        from app.intent.interpreter import business_dates
+        if not start or not end:raise HTTPException(422,'Both start and end dates are required')
+        a,b=business_dates(start+' to '+end)
+        if not a or not b:raise HTTPException(422,'Use ISO date boundaries')
+        query=query.where(SalesOrder.placed_at>=datetime.fromisoformat(a),SalesOrder.placed_at<datetime.fromisoformat(b))
     if status:
         if status not in {'pending', 'processing', 'fulfilled', 'cancelled'}:
             raise HTTPException(422, 'Invalid order status')
@@ -77,10 +85,16 @@ def orders(page: Page = 1, page_size: Size = 20, q: Search = '', status: Search 
 
 
 @router.get('/payments', response_model=PageOutput[PaymentRow])
-def payments(page: Page = 1, page_size: Size = 20, q: Search = '', status: Search = '',
+def payments(page: Page = 1, page_size: Size = 20, q: Search = '', status: Search = '', start: Search = '', end: Search = '',
              actor=Depends(require('payments.read')), db=Depends(database)):
     query = scoped_query(Payment, actor).join(SalesOrder).add_columns(SalesOrder.code)
     query = query.where(Payment.code.contains(q, autoescape=True) | SalesOrder.code.contains(q, autoescape=True))
+    if start or end:
+        from app.intent.interpreter import business_dates
+        if not start or not end:raise HTTPException(422,'Both start and end dates are required')
+        a,b=business_dates(start+' to '+end)
+        if not a or not b:raise HTTPException(422,'Use ISO date boundaries')
+        query=query.where(Payment.attempted_at>=datetime.fromisoformat(a),Payment.attempted_at<datetime.fromisoformat(b))
     if status:
         if status not in {'pending', 'failed', 'captured'}:
             raise HTTPException(422, 'Invalid payment status')
@@ -93,10 +107,13 @@ def payments(page: Page = 1, page_size: Size = 20, q: Search = '', status: Searc
 
 
 @router.get('/tickets', response_model=PageOutput[TicketRow])
-def tickets(page: Page = 1, page_size: Size = 20, q: Search = '', status: Search = '',
+def tickets(page: Page = 1, page_size: Size = 20, q: Search = '', status: Search = '', priority: Search = '',
             actor=Depends(require('tickets.read')), db=Depends(database)):
     query = scoped_query(SupportTicket, actor).join(Customer).outerjoin(User, SupportTicket.assignee_id == User.id).add_columns(Customer.code, Customer.name, User.name.label('assignee'))
     query = query.where(SupportTicket.code.contains(q, autoescape=True) | SupportTicket.subject.contains(q, autoescape=True) | Customer.code.contains(q, autoescape=True))
+    if priority:
+        if priority not in {'low','medium','high','urgent'}:raise HTTPException(422,'Invalid priority')
+        query=query.where(SupportTicket.priority==priority)
     if status:
         if status not in {'open', 'in_progress', 'resolved'}:
             raise HTTPException(422, 'Invalid ticket status')

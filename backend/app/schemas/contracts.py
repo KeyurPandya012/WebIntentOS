@@ -43,6 +43,7 @@ class ProductRow(StrictModel):
     price_minor: int
     currency: str
     status: str
+    available_stock: int | None = None
 
 
 class InventoryRow(StrictModel):

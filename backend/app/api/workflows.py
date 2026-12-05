@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy import func, select, text
 from app.auth.dependencies import current_actor, database, require, require_csrf
 from app.actions import handlers
-from app.db.models import ApprovalRequest, AuditLog, Payment, ReportArtifact, WorkflowExecution, WorkflowStep, utcnow
+from app.db.models import ApprovalRequest, AuditLog, IntentRequest, Payment, ReportArtifact, WorkflowExecution, WorkflowStep, utcnow
 from app.execution import service
 from app.intent.contracts import AckInput, ClarifyInput, DecisionInput, ExecuteInput, IntentInput
 from app.intent.resolver import GOAL_PERMISSION
@@ -40,10 +40,24 @@ def details(execution_id:str,actor=Depends(current_actor),db=Depends(database)):
 
 
 @router.get('/workflows')
-def history(page:int=Query(1,ge=1),page_size:int=Query(20,ge=1,le=100),actor=Depends(current_actor),db=Depends(database)):
+def history(page:int=Query(1,ge=1),page_size:int=Query(20,ge=1,le=100),status:str=Query('',max_length=30),start:str=Query('',max_length=10),end:str=Query('',max_length=10),actor=Depends(current_actor),db=Depends(database)):
     query=select(WorkflowExecution).where(WorkflowExecution.actor_id==actor.user.id)
+    if status:
+        if status not in service.TERMINAL|{'planned','running','awaiting_confirmation','clarification_required'}:raise HTTPException(422,'Unsupported workflow status')
+        query=query.where(WorkflowExecution.status==status)
+    if start or end:
+        from app.intent.interpreter import business_dates
+        from datetime import datetime
+        if not start or not end:raise HTTPException(422,'Both history dates required')
+        a,b=business_dates(start+' to '+end)
+        if not a or not b:raise HTTPException(422,'Use ISO history date boundaries')
+        query=query.where(WorkflowExecution.created_at>=datetime.fromisoformat(a),WorkflowExecution.created_at<datetime.fromisoformat(b))
     count=db.scalar(select(func.count()).select_from(query.subquery()))
-    return {'items':[{'id':r.id,'goal':r.intent['goal'],'status':r.status,'business_status':r.business_status,'ui_status':r.ui_status,'created_at':r.created_at.isoformat(),'metrics':r.metrics} for r in db.scalars(query.order_by(WorkflowExecution.created_at.desc()).offset((page-1)*page_size).limit(page_size))],'total':count,'page':page,'page_size':page_size}
+    items=[]
+    for r in db.scalars(query.order_by(WorkflowExecution.created_at.desc()).offset((page-1)*page_size).limit(page_size)):
+        original=db.get(IntentRequest,r.intent_id) if r.intent_id else None
+        items.append({'id':r.id,'goal':r.intent['goal'],'objective':original.objective if original else '', 'actor':actor.user.name,'mode':original.source if original and original.source=='manual' else 'intent','status':r.status,'business_status':r.business_status,'ui_status':r.ui_status,'created_at':r.created_at.isoformat(),'metrics':r.metrics,'step_count':len(r.plan.get('steps',[]))})
+    return {'items':items,'total':count,'page':page,'page_size':page_size}
 
 
 @router.post('/workflows/{execution_id}/cancel')
@@ -93,7 +107,7 @@ def audit_history(page:int=Query(1,ge=1),page_size:int=Query(20,ge=1,le=100),exe
     if execution_id:
         service.view(db,actor,execution_id);query=query.where(AuditLog.execution_id==execution_id)
     total=db.scalar(select(func.count()).select_from(query.subquery()))
-    return {'items':[{'id':r.id,'execution_id':r.execution_id,'step_id':r.step_id,'action':r.action,'outcome':r.outcome,'correlation_id':r.correlation_id,'created_at':r.created_at.isoformat()} for r in db.scalars(query.order_by(AuditLog.created_at.desc()).offset((page-1)*page_size).limit(page_size))],'total':total}
+    return {'items':[{'id':r.id,'actor':actor.user.name,'execution_id':r.execution_id,'step_id':r.step_id,'action':r.action,'outcome':r.outcome,'correlation_id':r.correlation_id,'created_at':r.created_at.isoformat(),'evidence':r.evidence,'reason':r.detail} for r in db.scalars(query.order_by(AuditLog.created_at.desc()).offset((page-1)*page_size).limit(page_size))],'total':total}
 
 
 def artifact_access(db,actor,artifact_id):

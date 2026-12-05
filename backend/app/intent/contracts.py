@@ -35,7 +35,7 @@ class Intent(StrictModel):
     schema_version: Literal[1] = 1
     goal: Goal
     parameters: Parameters = Field(default_factory=Parameters)
-    source: Literal['offline'] = 'offline'
+    source: Literal['offline','manual'] = 'offline'
     missing: list[str] = Field(default_factory=list)
     constraints: list[str] = Field(default_factory=list)
 
@@ -45,9 +45,15 @@ class Context(StrictModel):
     selected_ids: list[str] = Field(default_factory=list,max_length=3)
     cache_artifact_id: str | None = None
     filters: dict[str,str | bool] = Field(default_factory=dict,max_length=5)
+    selected_entity_type: Literal['','orders','payments','tickets'] = ''
+    selected_entity_code: str | None = Field(default=None,max_length=20)
 
     @model_validator(mode='after')
     def supported_filters(self):
+        if self.selected_entity_type:
+            import re
+            prefix={'orders':'ORD','payments':'PAY','tickets':'TKT'}[self.selected_entity_type]
+            if not self.selected_entity_code or not re.fullmatch(prefix+r'-\d{3,4}',self.selected_entity_code):raise ValueError('Invalid selected entity code')
         if set(self.filters)-{'q','status','low_stock'}: raise ValueError('Unknown context filter')
         if 'q' in self.filters and (not isinstance(self.filters['q'],str) or len(self.filters['q'])>100): raise ValueError('Invalid search context')
         if 'low_stock' in self.filters and type(self.filters['low_stock']) is not bool: raise ValueError('Invalid stock context')

@@ -52,17 +52,19 @@ def install_plan(db,actor,execution,intent,context):
     execution.status='planned';execution.error=None
 
 
-def create_intent(db,actor,body,correlation):
+def create_intent(db,actor,body,correlation,structured=None):
     start=time.perf_counter()
-    try: intent=Intent.model_validate(OfflineInterpreter().interpret(redact(body.text)).model_dump())
+    try: intent=Intent.model_validate((structured or OfflineInterpreter().interpret(redact(body.text))).model_dump())
     except ValidationError: raise HTTPException(422,'Invalid structured intent parameters')
     parse_ms=(time.perf_counter()-start)*1000
-    request=IntentRequest(actor_id=actor.user.id,objective=redact(body.text),resolved=intent.model_dump(),status='planned',clarification={})
+    request=IntentRequest(actor_id=actor.user.id,objective=redact(body.text),resolved=intent.model_dump(),source=intent.source,status='planned',clarification={})
     db.add(request);db.flush()
     execution=WorkflowExecution(actor_id=actor.user.id,intent_id=request.id,intent=intent.model_dump(),context=body.context.model_dump(),status='planned',correlation_id=correlation,metrics={'interpretation_ms':parse_ms})
     db.add(execution);db.flush();resolution_start=time.perf_counter()
     try:
-        clarification=resolve(db,actor,intent)
+        requested_version=intent.parameters.expected_version
+        clarification=resolve(db,actor,intent,body.context)
+        if structured and requested_version is not None and requested_version!=intent.parameters.expected_version: raise HTTPException(409,'Resource changed; refresh before preparing the operation')
         execution.metrics={**execution.metrics,'resolution_ms':(time.perf_counter()-resolution_start)*1000}
         if clarification:
             request.clarification=clarification;request.status=execution.status='clarification_required';execution.error=clarification['message']
@@ -120,9 +122,9 @@ def view(db,actor,execution_id):
             return {'id':execution.id,'status':'denied','error':'Current permission no longer permits this history','steps':[],'artifacts':[],'approvals':[],'metrics':{},'intent_id':execution.intent_id,'plan_revision':execution.plan_revision,'intent':{'goal':intent.goal},'plan':{},'business_status':execution.business_status,'ui_status':execution.ui_status}
         handlers.resource_scope(db,actor,intent.parameters)
         for artifact in artifacts: handlers.authorize_artifact(db,actor,artifact)
-    return {'id':execution.id,'intent_id':execution.intent_id,'objective':request.objective if request else '', 'intent':execution.intent,'status':execution.status,'business_status':execution.business_status,'ui_status':execution.ui_status,
+    return {'id':execution.id,'intent_id':execution.intent_id,'objective':request.objective if request else '', 'actor':actor.user.name,'interaction_mode':'manual' if request and request.source=='manual' else 'intent', 'intent':execution.intent,'status':execution.status,'business_status':execution.business_status,'ui_status':execution.ui_status,
             'plan_revision':execution.plan_revision,'plan':execution.plan,'metrics':execution.metrics,'error':execution.error,'clarification':request.clarification if request else {},
-            'steps':[{'id':s.id,'action_id':s.action_id,'action_version':s.action_version,'revision':s.plan_revision,'cost':s.cost,'status':s.status,'duration_ms':s.duration_ms,'evidence':s.evidence,'output':s.output,
+            'steps':[{'id':s.id,'action_id':s.action_id,'action_version':s.action_version,'revision':s.plan_revision,'cost':s.cost,'status':s.status,'duration_ms':s.duration_ms,'evidence':s.evidence,'output':s.output,'args':s.args,'permissions':list(REGISTRY[s.action_id].permissions),'preconditions':sorted(REGISTRY[s.action_id].requires),'modeled_effect':REGISTRY[s.action_id].provides,'sensitivity':REGISTRY[s.action_id].sensitivity,
                       'attempts':[{'number':a.number,'outcome':a.outcome,'error':a.error_code} for a in db.scalars(select(StepAttempt).where(StepAttempt.step_id==s.id).order_by(StepAttempt.number))]} for s in steps],
             'approvals':[{'id':a.id,'status':a.status,'parameters':a.parameters,'expires_at':a.expires_at.isoformat(),'resource_version':a.resource_version,'self_confirmation':True} for a in approvals],
             'artifacts':[{'id':a.id,'kind':a.kind,'data':a.data,'checksum':a.checksum,'download':a.csv_content is not None} for a in artifacts]}
@@ -204,7 +206,10 @@ def dispatch(app,actor,execution_id,step_id,key=None):
             if intent.goal=='low_stock': filters={'low_stock':True}
             if intent.goal in ('search_payments','investigate_payment'): filters={'q':p.payment_code or p.order_code or '',**({'status':p.status} if p.status in ('failed','captured','pending') else {})}
             if intent.goal=='search_tickets': filters={'q':p.customer_code or p.ticket_code or ''}
-            effects=[Effect(type='navigate' if action.id=='ui.navigate' else 'display_result',route=route,filters=filters,entity_ids=p.product_ids,artifact_id=artifact.id if artifact else None).model_dump()]
+            if intent.goal=='assign_ticket':filters={'q':p.ticket_code or ''}
+            if intent.goal=='simulate_refund':filters={'q':p.payment_code or ''}
+            selected=p.product_ids or ([p.ticket_id] if p.ticket_id else [p.payment_id] if p.payment_id else [])
+            effects=[Effect(type='navigate' if action.id=='ui.navigate' else 'display_result',route=route,filters=filters,entity_ids=selected,artifact_id=artifact.id if artifact else None).model_dump()]
             output={'artifact_id':artifact.id if artifact else None,'evidence':{'projection_issued':True},'effects':effects}
         else:
             data=handlers.execute_business(action,db,actor,intent,execution,step);db.flush()

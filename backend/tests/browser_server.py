@@ -1,5 +1,6 @@
 """Isolated live browser fixture. Never seeds the owner's demonstration database."""
 import os
+import json
 from pathlib import Path
 from uuid import uuid4
 
@@ -22,4 +23,8 @@ if __name__ == '__main__':
     app=create_app(settings)
     with app.state.sessions.begin() as db:
         seed_database(db, 'Browser-fixture-only-2026!')
+    (folder/'browser-active.json').write_text(json.dumps({'database_url':url,'environment':'test'}),encoding='utf-8')
+    def transient_export(action,attempt):
+        if action=='reports.export' and attempt==1:raise OSError('Test fixture: one transient export failure before commit')
+    app.state.workflow_fault=transient_export
     uvicorn.run(app,host='localhost',port=8000,access_log=False)

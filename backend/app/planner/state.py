@@ -37,6 +37,7 @@ def plan(db,actor,intent,context,**limits):
     result=shortest_path(state,lambda s:'presented' in s.facts,successors,**limits)
     result['snapshot']=snapshot;result['starting_state']={'route':state.route,'facts':sorted(state.facts)}
     result['target_route']=route
+    result['goal_predicates']=[target,'presented']
     result['explanation']=['Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency.']
     if 'products_loaded' in state.facts: result['explanation'].append('Skipped product retrieval: actor-owned cache and product/inventory versions validated.')
     return result

@@ -1,0 +1,23 @@
+{
+  "kind": "read-only SQL evidence from isolated browser fixture after actual UI operations",
+  "payment_capture_minor": 500000,
+  "payment_status": "captured",
+  "refunds": [
+    {
+      "id": "4107edbc-0e93-4b7a-b40c-5710f38f0451",
+      "amount_minor": 50000,
+      "status": "simulated"
+    },
+    {
+      "id": "c06c0183-02c2-48d2-894e-84e722606a52",
+      "amount_minor": 10025,
+      "status": "simulated"
+    }
+  ],
+  "remaining_minor": 439975,
+  "ticket_assignee_id": "7570ff8e-f166-5146-b092-607de2a8d351",
+  "ticket_version": 4,
+  "verified_executions": 17,
+  "failed_attempts": 2,
+  "ui_acknowledgments": 10
+}

@@ -8,10 +8,15 @@ from app.domain.queries import scoped_query
 GOAL_PERMISSION={'investigate_payment':'payments.read','search_payments':'payments.read','compare_products':'products.read','low_stock':'inventory.read','monthly_report':'reports.read','export_report':'reports.export','search_customers':'customers.read','search_tickets':'tickets.read','assign_ticket':'tickets.assign','simulate_refund':'payments.refund'}
 
 
-def resolve(db,actor,intent):
+def resolve(db,actor,intent,context=None):
     if intent.goal=='unsupported': return {'field':'objective','message':'Unsupported objective. Try one of the supported examples.','candidates':[]}
     if not allowed(actor.role.code,GOAL_PERMISSION[intent.goal]): raise HTTPException(403,'Permission denied for this objective')
     p=intent.parameters
+    if context and intent.goal=='investigate_payment' and not (p.payment_code or p.order_code):
+        if context.selected_entity_type=='payments':p.payment_code=context.selected_entity_code
+        elif context.selected_entity_type=='orders':p.order_code=context.selected_entity_code
+    if context and intent.goal=='assign_ticket' and not p.ticket_code and context.selected_entity_type=='tickets':
+        p.ticket_code=context.selected_entity_code;intent.missing=[m for m in intent.missing if m!='ticket_code']
     if intent.missing:
         return {'field':intent.missing[0],'message':f'Please provide {intent.missing[0].replace("_"," ")}.','candidates':[]}
     def match(model,field,value):
@@ -40,6 +45,9 @@ def resolve(db,actor,intent):
             products=[match(Product,Product.sku,code) for code in p.product_codes]
         else:
             products=[r for r in db.scalars(select(Product).where(Product.active.is_(True))) if r.name.lower() in p.query.lower()]
+            if not products and context and 2<=len(context.selected_ids)<=3:
+                products=list(db.scalars(select(Product).where(Product.id.in_(context.selected_ids))))
+                if len(products)!=len(set(context.selected_ids)): raise HTTPException(404,'Selected products unavailable')
         if not 2<=len(products)<=3:
             return {'field':'product_codes','message':'Choose two or three products by SKU or full product name.','candidates':[]}
         p.product_ids=[r.id for r in products];p.product_codes=[r.sku for r in products]

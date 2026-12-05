@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api import auth, business, workflows
+from app.api import auth, business, workflows, workspace
 from app.core.config import Settings
 from app.db.database import make_engine, session_factory
 from app.schemas.contracts import HealthOutput
@@ -93,4 +93,5 @@ def create_app(settings: Settings | None = None):
     app.include_router(auth.router, prefix='/api/v1')
     app.include_router(business.router, prefix='/api/v1')
     app.include_router(workflows.router, prefix='/api/v1')
+    app.include_router(workspace.router, prefix='/api/v1')
     return app

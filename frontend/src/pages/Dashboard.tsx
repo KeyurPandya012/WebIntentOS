@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, ShoppingBag, CreditCard, CircleAlert, Headphones, PackageOpen, ArrowRight } from 'lucide-react';
 import { api, money, type Summary } from '../api/client';
 import Status from '../components/Status';
+import Analytics from '../features/business/Analytics';
 
 export default function Dashboard() {
   const [data, setData] = useState<Summary>(); const [error, setError] = useState(''); const [attempt, setAttempt] = useState(0);
@@ -13,6 +14,7 @@ export default function Dashboard() {
   return <><div className="page-heading"><div><div className="eyebrow">YOUR BUSINESS AT A GLANCE</div><h1>Operations overview</h1><p className="muted">A connected view of what’s happening across your workspace.</p></div><span className="date-pill">Demo clock · 05 Dec 2026</span></div>
     <div className="scope-line"><span className="dot"/>{data.scope}<span>Database-connected</span></div>
     <div className="stats-grid">{stats.map(({label,value,icon:Icon,note})=><article className="stat-card" key={label}><div className="stat-top"><span>{label}</span><Icon size={19}/></div><strong>{typeof value==='number'?value.toLocaleString('en-IN'):value}</strong><small>{note}</small></article>)}</div>
+    <Analytics/>
     <div className="dashboard-grid"><section className="panel revenue"><div className="panel-heading"><div><h2>Payment activity</h2><p>Captured value by business month</p></div><span className="subtle-tag">INR · Gross</span></div>
       {data.monthly.length ? <><div className="chart" role="img" aria-label="Captured payment value by month. Exact amounts are available in the table below."><div className="chart-grid"/>{data.monthly.map(m=><div className="bar-column" key={m.month}><span className="bar" style={{height:`${Math.max(m.amount_minor/max*100,2)}%`}} title={`${m.month}: ${money(m.amount_minor)}`}/><small>{new Date(`${m.month}-01T00:00:00`).toLocaleString('en',{month:'short'})}</small></div>)}</div><details className="chart-data"><summary>View exact monthly values</summary><table><thead><tr><th>Month</th><th>Captured value</th></tr></thead><tbody>{data.monthly.map(m=><tr key={m.month}><td>{m.month}</td><td>{money(m.amount_minor)}</td></tr>)}</tbody></table></details></> : <div className="empty">Payment analytics are outside your role’s assigned-ticket scope.</div>}
     </section><section className="panel attention"><div className="panel-heading"><div><h2>Needs attention</h2><p>Signals from your operations</p></div><CircleAlert size={19}/></div><div className="attention-icon"><PackageOpen size={28}/></div><strong>{data.low_stock} products</strong><p>Available inventory is below the configured reorder point.</p><a className="text-link" href="#/inventory">Review inventory <ArrowRight size={16}/></a><div className="notice">Stock levels are synthetic.<br/>No automatic purchasing is enabled.</div></section></div>

@@ -23,7 +23,8 @@ Synthetic data is designed to be generated locally from seed v1, not imported fr
 | Task 00 | Codex / ChatGPT assistance | Documentation, research, design, repository initialization | File checks recorded in completion report; owner/PM review pending |
 | Task 01 | Codex assistance | Source, Alembic schema, synthetic seed, authentication/RBAC, scripts, tests and documentation | Actual results in TASK_01_COMPLETION_REPORT.md; owner/PM review pending |
 | Task 02 | Codex assistance | Offline parser/resolver, state-space planner, registry/dispatcher, workflow migration, verification/recovery, confirmation/idempotency, React integration, tests and genuine evidence | Actual results in TASK_02_COMPLETION_REPORT.md; PM review pending |
-| Task 03–06 | To be recorded | Remaining UI, hardening, benchmarks, deployment and submission | Not started |
+| Task 03 | Codex assistance | Enterprise UI, shared manual workflows, Studio, instrumentation, tests and actual browser evidence | TASK_03_COMPLETION_REPORT.md; PM review pending |
+| Task 04–06 | To be recorded | Hardening, benchmarks, deployment and submission | Not started |
 
 Before submission, replace provisional dependency entries with actual inventory and retain this task-level provenance. Distinguish AI-assisted development from runtime AI features. Do not imply deterministic rules are a trained language model.
 
@@ -40,3 +41,9 @@ Screenshots in `docs/screenshots/` were captured by Playwright from the actual r
 The command bar now connects to a deterministic, structured offline interpreter, scoped database resolver, finite grounded-state Dijkstra search and registered backend handlers. No runtime LLM, external model, API provider, training, calibrated probability or model download is involved. A provider protocol exists for a future validated adapter only. Dependency versions remain unchanged from Task 01.
 
 Codex assisted with implementation and tests. Task 02 screenshots are actual Playwright captures of the implemented app on isolated synthetic fixtures. The JSON engineering observations were produced by a TestClient evidence script; they are labeled as development measurements with presentation pending, separately from real browser evidence. All writes in automated testing occurred in isolated test databases. Owner business rows were preserved during migration and no prior unrelated project source was imported. No paid project service, real financial integration, public deployment or submission occurred.
+
+## Actual Task 03 implementation
+
+Codex assisted with the enterprise shell, dashboard aggregations, business detail views/forms, shared manual-workflow adapter, command discovery, native CSS sequential workflow graph and step inspector, focus-managed dialogs, observed UI acknowledgments, interaction collector, tests and documentation. Existing Lucide icons and plain CSS were used; no UI component library, graph/chart package or dependency was added. Actual dependency inventory remains in DEPENDENCIES.md and the existing lockfiles.
+
+The 20 Task 03 screenshots are Playwright captures of the actual application on isolated synthetic fixtures. Browser database evidence is a read-only SQL check after real UI operations. Manual/intent write parity is independently tested from cloned identical fixtures. Retry injection exists only in the test server fixture; production does not intentionally fail exports. No raw interaction values or keystrokes are collected. No frozen held-out corpus was changed, runtime LLM connected, model downloaded, paid project API used, real payment processed, public deployment performed or entry submitted. Task 04 and later stages remain unstarted.
