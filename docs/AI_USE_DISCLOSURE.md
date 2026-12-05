@@ -22,7 +22,8 @@ Synthetic data is designed to be generated locally from seed v1, not imported fr
 | --- | --- | --- | --- |
 | Task 00 | Codex / ChatGPT assistance | Documentation, research, design, repository initialization | File checks recorded in completion report; owner/PM review pending |
 | Task 01 | Codex assistance | Source, Alembic schema, synthetic seed, authentication/RBAC, scripts, tests and documentation | Actual results in TASK_01_COMPLETION_REPORT.md; owner/PM review pending |
-| Task 02–06 | To be recorded | Intent engine, actions, benchmarks, deployment and submission | Not started |
+| Task 02 | Codex assistance | Offline parser/resolver, state-space planner, registry/dispatcher, workflow migration, verification/recovery, confirmation/idempotency, React integration, tests and genuine evidence | Actual results in TASK_02_COMPLETION_REPORT.md; PM review pending |
+| Task 03–06 | To be recorded | Remaining UI, hardening, benchmarks, deployment and submission | Not started |
 
 Before submission, replace provisional dependency entries with actual inventory and retain this task-level provenance. Distinguish AI-assisted development from runtime AI features. Do not imply deterministic rules are a trained language model.
 
@@ -33,3 +34,9 @@ Implemented with React/ReactDOM, TypeScript, Vite, Lucide icons, plain CSS, Fast
 No Tailwind, shadcn, Recharts, React Flow, runtime LLM, external payment service or downloaded model is part of Task 01. Data was generated locally from deterministic Python logic. No prior project code was accessed/imported, paid project service used or public deployment performed.
 
 Screenshots in `docs/screenshots/` were captured by Playwright from the actual running application and a fresh isolated synthetic fixture database. They are not AI-generated images. The intent bar is scaffolding only. Test passwords are confined to isolated test fixtures; owner demo passwords are set through hidden local input and are not committed.
+
+## Actual Task 02 implementation
+
+The command bar now connects to a deterministic, structured offline interpreter, scoped database resolver, finite grounded-state Dijkstra search and registered backend handlers. No runtime LLM, external model, API provider, training, calibrated probability or model download is involved. A provider protocol exists for a future validated adapter only. Dependency versions remain unchanged from Task 01.
+
+Codex assisted with implementation and tests. Task 02 screenshots are actual Playwright captures of the implemented app on isolated synthetic fixtures. The JSON engineering observations were produced by a TestClient evidence script; they are labeled as development measurements with presentation pending, separately from real browser evidence. All writes in automated testing occurred in isolated test databases. Owner business rows were preserved during migration and no prior unrelated project source was imported. No paid project service, real financial integration, public deployment or submission occurred.

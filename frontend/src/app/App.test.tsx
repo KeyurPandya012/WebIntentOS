@@ -17,15 +17,16 @@ describe('workspace foundation',()=>{
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
   it('shows role-aware navigation and database dashboard values',async()=>{
-    vi.stubGlobal('fetch',vi.fn((url:string)=>respond(url.endsWith('/auth/me')?user:summary)));
+    const fetch=vi.fn((url:string)=>respond(url.endsWith('/auth/me')?user:url.endsWith('/intents')?{id:'w',intent_id:'i',objective:'Compare products',intent:{goal:'compare_products'},status:'clarification_required',business_status:'pending',ui_status:'pending',plan_revision:1,plan:{},metrics:{},steps:[],approvals:[],artifacts:[],clarification:{field:'product_codes',message:'Choose two or three products',candidates:[]}}:summary));vi.stubGlobal('fetch',fetch);
     render(<App/>);
     expect(await screen.findByRole('heading',{name:'Operations overview'})).toBeVisible();
     expect(await screen.findByText('600')).toBeVisible();
     expect(screen.queryByRole('link',{name:'Support tickets'})).not.toBeInTheDocument();
     expect(screen.queryByRole('link',{name:'Customers'})).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Business objective'),{target:{value:'Compare products'}});
-    fireEvent.click(screen.getByRole('button',{name:'Preview intent availability'}));
-    expect(screen.getByRole('status')).toHaveTextContent('not implemented in Task 01');
+    fireEvent.click(screen.getByRole('button',{name:'Plan objective'}));
+    expect(await screen.findByRole('dialog',{name:'Clarify your objective'})).toBeVisible();
+    expect(fetch.mock.calls.some(call=>call[0].endsWith('/intents'))).toBe(true);
   });
   it('blocks a manually entered forbidden route',async()=>{
     location.hash='#/customers';vi.stubGlobal('fetch',vi.fn(()=>respond(user)));

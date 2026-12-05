@@ -1,0 +1,1711 @@
+{
+  "kind": "development observations; TestClient orchestration; no browser acknowledgment asserted; not held-out benchmark",
+  "seed": {
+    "fixture_version": "webintentos-demo-v1.1",
+    "counts": {
+      "roles": 4,
+      "users": 7,
+      "customers": 120,
+      "products": 60,
+      "inventory": 60,
+      "sales_orders": 600,
+      "order_items": 1200,
+      "payments": 700,
+      "refunds": 3,
+      "support_tickets": 100
+    },
+    "business_hash": "129eaeab0a65a416d9cd6b621d1ddd441ad6c57c9e44cc3b04bf092abbefbcd4",
+    "integrity": "passed"
+  },
+  "observations": [
+    {
+      "scenario": "S01",
+      "role": "ops.a",
+      "command": "Find why the payment for ORD-0101 failed",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "investigate_payment",
+        "parameters": {
+          "product_codes": [],
+          "product_ids": [],
+          "query": "",
+          "payment_code": "PAY-0101",
+          "order_code": "ORD-0101",
+          "ticket_code": null,
+          "customer_code": null,
+          "customer_name": null,
+          "staff_name": null,
+          "payment_id": "dae7735f-180b-5036-a39b-70f174911fdc",
+          "order_id": "f80f3a87-50eb-5b75-bf82-298c76f738e9",
+          "ticket_id": null,
+          "customer_id": null,
+          "assignee_id": null,
+          "expected_version": null,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "failed",
+          "start": null,
+          "end": null,
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 5,
+        "steps": [
+          "ui.navigate",
+          "payments.search",
+          "payments.explain",
+          "ui.present"
+        ],
+        "expanded_states": 6,
+        "duration_ms": 0.31430000672116876,
+        "snapshot": {
+          "Payment:dae7735f-180b-5036-a39b-70f174911fdc": 1
+        },
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "payments",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 1.501599996117875,
+        "resolution_ms": 2.123300015227869,
+        "planner_ms": 0.31430000672116876,
+        "expanded_states": 6,
+        "path_length": 4,
+        "modeled_cost": 5,
+        "resolution_and_planning_ms": 4.580500011797994,
+        "execution_ms": 88.79350000643171
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "payments.search",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "16e7a28759c2ec3df1ae17deadb92462699d0d8205a61e7d128b645f3698d62b",
+            "fresh_read_verified": true,
+            "verification_ms": 1.8585000070743263
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "payments.explain",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "16e7a28759c2ec3df1ae17deadb92462699d0d8205a61e7d128b645f3698d62b",
+            "fresh_read_verified": true,
+            "verification_ms": 1.5258000057656318
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "896339be-686a-46e7-86a3-5908cf89183b",
+        "kind": "payments.explain",
+        "data": {
+          "rows": [
+            {
+              "id": "dae7735f-180b-5036-a39b-70f174911fdc",
+              "code": "PAY-0101",
+              "status": "failed",
+              "amount_minor": 9072900,
+              "currency": "INR",
+              "recorded_reason": "insufficient_funds"
+            }
+          ],
+          "total": 1,
+          "limit": 100,
+          "diagnosis": "Recorded processor code only; no bank diagnosis inferred."
+        },
+        "checksum": "16e7a28759c2ec3df1ae17deadb92462699d0d8205a61e7d128b645f3698d62b",
+        "download": false
+      },
+      "audit_count": 5,
+      "execution_id": "739c1464-50c9-4f2c-b610-e09e5cb728e2"
+    },
+    {
+      "scenario": "S02-dashboard",
+      "role": "analyst.a",
+      "command": "Compare SKU-001, SKU-002 and SKU-003",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "compare_products",
+        "parameters": {
+          "product_codes": [
+            "SKU-001",
+            "SKU-002",
+            "SKU-003"
+          ],
+          "product_ids": [
+            "c6b4f511-ae08-5e48-b05a-94aeac469149",
+            "07cc269b-fded-5553-b90b-76da4bdda154",
+            "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
+          ],
+          "query": "compare sku-001, sku-002 and sku-003",
+          "payment_code": null,
+          "order_code": null,
+          "ticket_code": null,
+          "customer_code": null,
+          "customer_name": null,
+          "staff_name": null,
+          "payment_id": null,
+          "order_id": null,
+          "ticket_id": null,
+          "customer_id": null,
+          "assignee_id": null,
+          "expected_version": null,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "",
+          "start": null,
+          "end": null,
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 5,
+        "steps": [
+          "ui.navigate",
+          "products.search",
+          "products.compare",
+          "ui.present"
+        ],
+        "expanded_states": 6,
+        "duration_ms": 0.20069998572580516,
+        "snapshot": {
+          "Product:c6b4f511-ae08-5e48-b05a-94aeac469149": 1,
+          "Product:07cc269b-fded-5553-b90b-76da4bdda154": 1,
+          "Product:63e7feb5-c9f2-554e-a766-bb68ef9b3dce": 1,
+          "Inventory:9729bd01-9561-5596-a2bb-a0b9470819b3": 1,
+          "Inventory:bc480a6d-46ba-57c3-89b6-bad0b9ac9c24": 1,
+          "Inventory:26f8dcc6-385e-56fd-a6a2-8b773bd52020": 1
+        },
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "products",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.1871999993454665,
+        "resolution_ms": 1.2627999822143465,
+        "planner_ms": 0.20069998572580516,
+        "expanded_states": 6,
+        "path_length": 4,
+        "modeled_cost": 5,
+        "resolution_and_planning_ms": 4.602899978635833,
+        "execution_ms": 66.42009998904541
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "products.search",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "f719ea2ce7129179d08a0daf4685c466ed584141743479eb5341d6f11158b2ea",
+            "fresh_read_verified": true,
+            "verification_ms": 2.5687999732326716
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "products.compare",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "f719ea2ce7129179d08a0daf4685c466ed584141743479eb5341d6f11158b2ea",
+            "fresh_read_verified": true,
+            "verification_ms": 2.6248999929521233
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "f1a72036-7672-43e9-a1a3-e41a8428b9c2",
+        "kind": "products.compare",
+        "data": {
+          "rows": [
+            {
+              "id": "c6b4f511-ae08-5e48-b05a-94aeac469149",
+              "sku": "SKU-001",
+              "name": "Workstation 01",
+              "price_minor": 250000,
+              "currency": "INR",
+              "available_stock": 197
+            },
+            {
+              "id": "07cc269b-fded-5553-b90b-76da4bdda154",
+              "sku": "SKU-002",
+              "name": "Workstation 02",
+              "price_minor": 250000,
+              "currency": "INR",
+              "available_stock": 123
+            },
+            {
+              "id": "63e7feb5-c9f2-554e-a766-bb68ef9b3dce",
+              "sku": "SKU-003",
+              "name": "Workstation 03",
+              "price_minor": 97300,
+              "currency": "INR",
+              "available_stock": 27
+            }
+          ],
+          "versions": {
+            "Product:c6b4f511-ae08-5e48-b05a-94aeac469149": 1,
+            "Product:07cc269b-fded-5553-b90b-76da4bdda154": 1,
+            "Product:63e7feb5-c9f2-554e-a766-bb68ef9b3dce": 1,
+            "Inventory:9729bd01-9561-5596-a2bb-a0b9470819b3": 1,
+            "Inventory:bc480a6d-46ba-57c3-89b6-bad0b9ac9c24": 1,
+            "Inventory:26f8dcc6-385e-56fd-a6a2-8b773bd52020": 1
+          }
+        },
+        "checksum": "f719ea2ce7129179d08a0daf4685c466ed584141743479eb5341d6f11158b2ea",
+        "download": false
+      },
+      "audit_count": 5,
+      "execution_id": "faae6dc7-f0d0-4b1b-875c-4babf33999cd"
+    },
+    {
+      "scenario": "S02-cached",
+      "role": "analyst.a",
+      "command": "Compare SKU-001, SKU-002 and SKU-003",
+      "initial_context": {
+        "route": "products",
+        "selected_ids": [
+          "c6b4f511-ae08-5e48-b05a-94aeac469149",
+          "07cc269b-fded-5553-b90b-76da4bdda154",
+          "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
+        ],
+        "cache_artifact_id": "f1a72036-7672-43e9-a1a3-e41a8428b9c2"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "compare_products",
+        "parameters": {
+          "product_codes": [
+            "SKU-001",
+            "SKU-002",
+            "SKU-003"
+          ],
+          "product_ids": [
+            "c6b4f511-ae08-5e48-b05a-94aeac469149",
+            "07cc269b-fded-5553-b90b-76da4bdda154",
+            "63e7feb5-c9f2-554e-a766-bb68ef9b3dce"
+          ],
+          "query": "compare sku-001, sku-002 and sku-003",
+          "payment_code": null,
+          "order_code": null,
+          "ticket_code": null,
+          "customer_code": null,
+          "customer_name": null,
+          "staff_name": null,
+          "payment_id": null,
+          "order_id": null,
+          "ticket_id": null,
+          "customer_id": null,
+          "assignee_id": null,
+          "expected_version": null,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "",
+          "start": null,
+          "end": null,
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 2,
+        "steps": [
+          "products.compare",
+          "ui.present"
+        ],
+        "expanded_states": 2,
+        "duration_ms": 0.06900000153109431,
+        "snapshot": {
+          "Product:c6b4f511-ae08-5e48-b05a-94aeac469149": 1,
+          "Product:07cc269b-fded-5553-b90b-76da4bdda154": 1,
+          "Product:63e7feb5-c9f2-554e-a766-bb68ef9b3dce": 1,
+          "Inventory:9729bd01-9561-5596-a2bb-a0b9470819b3": 1,
+          "Inventory:bc480a6d-46ba-57c3-89b6-bad0b9ac9c24": 1,
+          "Inventory:26f8dcc6-385e-56fd-a6a2-8b773bd52020": 1
+        },
+        "starting_state": {
+          "route": "products",
+          "facts": [
+            "products_loaded"
+          ]
+        },
+        "target_route": "products",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency.",
+          "Skipped product retrieval: actor-owned cache and product/inventory versions validated."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.1686000032350421,
+        "resolution_ms": 0.7774000114295632,
+        "planner_ms": 0.06900000153109431,
+        "expanded_states": 2,
+        "path_length": 2,
+        "modeled_cost": 2,
+        "resolution_and_planning_ms": 3.401299996767193,
+        "execution_ms": 31.600600021192804
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "products.compare",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "f719ea2ce7129179d08a0daf4685c466ed584141743479eb5341d6f11158b2ea",
+            "fresh_read_verified": true,
+            "verification_ms": 2.592200005892664
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "c271d059-8782-41a3-87db-65f9db3204d2",
+        "kind": "products.compare",
+        "data": {
+          "rows": [
+            {
+              "id": "c6b4f511-ae08-5e48-b05a-94aeac469149",
+              "sku": "SKU-001",
+              "name": "Workstation 01",
+              "price_minor": 250000,
+              "currency": "INR",
+              "available_stock": 197
+            },
+            {
+              "id": "07cc269b-fded-5553-b90b-76da4bdda154",
+              "sku": "SKU-002",
+              "name": "Workstation 02",
+              "price_minor": 250000,
+              "currency": "INR",
+              "available_stock": 123
+            },
+            {
+              "id": "63e7feb5-c9f2-554e-a766-bb68ef9b3dce",
+              "sku": "SKU-003",
+              "name": "Workstation 03",
+              "price_minor": 97300,
+              "currency": "INR",
+              "available_stock": 27
+            }
+          ],
+          "versions": {
+            "Product:c6b4f511-ae08-5e48-b05a-94aeac469149": 1,
+            "Product:07cc269b-fded-5553-b90b-76da4bdda154": 1,
+            "Product:63e7feb5-c9f2-554e-a766-bb68ef9b3dce": 1,
+            "Inventory:9729bd01-9561-5596-a2bb-a0b9470819b3": 1,
+            "Inventory:bc480a6d-46ba-57c3-89b6-bad0b9ac9c24": 1,
+            "Inventory:26f8dcc6-385e-56fd-a6a2-8b773bd52020": 1
+          }
+        },
+        "checksum": "f719ea2ce7129179d08a0daf4685c466ed584141743479eb5341d6f11158b2ea",
+        "download": false
+      },
+      "audit_count": 3,
+      "execution_id": "d51f61f6-73ac-43a3-865a-b4edd57d7aa7"
+    },
+    {
+      "scenario": "S03",
+      "role": "ops.a",
+      "command": "Show products below their reorder point",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "low_stock",
+        "parameters": {
+          "product_codes": [],
+          "product_ids": [],
+          "query": "",
+          "payment_code": null,
+          "order_code": null,
+          "ticket_code": null,
+          "customer_code": null,
+          "customer_name": null,
+          "staff_name": null,
+          "payment_id": null,
+          "order_id": null,
+          "ticket_id": null,
+          "customer_id": null,
+          "assignee_id": null,
+          "expected_version": null,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "",
+          "start": null,
+          "end": null,
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 4,
+        "steps": [
+          "ui.navigate",
+          "inventory.low_stock",
+          "ui.present"
+        ],
+        "expanded_states": 4,
+        "duration_ms": 0.12620000052265823,
+        "snapshot": {},
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "inventory",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.1655000087339431,
+        "resolution_ms": 0.006799993570894003,
+        "planner_ms": 0.12620000052265823,
+        "expanded_states": 4,
+        "path_length": 3,
+        "modeled_cost": 4,
+        "resolution_and_planning_ms": 0.3001999866683036,
+        "execution_ms": 48.25479999999516
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "inventory.low_stock",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "8325e4c85db1e38fe65dd3e9eeab60cbb8300b7fd4dd7420fd8f9ab56554c44f",
+            "fresh_read_verified": true,
+            "verification_ms": 1.4461000100709498
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "2f986f7b-2dd7-4992-a2a7-54718d3dda24",
+        "kind": "inventory.low_stock",
+        "data": {
+          "rows": [
+            {
+              "id": "590f7827-7d13-5078-b9f0-def5e062f2fd",
+              "sku": "SKU-004",
+              "available_stock": 2,
+              "reorder_point": 5
+            },
+            {
+              "id": "3ecabdba-5fc0-5892-8025-bfc7329240fd",
+              "sku": "SKU-027",
+              "available_stock": 10,
+              "reorder_point": 25
+            },
+            {
+              "id": "035030ae-9367-5aaa-858e-e28f43707a21",
+              "sku": "SKU-037",
+              "available_stock": 10,
+              "reorder_point": 25
+            },
+            {
+              "id": "38ad915e-5df2-5519-8246-045529bd3540",
+              "sku": "SKU-048",
+              "available_stock": 15,
+              "reorder_point": 25
+            },
+            {
+              "id": "3ba60249-9b4e-54cf-96c8-83e06615c3ef",
+              "sku": "SKU-049",
+              "available_stock": 18,
+              "reorder_point": 25
+            },
+            {
+              "id": "c59ea538-dcd3-5b85-a355-f5f8b0f2ff91",
+              "sku": "SKU-056",
+              "available_stock": 12,
+              "reorder_point": 25
+            },
+            {
+              "id": "d03bb66b-f9d6-5dd5-b665-9cb22a0bd617",
+              "sku": "SKU-059",
+              "available_stock": 16,
+              "reorder_point": 25
+            }
+          ],
+          "low_stock": true
+        },
+        "checksum": "8325e4c85db1e38fe65dd3e9eeab60cbb8300b7fd4dd7420fd8f9ab56554c44f",
+        "download": false
+      },
+      "audit_count": 4,
+      "execution_id": "ac07fae8-a5ac-4481-90a2-2285903a71cb"
+    },
+    {
+      "scenario": "S04",
+      "role": "analyst.a",
+      "command": "Export last month net receipts report as CSV",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "export_report",
+        "parameters": {
+          "product_codes": [],
+          "product_ids": [],
+          "query": "",
+          "payment_code": null,
+          "order_code": null,
+          "ticket_code": null,
+          "customer_code": null,
+          "customer_name": null,
+          "staff_name": null,
+          "payment_id": null,
+          "order_id": null,
+          "ticket_id": null,
+          "customer_id": null,
+          "assignee_id": null,
+          "expected_version": null,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "",
+          "start": "2026-10-31T18:30:00+00:00",
+          "end": "2026-11-30T18:30:00+00:00",
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 7,
+        "steps": [
+          "ui.navigate",
+          "reports.aggregate",
+          "reports.export",
+          "ui.present"
+        ],
+        "expanded_states": 6,
+        "duration_ms": 0.1503000094089657,
+        "snapshot": {},
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "reports",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.16140000661835074,
+        "resolution_ms": 0.007199996616691351,
+        "planner_ms": 0.1503000094089657,
+        "expanded_states": 6,
+        "path_length": 4,
+        "modeled_cost": 7,
+        "resolution_and_planning_ms": 0.3176000027451664,
+        "execution_ms": 54.03959998511709
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "reports.aggregate",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
+            "fresh_read_verified": true,
+            "verification_ms": 1.0975000041071326
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "reports.export",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
+            "fresh_read_verified": true,
+            "verification_ms": 1.1027000145986676
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "aed72fb3-9642-4080-94a7-f818368d3d2e",
+        "kind": "reports.export",
+        "data": {
+          "start": "2026-10-31T18:30:00+00:00",
+          "end": "2026-11-30T18:30:00+00:00",
+          "currency": "INR",
+          "captured_minor": 281460700,
+          "simulated_refunds_minor": 10000,
+          "net_receipts_minor": 281450700,
+          "definition": "Captured payments less simulated refunds by event date; end exclusive."
+        },
+        "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
+        "download": true
+      },
+      "audit_count": 5,
+      "execution_id": "4249cdae-345c-4c5a-be93-3ab7b23635c7"
+    },
+    {
+      "scenario": "S05",
+      "role": "support.a",
+      "command": "Open my unresolved tickets for customer CUS-007",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "search_tickets",
+        "parameters": {
+          "product_codes": [],
+          "product_ids": [],
+          "query": "",
+          "payment_code": null,
+          "order_code": null,
+          "ticket_code": null,
+          "customer_code": "CUS-007",
+          "customer_name": null,
+          "staff_name": null,
+          "payment_id": null,
+          "order_id": null,
+          "ticket_id": null,
+          "customer_id": "493326a8-2442-5f79-a415-e505fd73b898",
+          "assignee_id": null,
+          "expected_version": null,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "unresolved",
+          "start": null,
+          "end": null,
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 4,
+        "steps": [
+          "ui.navigate",
+          "tickets.search",
+          "ui.present"
+        ],
+        "expanded_states": 4,
+        "duration_ms": 0.10519998613744974,
+        "snapshot": {},
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "tickets",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.18489998183213174,
+        "resolution_ms": 1.7432999738957733,
+        "planner_ms": 0.10519998613744974,
+        "expanded_states": 4,
+        "path_length": 3,
+        "modeled_cost": 4,
+        "resolution_and_planning_ms": 1.9943999941460788,
+        "execution_ms": 39.98869998031296
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "tickets.search",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "2bbf462b0f5d6c7dd95d215352dc5d25b091432b0240e48f4775fde5104d7e26",
+            "fresh_read_verified": true,
+            "verification_ms": 1.5525000053457916
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "3874b593-a9a0-4cd1-ad55-17e55f5d2940",
+        "kind": "tickets.search",
+        "data": {
+          "rows": [
+            {
+              "id": "695c58fc-fdb9-5430-b004-0a4fae243cda",
+              "code": "TKT-001",
+              "subject": "Delivery update",
+              "status": "open",
+              "assignee_id": "59dc83e3-66f7-5bd4-bce9-b7ec62399687"
+            }
+          ]
+        },
+        "checksum": "2bbf462b0f5d6c7dd95d215352dc5d25b091432b0240e48f4775fde5104d7e26",
+        "download": false
+      },
+      "audit_count": 4,
+      "execution_id": "194e4ba2-3370-4ff5-b297-2b3733d95dcd"
+    },
+    {
+      "scenario": "S06",
+      "role": "ops.a",
+      "command": "Simulate a refund of INR 500 for PAY-0102 because of a damaged item",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "simulate_refund",
+        "parameters": {
+          "product_codes": [],
+          "product_ids": [],
+          "query": "",
+          "payment_code": "PAY-0102",
+          "order_code": null,
+          "ticket_code": null,
+          "customer_code": null,
+          "customer_name": null,
+          "staff_name": null,
+          "payment_id": "1beb77cc-8b8f-5eac-b83e-edc32643739a",
+          "order_id": null,
+          "ticket_id": null,
+          "customer_id": null,
+          "assignee_id": null,
+          "expected_version": 1,
+          "amount_minor": 50000,
+          "currency": "INR",
+          "reason": "a damaged item",
+          "status": "",
+          "start": null,
+          "end": null,
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 9,
+        "steps": [
+          "ui.navigate",
+          "payments.search",
+          "payments.refund_simulate",
+          "ui.present"
+        ],
+        "expanded_states": 6,
+        "duration_ms": 0.17869999282993376,
+        "snapshot": {
+          "Payment:1beb77cc-8b8f-5eac-b83e-edc32643739a": 1
+        },
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "payments",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.8515000226907432,
+        "resolution_ms": 1.9106999970972538,
+        "planner_ms": 0.17869999282993376,
+        "expanded_states": 6,
+        "path_length": 4,
+        "modeled_cost": 9,
+        "resolution_and_planning_ms": 2.884499990614131,
+        "human_confirmation_wait_ms": 15.304,
+        "execution_ms": 44.82049998478033
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "payments.search",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "56ae223591ff2389a313bbc2284870b7be69beb08cc1d3e34d1b76d7b908405b",
+            "fresh_read_verified": true,
+            "verification_ms": 1.2092000106349587
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "payments.refund_simulate",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "8da00e6bea9cb3edbd82726831a1e471960c2d8b998ae071de580294fd3a929f",
+            "fresh_read_verified": true,
+            "verification_ms": 2.367000008234754
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "8eb5abb2-716a-45b0-971c-766f5062ad16",
+        "kind": "payments.refund_simulate",
+        "data": {
+          "refund_id": "26328bba-9bd7-4573-be68-0c2b9c43e697",
+          "payment_id": "1beb77cc-8b8f-5eac-b83e-edc32643739a",
+          "amount_minor": 50000,
+          "currency": "INR",
+          "remaining_minor": 450000,
+          "simulation": true,
+          "payment_version": 2
+        },
+        "checksum": "8da00e6bea9cb3edbd82726831a1e471960c2d8b998ae071de580294fd3a929f",
+        "download": false
+      },
+      "audit_count": 7,
+      "execution_id": "15307834-8200-4524-9555-30ed78c59143"
+    },
+    {
+      "scenario": "S07",
+      "role": "ops.a",
+      "command": "Show Asha Demo's tickets",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "search_tickets",
+        "parameters": {
+          "product_codes": [],
+          "product_ids": [],
+          "query": "",
+          "payment_code": null,
+          "order_code": null,
+          "ticket_code": null,
+          "customer_code": "CUS-007",
+          "customer_name": "asha demo",
+          "staff_name": null,
+          "payment_id": null,
+          "order_id": null,
+          "ticket_id": null,
+          "customer_id": "493326a8-2442-5f79-a415-e505fd73b898",
+          "assignee_id": null,
+          "expected_version": null,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "",
+          "start": null,
+          "end": null,
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 4,
+        "steps": [
+          "ui.navigate",
+          "tickets.search",
+          "ui.present"
+        ],
+        "expanded_states": 4,
+        "duration_ms": 0.10170001769438386,
+        "snapshot": {},
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "tickets",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.381799996830523,
+        "resolution_ms": 0.9783999994397163,
+        "resolution_and_planning_ms": 0.992799992673099,
+        "planner_ms": 0.10170001769438386,
+        "expanded_states": 4,
+        "path_length": 3,
+        "modeled_cost": 4,
+        "execution_ms": 34.464299998944625
+      },
+      "clarification": {
+        "field": "customer_code",
+        "message": "Choose an authorized customer; names can be ambiguous.",
+        "candidates": [
+          {
+            "value": "CUS-007",
+            "label": "CUS-007 \u00b7 Asha Demo \u00b7 East"
+          },
+          {
+            "value": "CUS-008",
+            "label": "CUS-008 \u00b7 Asha Demo \u00b7 West"
+          }
+        ]
+      },
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "tickets.search",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "2bbf462b0f5d6c7dd95d215352dc5d25b091432b0240e48f4775fde5104d7e26",
+            "fresh_read_verified": true,
+            "verification_ms": 0.985699996817857
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "9514977b-8d1d-44d4-bfa4-77ba83ad352f",
+        "kind": "tickets.search",
+        "data": {
+          "rows": [
+            {
+              "id": "695c58fc-fdb9-5430-b004-0a4fae243cda",
+              "code": "TKT-001",
+              "subject": "Delivery update",
+              "status": "open",
+              "assignee_id": "59dc83e3-66f7-5bd4-bce9-b7ec62399687"
+            }
+          ]
+        },
+        "checksum": "2bbf462b0f5d6c7dd95d215352dc5d25b091432b0240e48f4775fde5104d7e26",
+        "download": false
+      },
+      "audit_count": 5,
+      "execution_id": "c87768b2-8ab0-43a6-b2f0-2c2350176567"
+    },
+    {
+      "scenario": "S08",
+      "role": "analyst.a",
+      "command": "Refund INR 500 for PAY-0102 because of damage",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "goal": "simulate_refund"
+      },
+      "generated_plan": {},
+      "status": "denied",
+      "business_status": "pending",
+      "ui_status": "pending",
+      "metrics": {},
+      "clarification": null,
+      "verification": [],
+      "result": null,
+      "audit_count": 1,
+      "execution_id": "47f91e57-aed3-42a6-a7b8-d0bb860daca1"
+    },
+    {
+      "scenario": "S09",
+      "role": "analyst.a",
+      "command": "Export November 2026 net receipts report",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "export_report",
+        "parameters": {
+          "product_codes": [],
+          "product_ids": [],
+          "query": "",
+          "payment_code": null,
+          "order_code": null,
+          "ticket_code": null,
+          "customer_code": null,
+          "customer_name": null,
+          "staff_name": null,
+          "payment_id": null,
+          "order_id": null,
+          "ticket_id": null,
+          "customer_id": null,
+          "assignee_id": null,
+          "expected_version": null,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "",
+          "start": "2026-10-31T18:30:00+00:00",
+          "end": "2026-11-30T18:30:00+00:00",
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 7,
+        "steps": [
+          "ui.navigate",
+          "reports.aggregate",
+          "reports.export",
+          "ui.present"
+        ],
+        "expanded_states": 6,
+        "duration_ms": 0.14930000179447234,
+        "snapshot": {},
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "reports",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.2648000081535429,
+        "resolution_ms": 0.006499991286545992,
+        "planner_ms": 0.14930000179447234,
+        "expanded_states": 6,
+        "path_length": 4,
+        "modeled_cost": 7,
+        "resolution_and_planning_ms": 0.3077999863307923,
+        "retry_count": 1,
+        "execution_ms": 184.03159998706542
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "reports.aggregate",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
+            "fresh_read_verified": true,
+            "verification_ms": 1.500699989264831
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "reports.export",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
+            "fresh_read_verified": true,
+            "verification_ms": 2.2789999784436077
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "failed",
+              "error": "transient_read"
+            },
+            {
+              "number": 2,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "933cd8ea-d503-4af9-8c57-ea1b50f4fefe",
+        "kind": "reports.export",
+        "data": {
+          "start": "2026-10-31T18:30:00+00:00",
+          "end": "2026-11-30T18:30:00+00:00",
+          "currency": "INR",
+          "captured_minor": 281460700,
+          "simulated_refunds_minor": 10000,
+          "net_receipts_minor": 281450700,
+          "definition": "Captured payments less simulated refunds by event date; end exclusive."
+        },
+        "checksum": "4c1da9e41416bd91a000408cf75fd4c34231c25e15fa524e353c7d4188722187",
+        "download": true
+      },
+      "audit_count": 6,
+      "execution_id": "e2b1bd88-aad6-4c8d-a10f-296396730dcc"
+    },
+    {
+      "scenario": "S10",
+      "role": "ops.a",
+      "command": "Assign TKT-002 to support agent B",
+      "initial_context": {
+        "route": "dashboard"
+      },
+      "typed_intent": {
+        "schema_version": 1,
+        "goal": "assign_ticket",
+        "parameters": {
+          "product_codes": [],
+          "product_ids": [],
+          "query": "",
+          "payment_code": null,
+          "order_code": null,
+          "ticket_code": "TKT-002",
+          "customer_code": null,
+          "customer_name": null,
+          "staff_name": "support agent b",
+          "payment_id": null,
+          "order_id": null,
+          "ticket_id": "9a5ed4e0-228f-5831-856e-5748ec3bbb3a",
+          "customer_id": null,
+          "assignee_id": "7570ff8e-f166-5146-b092-607de2a8d351",
+          "expected_version": 1,
+          "amount_minor": null,
+          "currency": "INR",
+          "reason": "",
+          "status": "",
+          "start": null,
+          "end": null,
+          "metrics": [
+            "price",
+            "available_stock"
+          ]
+        },
+        "source": "offline",
+        "missing": [],
+        "constraints": []
+      },
+      "generated_plan": {
+        "status": "ready",
+        "optimal": true,
+        "cost": 7,
+        "steps": [
+          "ui.navigate",
+          "tickets.search",
+          "tickets.assign",
+          "ui.present"
+        ],
+        "expanded_states": 6,
+        "duration_ms": 0.19950000569224358,
+        "snapshot": {
+          "SupportTicket:9a5ed4e0-228f-5831-856e-5748ec3bbb3a": 1
+        },
+        "starting_state": {
+          "route": "dashboard",
+          "facts": []
+        },
+        "target_route": "tickets",
+        "explanation": [
+          "Minimum non-negative modeled cost within grounded state/depth bounds; not measured clicks or latency."
+        ]
+      },
+      "status": "running",
+      "business_status": "verified",
+      "ui_status": "pending",
+      "metrics": {
+        "interpretation_ms": 0.3915000124834478,
+        "resolution_ms": 2.9873999883420765,
+        "planner_ms": 0.19950000569224358,
+        "expanded_states": 6,
+        "path_length": 4,
+        "modeled_cost": 7,
+        "resolution_and_planning_ms": 4.157499992288649,
+        "execution_ms": 58.574700000463054
+      },
+      "clarification": {},
+      "verification": [
+        {
+          "action": "ui.navigate",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "tickets.search",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "cbdedab2cf0d0473546dc25a9855dbebc20842c50ac19140d2f7182469901cc7",
+            "fresh_read_verified": true,
+            "verification_ms": 1.8001999997068197
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "tickets.assign",
+          "status": "verified",
+          "evidence": {
+            "persisted_postcondition": true,
+            "checksum": "bf30b2506a050127f8591b33a0f205712f962a15333c380e836acfa6c2fcad61",
+            "fresh_read_verified": true,
+            "verification_ms": 0.7967000128701329
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        },
+        {
+          "action": "ui.present",
+          "status": "verified",
+          "evidence": {
+            "projection_issued": true
+          },
+          "attempts": [
+            {
+              "number": 1,
+              "outcome": "verified",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "result": {
+        "id": "3fd97243-b166-46ae-a75e-4035cee4b7a4",
+        "kind": "tickets.assign",
+        "data": {
+          "ticket_id": "9a5ed4e0-228f-5831-856e-5748ec3bbb3a",
+          "ticket_code": "TKT-002",
+          "before_assignee_id": null,
+          "assignee_id": "7570ff8e-f166-5146-b092-607de2a8d351",
+          "version": 2
+        },
+        "checksum": "bf30b2506a050127f8591b33a0f205712f962a15333c380e836acfa6c2fcad61",
+        "download": false
+      },
+      "audit_count": 5,
+      "execution_id": "2ec3c25f-b484-465a-b0c8-0f9dc2eb91cd"
+    }
+  ]
+}

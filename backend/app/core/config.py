@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     frontend_origin: str = 'http://localhost:5173'
     simulated_payments_only: bool = True
+    approval_ttl_seconds: int = Field(default=300, ge=1, le=900)
 
     @model_validator(mode='after')
     def safe_configuration(self):

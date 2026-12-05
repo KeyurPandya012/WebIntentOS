@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, declared_attr, mapped_column
 from sqlalchemy.types import TypeDecorator
 
@@ -167,3 +167,104 @@ class AuditLog(Record, Base):
     outcome: Mapped[str] = mapped_column(String(30))
     correlation_id: Mapped[str] = mapped_column(String(36), index=True)
     detail: Mapped[str] = mapped_column(Text, default='')
+    execution_id: Mapped[str | None] = mapped_column(ForeignKey('workflow_executions.id'), nullable=True, index=True)
+    step_id: Mapped[str | None] = mapped_column(ForeignKey('workflow_steps.id'), nullable=True)
+    evidence: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
+
+class IntentRequest(Record, Base):
+    __tablename__ = 'intent_requests'
+    actor_id: Mapped[str] = mapped_column(ForeignKey('users.id'), index=True)
+    objective: Mapped[str] = mapped_column(Text)
+    resolved: Mapped[dict] = mapped_column(JSON)
+    source: Mapped[str] = mapped_column(String(20), default='offline')
+    status: Mapped[str] = mapped_column(String(30))
+    clarification: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class WorkflowExecution(Record, Base):
+    __tablename__ = 'workflow_executions'
+    actor_id: Mapped[str] = mapped_column(ForeignKey('users.id'), index=True)
+    intent_id: Mapped[str | None] = mapped_column(ForeignKey('intent_requests.id'), nullable=True)
+    status: Mapped[str] = mapped_column(String(30), index=True)
+    business_status: Mapped[str] = mapped_column(String(30), default='pending')
+    ui_status: Mapped[str] = mapped_column(String(30), default='pending')
+    plan_revision: Mapped[int] = mapped_column(Integer, default=1)
+    intent: Mapped[dict] = mapped_column(JSON)
+    context: Mapped[dict] = mapped_column(JSON, default=dict)
+    snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    plan: Mapped[dict] = mapped_column(JSON, default=dict)
+    metrics: Mapped[dict] = mapped_column(JSON, default=dict)
+    result_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    error: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    correlation_id: Mapped[str] = mapped_column(String(36))
+    __table_args__ = (CheckConstraint("status IN ('planned','clarification_required','awaiting_confirmation','running','succeeded','failed','partially_completed','cancelled','denied')"),)
+
+
+class WorkflowStep(Record, Base):
+    __tablename__ = 'workflow_steps'
+    execution_id: Mapped[str] = mapped_column(ForeignKey('workflow_executions.id'), index=True)
+    plan_revision: Mapped[int] = mapped_column(Integer)
+    ordinal: Mapped[int] = mapped_column(Integer)
+    action_id: Mapped[str] = mapped_column(String(60))
+    action_version: Mapped[int] = mapped_column(Integer, default=1)
+    args: Mapped[dict] = mapped_column(JSON)
+    cost: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(30), default='pending')
+    output: Mapped[dict] = mapped_column(JSON, default=dict)
+    evidence: Mapped[dict] = mapped_column(JSON, default=dict)
+    duration_ms: Mapped[float | None] = mapped_column(nullable=True)
+    __table_args__ = (UniqueConstraint('execution_id','plan_revision','ordinal'),CheckConstraint('cost >= 0'),
+                      CheckConstraint("status IN ('pending','running','awaiting_confirmation','verified','failed','skipped')"))
+
+
+class StepAttempt(Record, Base):
+    __tablename__ = 'step_attempts'
+    step_id: Mapped[str] = mapped_column(ForeignKey('workflow_steps.id'), index=True)
+    number: Mapped[int] = mapped_column(Integer)
+    outcome: Mapped[str] = mapped_column(String(40))
+    duration_ms: Mapped[float] = mapped_column(default=0.0)
+    error_code: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    __table_args__ = (UniqueConstraint('step_id','number'),)
+
+
+class ApprovalRequest(Record, Base):
+    __tablename__ = 'approval_requests'
+    actor_id: Mapped[str] = mapped_column(ForeignKey('users.id'), index=True)
+    execution_id: Mapped[str] = mapped_column(ForeignKey('workflow_executions.id'), index=True)
+    step_id: Mapped[str] = mapped_column(ForeignKey('workflow_steps.id'), unique=True)
+    plan_revision: Mapped[int] = mapped_column(Integer)
+    action_id: Mapped[str] = mapped_column(String(60))
+    action_version: Mapped[int] = mapped_column(Integer)
+    digest: Mapped[str] = mapped_column(String(64))
+    resource_id: Mapped[str] = mapped_column(String(36))
+    resource_version: Mapped[int] = mapped_column(Integer)
+    parameters: Mapped[dict] = mapped_column(JSON)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime())
+    decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
+    status: Mapped[str] = mapped_column(String(20), default='pending')
+    nonce: Mapped[str] = mapped_column(String(64), unique=True)
+    __table_args__ = (CheckConstraint("status IN ('pending','approved','rejected','expired','consumed','invalidated')"),)
+
+
+class IdempotencyRecord(Record, Base):
+    __tablename__ = 'idempotency_records'
+    actor_id: Mapped[str] = mapped_column(ForeignKey('users.id'))
+    key: Mapped[str] = mapped_column(String(120))
+    action_id: Mapped[str] = mapped_column(String(60))
+    digest: Mapped[str] = mapped_column(String(64))
+    step_id: Mapped[str] = mapped_column(ForeignKey('workflow_steps.id'))
+    result: Mapped[dict] = mapped_column(JSON)
+    __table_args__ = (UniqueConstraint('actor_id','key'),)
+
+
+class ReportArtifact(Record, Base):
+    __tablename__ = 'report_artifacts'
+    owner_id: Mapped[str] = mapped_column(ForeignKey('users.id'), index=True)
+    execution_id: Mapped[str] = mapped_column(ForeignKey('workflow_executions.id'), index=True)
+    step_id: Mapped[str] = mapped_column(ForeignKey('workflow_steps.id'), unique=True)
+    kind: Mapped[str] = mapped_column(String(60))
+    filters: Mapped[dict] = mapped_column(JSON)
+    data: Mapped[dict] = mapped_column(JSON)
+    checksum: Mapped[str] = mapped_column(String(64))
+    csv_content: Mapped[str | None] = mapped_column(Text, nullable=True)

@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api import auth, business
+from app.api import auth, business, workflows
 from app.core.config import Settings
 from app.db.database import make_engine, session_factory
 from app.schemas.contracts import HealthOutput
@@ -83,7 +83,7 @@ def create_app(settings: Settings | None = None):
         try:
             with engine.connect() as connection:
                 revision = connection.execute(text('SELECT version_num FROM alembic_version')).scalar()
-                if revision != '0001_foundation':
+                if revision != '0002_engine':
                     raise ValueError('Migration required')
                 connection.execute(text('SELECT id FROM users LIMIT 1'))
         except Exception:
@@ -92,4 +92,5 @@ def create_app(settings: Settings | None = None):
 
     app.include_router(auth.router, prefix='/api/v1')
     app.include_router(business.router, prefix='/api/v1')
+    app.include_router(workflows.router, prefix='/api/v1')
     return app
