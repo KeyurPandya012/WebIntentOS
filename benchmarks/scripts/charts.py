@@ -7,10 +7,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2];B=ROOT/'benchmarks';R=B/'results';C=B/'charts';C.mkdir(exist_ok=True)
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.titleweight':'bold','axes.labelcolor':'#263954','text.color':'#172b49','axes.edgecolor':'#cbd5e1','grid.color':'#e6ecf3','figure.facecolor':'white','savefig.facecolor':'white'})
+plt.rcParams['svg.hashsalt']='webintentos-task05'
 BLUE='#356ee5';NAVY='#172b49';GREEN='#309574';AMBER='#b98029'
 def read(name):return json.loads((R/(name+'.json')).read_text())
 def save(name,fig,source):
- fig.tight_layout();fig.savefig(C/(name+'.png'),dpi=220,bbox_inches='tight');fig.savefig(C/(name+'.svg'),bbox_inches='tight');plt.close(fig)
+ fig.tight_layout();fig.savefig(C/(name+'.png'),dpi=220,bbox_inches='tight');fig.savefig(C/(name+'.svg'),bbox_inches='tight',metadata={'Date':None,'Creator':'WebIntentOS benchmark script'});plt.close(fig)
  (C/(name+'.source.json')).write_text(json.dumps({'source':source,'generated_with':'matplotlib '+matplotlib.__version__},indent=2)+'\n')
 def main():
  e=read('intent_recognition');labels=sorted({r['expected_goal'] for r in e}|{r['predicted_goal'] or 'parser_error' for r in e});matrix=np.zeros((len(labels),len(labels)),dtype=int)

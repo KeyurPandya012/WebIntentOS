@@ -1,0 +1,18 @@
+{
+  "run_id": "task05-20261205T175559Z",
+  "source_revision": "5769ecafcf430791af40987c8ccea33b4db77d27",
+  "application_source": "57364f1",
+  "timestamp_utc": "2026-12-05T17:55:59.867757+00:00",
+  "fixture_version": "webintentos-demo-v1.1",
+  "business_clock": "2026-12-05T06:30:00+00:00",
+  "dataset_hashes": {
+    "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+    "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+    "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+  },
+  "python": "3.13.6",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 16,
+  "mode": "offline deterministic",
+  "study_type": "scripted, no human participants"
+}

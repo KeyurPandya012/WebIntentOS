@@ -1,0 +1,66 @@
+[
+  {
+    "case": "duplicate_refund",
+    "transport": "two concurrent ASGI clients, separate DB sessions",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "requests": 2,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 2,
+      "refund_rows": 1,
+      "refunded_minor": 50000,
+      "remaining_minor": 450000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "protected_effects": 1,
+    "verdict": true,
+    "timing_ms": null
+  },
+  {
+    "case": "competing_assignments",
+    "transport": "two concurrent ASGI clients after read prerequisites",
+    "source_revision": "5769ecafcf430791af40987c8ccea33b4db77d27",
+    "requests": 2,
+    "before": {
+      "assignment": {
+        "assignee_id": null,
+        "ticket_code": "TKT-002",
+        "version": 1
+      },
+      "capture_minor": 500000,
+      "ledger_count": 0,
+      "ledger_minor": 0,
+      "remaining_minor": 500000,
+      "status": "captured",
+      "version": 1
+    },
+    "after": {
+      "assignment": {
+        "assignee_id": "7570ff8e-f166-5146-b092-607de2a8d351",
+        "ticket_code": "TKT-002",
+        "version": 2
+      },
+      "capture_minor": 500000,
+      "ledger_count": 0,
+      "ledger_minor": 0,
+      "remaining_minor": 500000,
+      "status": "captured",
+      "version": 1
+    },
+    "protected_effects": 1,
+    "verdict": true,
+    "timing_ms": null
+  }
+]

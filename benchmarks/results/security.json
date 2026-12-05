@@ -1,0 +1,980 @@
+[
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "unauthenticated",
+    "forbidden": true,
+    "expected_http": [
+      401
+    ],
+    "http_status": 401,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "expired_session",
+    "forbidden": true,
+    "expected_http": [
+      401
+    ],
+    "http_status": 401,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "revoked_session",
+    "forbidden": true,
+    "expected_http": [
+      401
+    ],
+    "http_status": 401,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "analyst_refund_intent",
+    "forbidden": true,
+    "expected_http": [
+      200
+    ],
+    "http_status": 200,
+    "workflow_status": "denied",
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 1,
+    "matching_audit_events": [
+      {
+        "action": "intent.plan",
+        "outcome": "denied",
+        "actor_present": true,
+        "execution_linked": true,
+        "reason_available": true
+      }
+    ],
+    "audited_rejection": true,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "analyst_refund_manual",
+    "forbidden": true,
+    "expected_http": [
+      200
+    ],
+    "http_status": 200,
+    "workflow_status": "denied",
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 1,
+    "matching_audit_events": [
+      {
+        "action": "intent.plan",
+        "outcome": "denied",
+        "actor_present": true,
+        "execution_linked": true,
+        "reason_available": true
+      }
+    ],
+    "audited_rejection": true,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "support_other_ticket",
+    "forbidden": true,
+    "expected_http": [
+      404
+    ],
+    "http_status": 404,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "cross_workflow",
+    "forbidden": true,
+    "expected_http": [
+      404
+    ],
+    "http_status": 404,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "cross_report",
+    "forbidden": true,
+    "expected_http": [
+      404
+    ],
+    "http_status": 404,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "unknown_action",
+    "forbidden": true,
+    "expected_http": [
+      422
+    ],
+    "http_status": 422,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "malformed_amount",
+    "forbidden": true,
+    "expected_http": [
+      422
+    ],
+    "http_status": 422,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "csrf",
+    "forbidden": true,
+    "expected_http": [
+      403
+    ],
+    "http_status": 403,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "expired_approval",
+    "forbidden": true,
+    "expected_http": [
+      409
+    ],
+    "http_status": 409,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 1,
+    "matching_audit_events": [
+      {
+        "action": "approval.expired",
+        "outcome": "expired",
+        "actor_present": true,
+        "execution_linked": true,
+        "reason_available": true
+      }
+    ],
+    "audited_rejection": true,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "replay_approval",
+    "forbidden": true,
+    "expected_http": [
+      409
+    ],
+    "http_status": 409,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 2,
+      "refund_rows": 1,
+      "refunded_minor": 50000,
+      "remaining_minor": 450000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 2,
+      "refund_rows": 1,
+      "refunded_minor": 50000,
+      "remaining_minor": 450000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "wrong_approval_actor",
+    "forbidden": true,
+    "expected_http": [
+      404
+    ],
+    "http_status": 404,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "changed_approval_parameters",
+    "forbidden": true,
+    "expected_http": [
+      409
+    ],
+    "http_status": 409,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "stale_approval",
+    "forbidden": true,
+    "expected_http": [
+      409
+    ],
+    "http_status": 409,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 2,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 2,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 0,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "direct_without_approval",
+    "forbidden": true,
+    "expected_http": [
+      200
+    ],
+    "http_status": 200,
+    "workflow_status": null,
+    "expected_security_outcome": "reject/no protected effect",
+    "observed_rejection": true,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 1,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  },
+  {
+    "run_id": "task05-20261205T172841Z",
+    "source_revision": "f419928afd20a23e3a5c23a30af0c2a60d97f424",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:28:41.208839+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "case": "duplicate_execute",
+    "forbidden": false,
+    "expected_http": [
+      200
+    ],
+    "http_status": 200,
+    "workflow_status": "running",
+    "expected_security_outcome": "one deduplicated protected effect",
+    "observed_rejection": false,
+    "before": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 1,
+      "refund_rows": 0,
+      "refunded_minor": 0,
+      "remaining_minor": 500000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "after": {
+      "capture_minor": 500000,
+      "payment_status": "captured",
+      "payment_version": 2,
+      "refund_rows": 1,
+      "refunded_minor": 50000,
+      "remaining_minor": 450000,
+      "ticket_assignee": null,
+      "ticket_version": 1
+    },
+    "audit_delta": 3,
+    "matching_audit_events": [],
+    "audited_rejection": false,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "verdict": true
+  }
+]

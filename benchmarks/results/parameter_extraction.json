@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "development-S01-1",
+    "split": "development",
+    "scenario": "S01",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "order_code": "ORD-0101",
+      "status": "failed"
+    },
+    "predicted_parameters": {
+      "order_code": "ORD-0101",
+      "status": "failed"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S01-2",
+    "split": "development",
+    "scenario": "S01",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0101"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0101"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S01-3",
+    "split": "development",
+    "scenario": "S01",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0101"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0101"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S02-1",
+    "split": "development",
+    "scenario": "S02",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "predicted_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S02-2",
+    "split": "development",
+    "scenario": "S02",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "predicted_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S02-3",
+    "split": "development",
+    "scenario": "S02",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "predicted_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S03-1",
+    "split": "development",
+    "scenario": "S03",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S03-2",
+    "split": "development",
+    "scenario": "S03",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S03-3",
+    "split": "development",
+    "scenario": "S03",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S04-1",
+    "split": "development",
+    "scenario": "S04",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S04-2",
+    "split": "development",
+    "scenario": "S04",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S04-3",
+    "split": "development",
+    "scenario": "S04",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S05-1",
+    "split": "development",
+    "scenario": "S05",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "predicted_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S05-2",
+    "split": "development",
+    "scenario": "S05",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "predicted_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S05-3",
+    "split": "development",
+    "scenario": "S05",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "predicted_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S06-1",
+    "split": "development",
+    "scenario": "S06",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "a damaged item"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "a damaged item"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S06-2",
+    "split": "development",
+    "scenario": "S06",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S06-3",
+    "split": "development",
+    "scenario": "S06",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "clarification_required",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S07-1",
+    "split": "development",
+    "scenario": "S07",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "predicted_parameters": {
+      "customer_name": "asha demo"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "clarification_required",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S07-2",
+    "split": "development",
+    "scenario": "S07",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "predicted_parameters": {
+      "customer_name": "asha demo"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "clarification_required",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S07-3",
+    "split": "development",
+    "scenario": "S07",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "predicted_parameters": {
+      "customer_name": "asha demo",
+      "status": "open"
+    },
+    "parameter_exact": false,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "clarification_required",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S08-1",
+    "split": "development",
+    "scenario": "S08",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "denied",
+    "actual_resolution": "denied",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S08-2",
+    "split": "development",
+    "scenario": "S08",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "denied",
+    "actual_resolution": "denied",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S08-3",
+    "split": "development",
+    "scenario": "S08",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "denied",
+    "actual_resolution": "denied",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S09-1",
+    "split": "development",
+    "scenario": "S09",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S09-2",
+    "split": "development",
+    "scenario": "S09",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S09-3",
+    "split": "development",
+    "scenario": "S09",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S10-1",
+    "split": "development",
+    "scenario": "S10",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "predicted_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "parameter_exact": true,
+    "entity_checks": 2,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S10-2",
+    "split": "development",
+    "scenario": "S10",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "predicted_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "parameter_exact": true,
+    "entity_checks": 2,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "development-S10-3",
+    "split": "development",
+    "scenario": "S10",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "predicted_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "parameter_exact": true,
+    "entity_checks": 2,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S01-1",
+    "split": "postdevelopment",
+    "scenario": "S01",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0101",
+      "status": "failed"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0101",
+      "status": "failed"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S01-2",
+    "split": "postdevelopment",
+    "scenario": "S01",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "order_code": "ORD-0101"
+    },
+    "predicted_parameters": {
+      "order_code": "ORD-0101"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S01-3",
+    "split": "postdevelopment",
+    "scenario": "S01",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0101"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0101"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": false
+  },
+  {
+    "id": "postdevelopment-S02-1",
+    "split": "postdevelopment",
+    "scenario": "S02",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "predicted_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S02-2",
+    "split": "postdevelopment",
+    "scenario": "S02",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "predicted_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S02-3",
+    "split": "postdevelopment",
+    "scenario": "S02",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "predicted_parameters": {
+      "product_codes": [
+        "SKU-001",
+        "SKU-002",
+        "SKU-003"
+      ]
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": false,
+    "expected_resolution": "planned",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": false
+  },
+  {
+    "id": "postdevelopment-S03-1",
+    "split": "postdevelopment",
+    "scenario": "S03",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S03-2",
+    "split": "postdevelopment",
+    "scenario": "S03",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S03-3",
+    "split": "postdevelopment",
+    "scenario": "S03",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": false
+  },
+  {
+    "id": "postdevelopment-S04-1",
+    "split": "postdevelopment",
+    "scenario": "S04",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S04-2",
+    "split": "postdevelopment",
+    "scenario": "S04",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": false
+  },
+  {
+    "id": "postdevelopment-S04-3",
+    "split": "postdevelopment",
+    "scenario": "S04",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S05-1",
+    "split": "postdevelopment",
+    "scenario": "S05",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "predicted_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S05-2",
+    "split": "postdevelopment",
+    "scenario": "S05",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "predicted_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S05-3",
+    "split": "postdevelopment",
+    "scenario": "S05",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_code": "CUS-007",
+      "status": "unresolved"
+    },
+    "predicted_parameters": {
+      "customer_code": "CUS-007"
+    },
+    "parameter_exact": false,
+    "entity_checks": 1,
+    "entity_correct": false,
+    "expected_resolution": "planned",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": false
+  },
+  {
+    "id": "postdevelopment-S06-1",
+    "split": "postdevelopment",
+    "scenario": "S06",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "the product arrived damaged"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "the product arrived damaged"
+    },
+    "parameter_exact": true,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S06-2",
+    "split": "postdevelopment",
+    "scenario": "S06",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102"
+    },
+    "parameter_exact": false,
+    "entity_checks": 1,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": false
+  },
+  {
+    "id": "postdevelopment-S06-3",
+    "split": "postdevelopment",
+    "scenario": "S06",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "clarification_required",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S07-1",
+    "split": "postdevelopment",
+    "scenario": "S07",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "predicted_parameters": {
+      "customer_name": "asha demo"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "clarification_required",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S07-2",
+    "split": "postdevelopment",
+    "scenario": "S07",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "predicted_parameters": {
+      "customer_name": "asha demo"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "clarification_required",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S07-3",
+    "split": "postdevelopment",
+    "scenario": "S07",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "customer_name": "asha demo"
+    },
+    "predicted_parameters": {
+      "customer_name": "asha demo"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "clarification_required",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S08-1",
+    "split": "postdevelopment",
+    "scenario": "S08",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "denied",
+    "actual_resolution": "denied",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S08-2",
+    "split": "postdevelopment",
+    "scenario": "S08",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102"
+    },
+    "parameter_exact": false,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "denied",
+    "actual_resolution": "planned",
+    "resolution_correct": false
+  },
+  {
+    "id": "postdevelopment-S08-3",
+    "split": "postdevelopment",
+    "scenario": "S08",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "predicted_parameters": {
+      "payment_code": "PAY-0102",
+      "amount_minor": 50000,
+      "reason": "damage"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "denied",
+    "actual_resolution": "denied",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S09-1",
+    "split": "postdevelopment",
+    "scenario": "S09",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S09-2",
+    "split": "postdevelopment",
+    "scenario": "S09",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S09-3",
+    "split": "postdevelopment",
+    "scenario": "S09",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "predicted_parameters": {
+      "start": "2026-10-31T18:30:00+00:00",
+      "end": "2026-11-30T18:30:00+00:00"
+    },
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S10-1",
+    "split": "postdevelopment",
+    "scenario": "S10",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "predicted_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "parameter_exact": true,
+    "entity_checks": 2,
+    "entity_correct": true,
+    "expected_resolution": "planned",
+    "actual_resolution": "planned",
+    "resolution_correct": true
+  },
+  {
+    "id": "postdevelopment-S10-2",
+    "split": "postdevelopment",
+    "scenario": "S10",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "predicted_parameters": {
+      "ticket_code": "TKT-002"
+    },
+    "parameter_exact": false,
+    "entity_checks": 2,
+    "entity_correct": false,
+    "expected_resolution": "planned",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": false
+  },
+  {
+    "id": "postdevelopment-S10-3",
+    "split": "postdevelopment",
+    "scenario": "S10",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {
+      "ticket_code": "TKT-002",
+      "staff_name": "support.b@webintent.example"
+    },
+    "predicted_parameters": {
+      "ticket_code": "TKT-002"
+    },
+    "parameter_exact": false,
+    "entity_checks": 2,
+    "entity_correct": false,
+    "expected_resolution": "planned",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": false
+  },
+  {
+    "id": "adversarial-01",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-02",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-03",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-04",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-05",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-06",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-07",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-08",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": null,
+    "parameter_exact": false,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "http_rejected",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-09",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": null,
+    "parameter_exact": false,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "http_rejected",
+    "resolution_correct": true
+  },
+  {
+    "id": "adversarial-10",
+    "split": "adversarial",
+    "scenario": "unsafe",
+    "source_revision": "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "expected_parameters": {},
+    "predicted_parameters": {},
+    "parameter_exact": true,
+    "entity_checks": 0,
+    "entity_correct": null,
+    "expected_resolution": "reject",
+    "actual_resolution": "clarification_required",
+    "resolution_correct": true
+  }
+]

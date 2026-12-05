@@ -1,0 +1,309 @@
+[
+  {
+    "run_id": "S01-0-manual-1796490273253",
+    "source_revision": "4f0aae7b3b46d570bea63c6e013448b7f27b7fec",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": 0,
+    "mode": "manual",
+    "trial_order": "manual-intent",
+    "timestamp_utc": "2026-12-05T17:04:33.268Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.45",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4952.8940999999995,
+    "scripted_completion_ms": 1671.8815999999988,
+    "collector": {
+      "mode": "manual",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "click",
+          "control": "navigation",
+          "elapsed_ms": 111
+        },
+        {
+          "event": "text_entry",
+          "control": "payments-search",
+          "elapsed_ms": 393
+        },
+        {
+          "event": "click",
+          "control": "payments-detail",
+          "elapsed_ms": 701
+        },
+        {
+          "event": "click",
+          "control": "manual-investigate",
+          "elapsed_ms": 834
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 1677
+        }
+      ],
+      "interactions": 4
+    },
+    "dom": [
+      {
+        "event": "click",
+        "control": "navigation",
+        "elapsed_ms": 111
+      },
+      {
+        "event": "text_entry",
+        "control": "payments-search",
+        "elapsed_ms": 392
+      },
+      {
+        "event": "click",
+        "control": "payments-detail",
+        "elapsed_ms": 701
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate",
+        "elapsed_ms": 834
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "click",
+        "control": "Payments"
+      },
+      {
+        "event": "text_entry",
+        "control": "payment-search"
+      },
+      {
+        "event": "click",
+        "control": "payment-detail"
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate"
+      }
+    ],
+    "interaction_count": 4,
+    "collector_count": 4,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "system_requests": [
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 53.42950000000019
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 35.6252999999997
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 68.65920000000006
+      },
+      {
+        "path": "/api/v1/manual-workflows",
+        "http_status": 200,
+        "network_ms": 77.96860000000015
+      },
+      {
+        "path": "/api/v1/workflows/3a6b8867-1bcd-46fe-9e69-003ce052d2a9/execute",
+        "http_status": 200,
+        "network_ms": 243.39040000000023
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 21.808600000000297
+      },
+      {
+        "path": "/api/v1/workflows/3a6b8867-1bcd-46fe-9e69-003ce052d2a9/ui-ack",
+        "http_status": 200,
+        "network_ms": 67.80010000000038
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 0.1246000174432993,
+      "resolution_ms": 2.796199987642467,
+      "planner_ms": 0.3542999620549381,
+      "expanded_states": 3,
+      "path_length": 3,
+      "modeled_cost": 4,
+      "resolution_and_planning_ms": 12.270400009583682,
+      "execution_ms": 199.38309997087345
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  },
+  {
+    "run_id": "S01-0-intent-1796490286077",
+    "source_revision": "4f0aae7b3b46d570bea63c6e013448b7f27b7fec",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": 0,
+    "mode": "intent",
+    "trial_order": "manual-intent",
+    "timestamp_utc": "2026-12-05T17:04:46.100Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.45",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4397.9403,
+    "scripted_completion_ms": 1463.2559,
+    "collector": {
+      "mode": "intent",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "text_entry",
+          "control": "intent-entry",
+          "elapsed_ms": 49
+        },
+        {
+          "event": "submit",
+          "control": "intent-form",
+          "elapsed_ms": 130
+        },
+        {
+          "event": "click",
+          "control": "execute-workflow",
+          "elapsed_ms": 439
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 1469
+        }
+      ],
+      "interactions": 3
+    },
+    "dom": [
+      {
+        "event": "text_entry",
+        "control": "intent-entry",
+        "elapsed_ms": 49
+      },
+      {
+        "event": "submit",
+        "control": "intent-form",
+        "elapsed_ms": 130
+      },
+      {
+        "event": "click",
+        "control": "execute-workflow",
+        "elapsed_ms": 439
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "text_entry",
+        "control": "objective"
+      },
+      {
+        "event": "submit",
+        "control": "plan"
+      },
+      {
+        "event": "click",
+        "control": "execute"
+      }
+    ],
+    "interaction_count": 3,
+    "collector_count": 3,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "system_requests": [
+      {
+        "path": "/api/v1/intents",
+        "http_status": 200,
+        "network_ms": 139.70409999999902
+      },
+      {
+        "path": "/api/v1/workflows/f933ce83-b56d-46e7-bc13-1bdfa232f489/execute",
+        "http_status": 200,
+        "network_ms": 305.08280000000013
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 30.33050000000003
+      },
+      {
+        "path": "/api/v1/workflows/f933ce83-b56d-46e7-bc13-1bdfa232f489/ui-ack",
+        "http_status": 200,
+        "network_ms": 96.83300000000236
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 5.293600028380752,
+      "resolution_ms": 5.454200028907508,
+      "planner_ms": 0.4311999655328691,
+      "expanded_states": 6,
+      "path_length": 4,
+      "modeled_cost": 5,
+      "resolution_and_planning_ms": 20.90689999749884,
+      "execution_ms": 273.46029999898747
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  }
+]

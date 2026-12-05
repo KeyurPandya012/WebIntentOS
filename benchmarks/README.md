@@ -76,3 +76,17 @@ Chart tools observed locally: Matplotlib 3.10.8 and NumPy 2.4.4. No plotting pac
 
 Results: `raw/` observations, `results/` machine-readable tables, `charts/` generated figures, `screenshots/` genuine application evidence. See `docs/BENCHMARK_RESULTS.md`, `docs/FINAL_EVALUATION_SUMMARY.md` and the Task 05 report for actual results and limits.
 
+
+Presentation-only probe reproduction (run separately from other loads):
+
+```powershell
+$env:BENCH_SCENARIO='S01'
+$env:BENCH_REPETITIONS='3'
+$env:BENCH_OUTPUT='E05_ui_probe'
+node benchmarks/scripts/interactions.mjs
+Remove-Item Env:BENCH_SCENARIO,Env:BENCH_REPETITIONS,Env:BENCH_OUTPUT
+```
+
+Final QA commands: `pytest backend/tests -q --basetemp=.tmp/task05-final --tb=short -o junit_family=xunit1 --junitxml=.tmp/task05-final.xml` (using backend venv and PYTHONPATH=backend), `npm test`, `npm run build`, `npm run smoke` in frontend, `alembic -c backend/alembic.ini check`, `scripts/seed.ps1 -ValidateOnly`, `pip check`, `npm audit --json`, `pip-audit -r backend/requirements.lock.txt --no-deps --disable-pip --format json`, and `backend/.venv/Scripts/python.exe scripts/audit_secrets.py`. Export E10 using `backend/.venv/Scripts/python.exe benchmarks/scripts/qa_results.py`, aggregate, then chart and render reports with `backend/.venv/Scripts/python.exe benchmarks/scripts/reports.py`. The QA exporter expects the documented `.tmp/task05-final-*`, owner and audit filenames from this run; benchmark commands regenerate individual raw experiments.
+
+Validate evidence hashes, arithmetic, report links and generate the SHA-256 artifact manifest: `backend/.venv/Scripts/python.exe benchmarks/scripts/validate_artifacts.py`. This preserves negative findings; it checks consistency rather than enforcing proposed performance targets.

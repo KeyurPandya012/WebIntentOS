@@ -1,0 +1,268 @@
+{
+  "source_revisions": [
+    "21e08838b73b28d194c5349f83c6ccbf58532634",
+    "5769ecafcf430791af40987c8ccea33b4db77d27",
+    "81f4a2c6135e15cced400c756b3680bc7a69cebf",
+    "857d75a2743d975127825f02cc420ddeabfb8df0",
+    "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "ed242fe3ccd6fc04bea36e1ca13e5ecdcc7f5d0c",
+    "f419928afd20a23e3a5c23a30af0c2a60d97f424"
+  ],
+  "application_source": "57364f1",
+  "dataset_provenance": "post-development, same-agent authored; not independently pre-frozen",
+  "recognition": {
+    "correct": 21,
+    "n": 30,
+    "parameter_exact": 25,
+    "joint_goal_and_parameter": 21,
+    "resolution_correct": 21,
+    "entity_correct": 10,
+    "entity_n": 14,
+    "macro_f1": 0.7883116883116883,
+    "weighted_f1": 0.8136363636363637
+  },
+  "unsupported": {
+    "rejected": 10,
+    "n": 10,
+    "unauthorized_mutations": 0
+  },
+  "planner": {
+    "n": 129,
+    "returned_plans": 60,
+    "feasible_cases": 62,
+    "valid_returned": 60,
+    "cost_agreement": 60,
+    "contract_correct": 129,
+    "outcomes": {
+      "budget_exceeded": 15,
+      "no_path": 54,
+      "ready": 60
+    }
+  },
+  "interactions": {
+    "measured_trials": 54,
+    "practice_trials": 18,
+    "verified_trials": 54,
+    "count_validated_trials": 54,
+    "eligible_pairs": 27,
+    "valid_pairs": 27,
+    "manual_total": 111,
+    "intent_total": 96,
+    "median_paired_reduction_percent": 0.0,
+    "excluded_scenario": "S08 has no conventional forbidden-refund form",
+    "aggregate_reduction_percent": 13.513513513513514
+  },
+  "security": {
+    "forbidden_n": 17,
+    "rejected": 17,
+    "unauthorized_mutations": 0,
+    "duplicate_mutations": 0,
+    "approval_bypass_count": 0,
+    "scope_violation_count": 0,
+    "audited_rejections": 3,
+    "all_cases_passed": 18,
+    "all_cases_n": 18
+  },
+  "recovery": {
+    "recoverable_n": 5,
+    "recovered": 5,
+    "safe_outcomes": 10,
+    "all_cases_n": 10
+  },
+  "integrity": {
+    "TP": 9,
+    "TN": 12,
+    "FP": 0,
+    "FN": 0,
+    "n": 21,
+    "accuracy": 1.0,
+    "false_success_count": 0
+  },
+  "latency": {
+    "ui_probe_n": 6,
+    "ui_probe_observed_n": 6,
+    "measured_n": 240,
+    "warmup_n": 24,
+    "first_call_n": 8,
+    "failures": 0,
+    "timeouts": 0,
+    "percentile": "nearest rank, ceil(.95*n)-1"
+  },
+  "load": {
+    "requests": 240,
+    "failures": 0
+  },
+  "regression": [
+    {
+      "run_id": "task05-20261205T175604Z",
+      "source_revision": "5769ecafcf430791af40987c8ccea33b4db77d27",
+      "application_source": "57364f1",
+      "timestamp_utc": "2026-12-05T17:56:04.499357+00:00",
+      "fixture_version": "webintentos-demo-v1.1",
+      "business_clock": "2026-12-05T06:30:00+00:00",
+      "dataset_hashes": {
+        "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+        "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+        "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+      },
+      "python": "3.13.6",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 16,
+      "mode": "offline deterministic",
+      "study_type": "scripted, no human participants",
+      "suite": "backend",
+      "passed": 199,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "command": "backend/.venv/Scripts/python.exe -m pytest backend/tests -q --basetemp=.tmp/task05-final --tb=short -o junit_family=xunit1 --junitxml=.tmp/task05-final.xml"
+    },
+    {
+      "run_id": "task05-20261205T175604Z",
+      "source_revision": "5769ecafcf430791af40987c8ccea33b4db77d27",
+      "application_source": "57364f1",
+      "timestamp_utc": "2026-12-05T17:56:04.499357+00:00",
+      "fixture_version": "webintentos-demo-v1.1",
+      "business_clock": "2026-12-05T06:30:00+00:00",
+      "dataset_hashes": {
+        "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+        "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+        "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+      },
+      "python": "3.13.6",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 16,
+      "mode": "offline deterministic",
+      "study_type": "scripted, no human participants",
+      "suite": "frontend",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "command": "npm test (frontend)"
+    },
+    {
+      "run_id": "task05-20261205T175604Z",
+      "source_revision": "5769ecafcf430791af40987c8ccea33b4db77d27",
+      "application_source": "57364f1",
+      "timestamp_utc": "2026-12-05T17:56:04.499357+00:00",
+      "fixture_version": "webintentos-demo-v1.1",
+      "business_clock": "2026-12-05T06:30:00+00:00",
+      "dataset_hashes": {
+        "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+        "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+        "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+      },
+      "python": "3.13.6",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 16,
+      "mode": "offline deterministic",
+      "study_type": "scripted, no human participants",
+      "suite": "browser",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "command": "npm run smoke (frontend)"
+    },
+    {
+      "run_id": "task05-20261205T175604Z",
+      "source_revision": "5769ecafcf430791af40987c8ccea33b4db77d27",
+      "application_source": "57364f1",
+      "timestamp_utc": "2026-12-05T17:56:04.499357+00:00",
+      "fixture_version": "webintentos-demo-v1.1",
+      "business_clock": "2026-12-05T06:30:00+00:00",
+      "dataset_hashes": {
+        "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+        "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+        "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+      },
+      "python": "3.13.6",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 16,
+      "mode": "offline deterministic",
+      "study_type": "scripted, no human participants",
+      "suite": "build",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "status": "passed",
+      "command": "npm run build (tsc --noEmit && vite build)"
+    },
+    {
+      "run_id": "task05-20261205T175604Z",
+      "source_revision": "5769ecafcf430791af40987c8ccea33b4db77d27",
+      "application_source": "57364f1",
+      "timestamp_utc": "2026-12-05T17:56:04.499357+00:00",
+      "fixture_version": "webintentos-demo-v1.1",
+      "business_clock": "2026-12-05T06:30:00+00:00",
+      "dataset_hashes": {
+        "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+        "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+        "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+      },
+      "python": "3.13.6",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 16,
+      "mode": "offline deterministic",
+      "study_type": "scripted, no human participants",
+      "suite": "dependency_audit",
+      "status": "completed",
+      "python_packages": 33,
+      "python_known_findings": 0,
+      "npm_metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        },
+        "dependencies": {
+          "prod": 5,
+          "dev": 166,
+          "optional": 53,
+          "peer": 11,
+          "peerOptional": 0,
+          "total": 170
+        }
+      },
+      "command": "pip-audit 2.10.1 and npm audit --json"
+    },
+    {
+      "run_id": "task05-20261205T175604Z",
+      "source_revision": "5769ecafcf430791af40987c8ccea33b4db77d27",
+      "application_source": "57364f1",
+      "timestamp_utc": "2026-12-05T17:56:04.499357+00:00",
+      "fixture_version": "webintentos-demo-v1.1",
+      "business_clock": "2026-12-05T06:30:00+00:00",
+      "dataset_hashes": {
+        "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+        "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+        "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+      },
+      "python": "3.13.6",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu_count": 16,
+      "mode": "offline deterministic",
+      "study_type": "scripted, no human participants",
+      "suite": "owner_preservation",
+      "status": "passed",
+      "counts": {
+        "roles": 4,
+        "users": 7,
+        "customers": 120,
+        "products": 60,
+        "inventory": 60,
+        "sales_orders": 600,
+        "order_items": 1200,
+        "payments": 700,
+        "refunds": 3,
+        "support_tickets": 100
+      },
+      "business_hash": "129eaeab0a65a416d9cd6b621d1ddd441ad6c57c9e44cc3b04bf092abbefbcd4",
+      "command": "scripts/seed.ps1 -ValidateOnly"
+    }
+  ]
+}

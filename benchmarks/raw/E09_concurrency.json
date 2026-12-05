@@ -1,0 +1,1346 @@
+[
+  {
+    "run_id": "task05-20261205T173031Z",
+    "source_revision": "21e08838b73b28d194c5349f83c6ccbf58532634",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:30:31.251791+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "batch_ended_utc": "2026-12-05T17:30:38.666849+00:00",
+    "resource_pid": 27780,
+    "concurrent_clients": 1,
+    "sample_count": 60,
+    "completed": 60,
+    "failures": 0,
+    "duration_seconds": 1.0232049999758601,
+    "throughput_requests_per_second": 58.63927561086541,
+    "median_ms": 16.41635,
+    "p95_ms": 22.2875,
+    "cpu_process_core_equivalent_percent": 96.20506154907606,
+    "cpu_machine_capacity_percent": 6.012816346817254,
+    "peak_observed_working_set_bytes": 95612928,
+    "cpu_memory_source": "Windows GetProcessTimes/GetProcessMemoryInfo; 50ms RSS sampling",
+    "lock_or_timeout_responses": 0,
+    "samples": [
+      {
+        "latency_ms": 38.6527,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 22.2875,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 17.3262,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.3541,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 14.5266,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.6195,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 17.7424,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.9098,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 18.2581,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 19.6162,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.7362,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.6019,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.5607,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.505,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 13.7228,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 18.0013,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 12.2967,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 12.4211,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.3538,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.7508,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 18.0115,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.9576,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 12.2952,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 13.2638,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.4428,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 17.6225,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 14.9244,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.4303,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.6431,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 19.082,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.7762,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 17.4146,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.5166,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 17.832,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 17.0955,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.9015,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 25.4363,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.087,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.7635,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.8043,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.8017,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 17.1889,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.5377,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.4674,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.3869,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.8436,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.5066,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.5848,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.7037,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.529,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.6559,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 22.5539,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.7754,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.7556,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 14.8925,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.7947,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 16.4024,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.3292,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 15.9886,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 14.4824,
+        "http_status": 200,
+        "valid": true
+      }
+    ],
+    "warmup": "3 untimed server reads; fresh client connections per level"
+  },
+  {
+    "run_id": "task05-20261205T173031Z",
+    "source_revision": "21e08838b73b28d194c5349f83c6ccbf58532634",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:30:31.251791+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "batch_ended_utc": "2026-12-05T17:30:42.250287+00:00",
+    "resource_pid": 27780,
+    "concurrent_clients": 5,
+    "sample_count": 60,
+    "completed": 60,
+    "failures": 0,
+    "duration_seconds": 0.884135200001765,
+    "throughput_requests_per_second": 67.86292413182986,
+    "median_ms": 71.6362,
+    "p95_ms": 96.1203,
+    "cpu_process_core_equivalent_percent": 141.3810919413122,
+    "cpu_machine_capacity_percent": 8.836318246332013,
+    "peak_observed_working_set_bytes": 97579008,
+    "cpu_memory_source": "Windows GetProcessTimes/GetProcessMemoryInfo; 50ms RSS sampling",
+    "lock_or_timeout_responses": 0,
+    "samples": [
+      {
+        "latency_ms": 49.5337,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 45.6378,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 78.9389,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 61.1717,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 80.5926,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 88.6216,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 89.4114,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 70.8331,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 63.4305,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 86.393,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 74.9173,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 61.3451,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 100.8975,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 64.3576,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 56.7468,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 58.323,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 67.2033,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 73.7154,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 71.9558,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 62.3676,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 48.3169,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 64.1784,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 57.3207,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 90.9185,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 96.1203,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 73.4003,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 84.4851,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 77.4071,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 69.9707,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 69.1943,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 71.3166,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 65.2014,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 77.8677,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 61.6895,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 57.4526,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 50.8616,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 96.2692,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 72.6709,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 87.8402,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 78.3501,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 60.5398,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 84.3248,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 72.118,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 68.9016,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 75.4093,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 87.3799,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 62.4072,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 27.2272,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 79.5445,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 83.2261,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 76.4964,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 67.7182,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 94.8188,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 63.2181,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 74.0772,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 72.6005,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 101.8856,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 70.7,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 61.8314,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 31.6428,
+        "http_status": 200,
+        "valid": true
+      }
+    ],
+    "warmup": "3 untimed server reads; fresh client connections per level"
+  },
+  {
+    "run_id": "task05-20261205T173031Z",
+    "source_revision": "21e08838b73b28d194c5349f83c6ccbf58532634",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:30:31.251791+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "batch_ended_utc": "2026-12-05T17:30:48.460521+00:00",
+    "resource_pid": 27780,
+    "concurrent_clients": 10,
+    "sample_count": 60,
+    "completed": 60,
+    "failures": 0,
+    "duration_seconds": 0.9517521999659948,
+    "throughput_requests_per_second": 63.041619448994965,
+    "median_ms": 150.6353,
+    "p95_ms": 207.8346,
+    "cpu_process_core_equivalent_percent": 141.18696022431163,
+    "cpu_machine_capacity_percent": 8.824185014019477,
+    "peak_observed_working_set_bytes": 100454400,
+    "cpu_memory_source": "Windows GetProcessTimes/GetProcessMemoryInfo; 50ms RSS sampling",
+    "lock_or_timeout_responses": 0,
+    "samples": [
+      {
+        "latency_ms": 176.986,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 150.5898,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 192.7563,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 154.7565,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 105.8394,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 126.0118,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 155.8222,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 134.689,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 162.6064,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 127.575,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 186.7009,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 150.6808,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 195.777,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 161.688,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 207.8346,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 174.5706,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 135.4095,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 51.2414,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 174.8613,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 140.8837,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 163.594,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 102.6831,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 186.2097,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 140.8252,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 143.6627,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 208.4676,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 189.6843,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 223.1653,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 142.2285,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 25.1745,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 151.4593,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 191.576,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 206.265,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 155.0761,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 110.1583,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 92.0303,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 186.0281,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 158.4375,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 225.9937,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 114.8177,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 122.5765,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 108.2788,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 94.8707,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 76.9817,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 154.9898,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 175.7582,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 89.609,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 134.2503,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 162.0318,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 127.2936,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 140.7246,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 138.8509,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 183.875,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 131.6758,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 135.6231,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 82.3249,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 146.3133,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 178.9723,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 180.5021,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 117.2316,
+        "http_status": 200,
+        "valid": true
+      }
+    ],
+    "warmup": "3 untimed server reads; fresh client connections per level"
+  },
+  {
+    "run_id": "task05-20261205T173031Z",
+    "source_revision": "21e08838b73b28d194c5349f83c6ccbf58532634",
+    "application_source": "57364f1",
+    "timestamp_utc": "2026-12-05T17:30:31.251791+00:00",
+    "fixture_version": "webintentos-demo-v1.1",
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "python": "3.13.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "mode": "offline deterministic",
+    "study_type": "scripted, no human participants",
+    "batch_ended_utc": "2026-12-05T17:30:59.826881+00:00",
+    "resource_pid": 27780,
+    "concurrent_clients": 20,
+    "sample_count": 60,
+    "completed": 60,
+    "failures": 0,
+    "duration_seconds": 1.0845787999569438,
+    "throughput_requests_per_second": 55.321014943664686,
+    "median_ms": 331.22105,
+    "p95_ms": 412.657,
+    "cpu_process_core_equivalent_percent": 195.92859459214574,
+    "cpu_machine_capacity_percent": 12.245537162009109,
+    "peak_observed_working_set_bytes": 103124992,
+    "cpu_memory_source": "Windows GetProcessTimes/GetProcessMemoryInfo; 50ms RSS sampling",
+    "lock_or_timeout_responses": 0,
+    "samples": [
+      {
+        "latency_ms": 357.3894,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 335.7465,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 327.7287,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 312.5352,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 349.7345,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 327.1358,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 378.0153,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 312.068,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 316.3195,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 306.7329,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 255.6174,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 344.0094,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 356.5927,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 400.346,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 294.1051,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 189.8816,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 271.5153,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 345.2149,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 372.8823,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 379.8065,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 291.498,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 365.357,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 358.4539,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 253.529,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 275.8992,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 334.7134,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 350.6621,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 367.6848,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 341.9791,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 339.0423,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 390.0064,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 312.187,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 259.5237,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 272.5505,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 218.4519,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 281.8726,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 403.676,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 336.3778,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 286.3499,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 442.3424,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 358.1445,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 252.0677,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 235.3455,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 307.7217,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 298.1252,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 423.3688,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 320.163,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 267.8939,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 336.7292,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 384.3621,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 296.2203,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 366.9415,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 381.6936,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 295.6133,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 609.6002,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 315.5143,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 115.9834,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 412.657,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 390.1979,
+        "http_status": 200,
+        "valid": true
+      },
+      {
+        "latency_ms": 254.5204,
+        "http_status": 200,
+        "valid": true
+      }
+    ],
+    "warmup": "3 untimed server reads; fresh client connections per level"
+  }
+]

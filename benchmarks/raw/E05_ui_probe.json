@@ -1,0 +1,1294 @@
+[
+  {
+    "run_id": "S01--1-intent-1796491925212",
+    "source_revision": "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": -1,
+    "mode": "intent",
+    "phase": "practice",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "trial_order": "intent-manual",
+    "timestamp_utc": "2026-12-05T17:32:05.230Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.61",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4622.0749,
+    "scripted_completion_ms": 1427.6720000000005,
+    "collector": {
+      "mode": "intent",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "text_entry",
+          "control": "intent-entry",
+          "elapsed_ms": 50
+        },
+        {
+          "event": "submit",
+          "control": "intent-form",
+          "elapsed_ms": 111
+        },
+        {
+          "event": "click",
+          "control": "execute-workflow",
+          "elapsed_ms": 421
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 1432
+        }
+      ],
+      "interactions": 3
+    },
+    "dom": [
+      {
+        "event": "text_entry",
+        "control": "intent-entry",
+        "elapsed_ms": 50
+      },
+      {
+        "event": "submit",
+        "control": "intent-form",
+        "elapsed_ms": 111
+      },
+      {
+        "event": "click",
+        "control": "execute-workflow",
+        "elapsed_ms": 421
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "text_entry",
+        "control": "objective"
+      },
+      {
+        "event": "submit",
+        "control": "plan"
+      },
+      {
+        "event": "click",
+        "control": "execute"
+      }
+    ],
+    "interaction_count": 3,
+    "collector_count": 3,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "ui_result_to_ack_observed_ms": 390.3914999999997,
+    "system_requests": [
+      {
+        "path": "/api/v1/intents",
+        "http_status": 200,
+        "network_ms": 109.01699999999983
+      },
+      {
+        "path": "/api/v1/workflows/9c142ebf-c4d9-4196-b7b7-39eba1d2b64d/execute",
+        "http_status": 200,
+        "network_ms": 315.1240999999991
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 35.58629999999903
+      },
+      {
+        "path": "/api/v1/workflows/9c142ebf-c4d9-4196-b7b7-39eba1d2b64d/ui-ack",
+        "http_status": 200,
+        "network_ms": 117.76490000000013
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 4.986099957022816,
+      "resolution_ms": 5.552699964027852,
+      "planner_ms": 0.6506000063382089,
+      "expanded_states": 6,
+      "path_length": 4,
+      "modeled_cost": 5,
+      "resolution_and_planning_ms": 23.464799975045025,
+      "execution_ms": 281.3274000072852
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  },
+  {
+    "run_id": "S01--1-manual-1796491938203",
+    "source_revision": "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": -1,
+    "mode": "manual",
+    "phase": "practice",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "trial_order": "intent-manual",
+    "timestamp_utc": "2026-12-05T17:32:18.219Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.61",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4844.265499999998,
+    "scripted_completion_ms": 2198.788199999999,
+    "collector": {
+      "mode": "manual",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "click",
+          "control": "navigation",
+          "elapsed_ms": 45
+        },
+        {
+          "event": "text_entry",
+          "control": "payments-search",
+          "elapsed_ms": 313
+        },
+        {
+          "event": "click",
+          "control": "payments-detail",
+          "elapsed_ms": 637
+        },
+        {
+          "event": "click",
+          "control": "manual-investigate",
+          "elapsed_ms": 828
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 2205
+        }
+      ],
+      "interactions": 4
+    },
+    "dom": [
+      {
+        "event": "click",
+        "control": "navigation",
+        "elapsed_ms": 45
+      },
+      {
+        "event": "text_entry",
+        "control": "payments-search",
+        "elapsed_ms": 313
+      },
+      {
+        "event": "click",
+        "control": "payments-detail",
+        "elapsed_ms": 637
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate",
+        "elapsed_ms": 828
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "click",
+        "control": "Payments"
+      },
+      {
+        "event": "text_entry",
+        "control": "payment-search"
+      },
+      {
+        "event": "click",
+        "control": "payment-detail"
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate"
+      }
+    ],
+    "interaction_count": 4,
+    "collector_count": 4,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "ui_result_to_ack_observed_ms": 371.54199999999764,
+    "system_requests": [
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 35.814800000000105
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 49.24430000000211
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 60.587900000002264
+      },
+      {
+        "path": "/api/v1/manual-workflows",
+        "http_status": 200,
+        "network_ms": 115.51459999999861
+      },
+      {
+        "path": "/api/v1/workflows/768c420e-75c9-4516-a8aa-cdd855990618/execute",
+        "http_status": 200,
+        "network_ms": 261.1398999999983
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 26.810700000001816
+      },
+      {
+        "path": "/api/v1/workflows/768c420e-75c9-4516-a8aa-cdd855990618/ui-ack",
+        "http_status": 200,
+        "network_ms": 102.17529999999897
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 0.13070000568404794,
+      "resolution_ms": 2.9366000089794397,
+      "planner_ms": 0.34829997457563877,
+      "expanded_states": 3,
+      "path_length": 3,
+      "modeled_cost": 4,
+      "resolution_and_planning_ms": 10.774799971841276,
+      "execution_ms": 215.14340001158416
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  },
+  {
+    "run_id": "S01-0-manual-1796491951924",
+    "source_revision": "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": 0,
+    "mode": "manual",
+    "phase": "measured",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "trial_order": "manual-intent",
+    "timestamp_utc": "2026-12-05T17:32:31.939Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.61",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4731.9205,
+    "scripted_completion_ms": 1678.2054999999964,
+    "collector": {
+      "mode": "manual",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "click",
+          "control": "navigation",
+          "elapsed_ms": 37
+        },
+        {
+          "event": "text_entry",
+          "control": "payments-search",
+          "elapsed_ms": 287
+        },
+        {
+          "event": "click",
+          "control": "payments-detail",
+          "elapsed_ms": 596
+        },
+        {
+          "event": "click",
+          "control": "manual-investigate",
+          "elapsed_ms": 730
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 1683
+        }
+      ],
+      "interactions": 4
+    },
+    "dom": [
+      {
+        "event": "click",
+        "control": "navigation",
+        "elapsed_ms": 37
+      },
+      {
+        "event": "text_entry",
+        "control": "payments-search",
+        "elapsed_ms": 287
+      },
+      {
+        "event": "click",
+        "control": "payments-detail",
+        "elapsed_ms": 596
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate",
+        "elapsed_ms": 729
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "click",
+        "control": "Payments"
+      },
+      {
+        "event": "text_entry",
+        "control": "payment-search"
+      },
+      {
+        "event": "click",
+        "control": "payment-detail"
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate"
+      }
+    ],
+    "interaction_count": 4,
+    "collector_count": 4,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "ui_result_to_ack_observed_ms": 353.58870000000024,
+    "system_requests": [
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 38.97860000000219
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 28.403800000000047
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 56.897799999998824
+      },
+      {
+        "path": "/api/v1/manual-workflows",
+        "http_status": 200,
+        "network_ms": 56.93110000000161
+      },
+      {
+        "path": "/api/v1/workflows/19c33244-b79f-4a4e-8e7c-70793fa5e236/execute",
+        "http_status": 200,
+        "network_ms": 236.03209999999672
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 9.107000000003609
+      },
+      {
+        "path": "/api/v1/workflows/19c33244-b79f-4a4e-8e7c-70793fa5e236/ui-ack",
+        "http_status": 200,
+        "network_ms": 54.35849999999482
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 0.19559997599571943,
+      "resolution_ms": 3.520200029015541,
+      "planner_ms": 0.4241999704390764,
+      "expanded_states": 3,
+      "path_length": 3,
+      "modeled_cost": 4,
+      "resolution_and_planning_ms": 10.81440004054457,
+      "execution_ms": 191.3605000008829
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  },
+  {
+    "run_id": "S01-0-intent-1796491964567",
+    "source_revision": "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": 0,
+    "mode": "intent",
+    "phase": "measured",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "trial_order": "manual-intent",
+    "timestamp_utc": "2026-12-05T17:32:44.583Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.61",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4399.361400000002,
+    "scripted_completion_ms": 1344.387999999999,
+    "collector": {
+      "mode": "intent",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "text_entry",
+          "control": "intent-entry",
+          "elapsed_ms": 47
+        },
+        {
+          "event": "submit",
+          "control": "intent-form",
+          "elapsed_ms": 90
+        },
+        {
+          "event": "click",
+          "control": "execute-workflow",
+          "elapsed_ms": 409
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 1348
+        }
+      ],
+      "interactions": 3
+    },
+    "dom": [
+      {
+        "event": "text_entry",
+        "control": "intent-entry",
+        "elapsed_ms": 47
+      },
+      {
+        "event": "submit",
+        "control": "intent-form",
+        "elapsed_ms": 89
+      },
+      {
+        "event": "click",
+        "control": "execute-workflow",
+        "elapsed_ms": 408
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "text_entry",
+        "control": "objective"
+      },
+      {
+        "event": "submit",
+        "control": "plan"
+      },
+      {
+        "event": "click",
+        "control": "execute"
+      }
+    ],
+    "interaction_count": 3,
+    "collector_count": 3,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "ui_result_to_ack_observed_ms": 351.713800000005,
+    "system_requests": [
+      {
+        "path": "/api/v1/intents",
+        "http_status": 200,
+        "network_ms": 117.17799999999988
+      },
+      {
+        "path": "/api/v1/workflows/dc7dfdd9-09ba-45fb-a185-9eb1d3ca0d98/execute",
+        "http_status": 200,
+        "network_ms": 243.14500000000407
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 30.393499999998312
+      },
+      {
+        "path": "/api/v1/workflows/dc7dfdd9-09ba-45fb-a185-9eb1d3ca0d98/ui-ack",
+        "http_status": 200,
+        "network_ms": 101.92409999999654
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 6.023199995979667,
+      "resolution_ms": 6.40779995592311,
+      "planner_ms": 0.49940001918002963,
+      "expanded_states": 6,
+      "path_length": 4,
+      "modeled_cost": 5,
+      "resolution_and_planning_ms": 13.942499994300306,
+      "execution_ms": 218.12429995043203
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  },
+  {
+    "run_id": "S01-1-intent-1796491977803",
+    "source_revision": "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": 1,
+    "mode": "intent",
+    "phase": "measured",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "trial_order": "intent-manual",
+    "timestamp_utc": "2026-12-05T17:32:57.820Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.61",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4497.076700000005,
+    "scripted_completion_ms": 1456.7644999999975,
+    "collector": {
+      "mode": "intent",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "text_entry",
+          "control": "intent-entry",
+          "elapsed_ms": 56
+        },
+        {
+          "event": "submit",
+          "control": "intent-form",
+          "elapsed_ms": 162
+        },
+        {
+          "event": "click",
+          "control": "execute-workflow",
+          "elapsed_ms": 493
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 1462
+        }
+      ],
+      "interactions": 3
+    },
+    "dom": [
+      {
+        "event": "text_entry",
+        "control": "intent-entry",
+        "elapsed_ms": 56
+      },
+      {
+        "event": "submit",
+        "control": "intent-form",
+        "elapsed_ms": 162
+      },
+      {
+        "event": "click",
+        "control": "execute-workflow",
+        "elapsed_ms": 493
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "text_entry",
+        "control": "objective"
+      },
+      {
+        "event": "submit",
+        "control": "plan"
+      },
+      {
+        "event": "click",
+        "control": "execute"
+      }
+    ],
+    "interaction_count": 3,
+    "collector_count": 3,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "ui_result_to_ack_observed_ms": 331.69950000000244,
+    "system_requests": [
+      {
+        "path": "/api/v1/intents",
+        "http_status": 200,
+        "network_ms": 161.45490000000427
+      },
+      {
+        "path": "/api/v1/workflows/3bc29ff1-4ac9-4535-9889-6caeb0517c88/execute",
+        "http_status": 200,
+        "network_ms": 251.77339999999822
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 40.79710000000341
+      },
+      {
+        "path": "/api/v1/workflows/3bc29ff1-4ac9-4535-9889-6caeb0517c88/ui-ack",
+        "http_status": 200,
+        "network_ms": 65.02990000000136
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 5.106500000692904,
+      "resolution_ms": 5.736700026318431,
+      "planner_ms": 0.6102999905124307,
+      "expanded_states": 6,
+      "path_length": 4,
+      "modeled_cost": 5,
+      "resolution_and_planning_ms": 23.64670002134517,
+      "execution_ms": 229.17889995733276
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  },
+  {
+    "run_id": "S01-1-manual-1796491990100",
+    "source_revision": "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": 1,
+    "mode": "manual",
+    "phase": "measured",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "trial_order": "intent-manual",
+    "timestamp_utc": "2026-12-05T17:33:10.118Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.61",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4603.094899999996,
+    "scripted_completion_ms": 2063.9112000000023,
+    "collector": {
+      "mode": "manual",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "click",
+          "control": "navigation",
+          "elapsed_ms": 33
+        },
+        {
+          "event": "text_entry",
+          "control": "payments-search",
+          "elapsed_ms": 265
+        },
+        {
+          "event": "click",
+          "control": "payments-detail",
+          "elapsed_ms": 583
+        },
+        {
+          "event": "click",
+          "control": "manual-investigate",
+          "elapsed_ms": 703
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 2069
+        }
+      ],
+      "interactions": 4
+    },
+    "dom": [
+      {
+        "event": "click",
+        "control": "navigation",
+        "elapsed_ms": 33
+      },
+      {
+        "event": "text_entry",
+        "control": "payments-search",
+        "elapsed_ms": 265
+      },
+      {
+        "event": "click",
+        "control": "payments-detail",
+        "elapsed_ms": 583
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate",
+        "elapsed_ms": 703
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "click",
+        "control": "Payments"
+      },
+      {
+        "event": "text_entry",
+        "control": "payment-search"
+      },
+      {
+        "event": "click",
+        "control": "payment-detail"
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate"
+      }
+    ],
+    "interaction_count": 4,
+    "collector_count": 4,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "ui_result_to_ack_observed_ms": 455.75530000000435,
+    "system_requests": [
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 49.48780000000261
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 26.328200000003562
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 53.14449999999488
+      },
+      {
+        "path": "/api/v1/manual-workflows",
+        "http_status": 200,
+        "network_ms": 117.7612999999983
+      },
+      {
+        "path": "/api/v1/workflows/5ee0b56e-76ec-45b4-907c-5034d1f77230/execute",
+        "http_status": 200,
+        "network_ms": 264.1953000000067
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 25.026599999997416
+      },
+      {
+        "path": "/api/v1/workflows/5ee0b56e-76ec-45b4-907c-5034d1f77230/ui-ack",
+        "http_status": 200,
+        "network_ms": 121.67309999999998
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 0.22579997312277555,
+      "resolution_ms": 2.6783000212162733,
+      "planner_ms": 0.39499998092651367,
+      "expanded_states": 3,
+      "path_length": 3,
+      "modeled_cost": 4,
+      "resolution_and_planning_ms": 10.304900002665818,
+      "execution_ms": 215.9148000064306
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  },
+  {
+    "run_id": "S01-2-manual-1796492003109",
+    "source_revision": "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": 2,
+    "mode": "manual",
+    "phase": "measured",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "trial_order": "manual-intent",
+    "timestamp_utc": "2026-12-05T17:33:23.125Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.61",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4511.421900000001,
+    "scripted_completion_ms": 1594.8606,
+    "collector": {
+      "mode": "manual",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "click",
+          "control": "navigation",
+          "elapsed_ms": 33
+        },
+        {
+          "event": "text_entry",
+          "control": "payments-search",
+          "elapsed_ms": 278
+        },
+        {
+          "event": "click",
+          "control": "payments-detail",
+          "elapsed_ms": 573
+        },
+        {
+          "event": "click",
+          "control": "manual-investigate",
+          "elapsed_ms": 703
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 1600
+        }
+      ],
+      "interactions": 4
+    },
+    "dom": [
+      {
+        "event": "click",
+        "control": "navigation",
+        "elapsed_ms": 33
+      },
+      {
+        "event": "text_entry",
+        "control": "payments-search",
+        "elapsed_ms": 278
+      },
+      {
+        "event": "click",
+        "control": "payments-detail",
+        "elapsed_ms": 573
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate",
+        "elapsed_ms": 703
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "click",
+        "control": "Payments"
+      },
+      {
+        "event": "text_entry",
+        "control": "payment-search"
+      },
+      {
+        "event": "click",
+        "control": "payment-detail"
+      },
+      {
+        "event": "click",
+        "control": "manual-investigate"
+      }
+    ],
+    "interaction_count": 4,
+    "collector_count": 4,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "ui_result_to_ack_observed_ms": 422.0344000000041,
+    "system_requests": [
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 32.65189999999711
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 39.418799999999464
+      },
+      {
+        "path": "/api/v1/payments/dae7735f-180b-5036-a39b-70f174911fdc",
+        "http_status": 200,
+        "network_ms": 67.03149999999732
+      },
+      {
+        "path": "/api/v1/manual-workflows",
+        "http_status": 200,
+        "network_ms": 106.99230000001262
+      },
+      {
+        "path": "/api/v1/workflows/67cebaca-013e-4a40-b2e9-59c9df27001e/execute",
+        "http_status": 200,
+        "network_ms": 234.13920000000508
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 17.297400000010384
+      },
+      {
+        "path": "/api/v1/workflows/67cebaca-013e-4a40-b2e9-59c9df27001e/ui-ack",
+        "http_status": 200,
+        "network_ms": 108.75790000001143
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 0.14900002861395478,
+      "resolution_ms": 2.3865000111982226,
+      "planner_ms": 0.26819994673132896,
+      "expanded_states": 3,
+      "path_length": 3,
+      "modeled_cost": 4,
+      "resolution_and_planning_ms": 8.25840001925826,
+      "execution_ms": 183.9180999668315
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  },
+  {
+    "run_id": "S01-2-intent-1796492015512",
+    "source_revision": "aaca3795ebd5becdbde03a384b47533cca06e35b",
+    "application_source": "57364f1",
+    "scenario": "S01",
+    "repetition": 2,
+    "mode": "intent",
+    "phase": "measured",
+    "dataset_hashes": {
+      "adversarial.json": "4252e1dddcc311aed51df9108ca3d9c6f050e003c0ffa7a0dcfc0d48f7390f9e",
+      "development.json": "df57bf36c5887c15f98a28ace05c55c2f82aa365896527b9d12fe045cd94fd38",
+      "postdevelopment.json": "e709e8ef4729493cb981eba8c7bafb0ee8169a58c9e1fd30250a6ba0e5a80c81"
+    },
+    "business_clock": "2026-12-05T06:30:00+00:00",
+    "trial_order": "manual-intent",
+    "timestamp_utc": "2026-12-05T17:33:35.528Z",
+    "fixture_version": "webintentos-demo-v1.1",
+    "study_type": "controlled scripted interaction benchmark; no human participants",
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "browser_version": "158.0.4370.61",
+    "human_duration_ms": null,
+    "human_wait_ms": null,
+    "server_startup_ms": 4609.717599999989,
+    "scripted_completion_ms": 1457.3193000000028,
+    "collector": {
+      "mode": "intent",
+      "outcome": "completed",
+      "events": [
+        {
+          "event": "task_start",
+          "control": "trial",
+          "elapsed_ms": 0
+        },
+        {
+          "event": "text_entry",
+          "control": "intent-entry",
+          "elapsed_ms": 44
+        },
+        {
+          "event": "submit",
+          "control": "intent-form",
+          "elapsed_ms": 91
+        },
+        {
+          "event": "click",
+          "control": "execute-workflow",
+          "elapsed_ms": 428
+        },
+        {
+          "event": "task_end",
+          "control": "trial",
+          "elapsed_ms": 1461
+        }
+      ],
+      "interactions": 3
+    },
+    "dom": [
+      {
+        "event": "text_entry",
+        "control": "intent-entry",
+        "elapsed_ms": 44
+      },
+      {
+        "event": "submit",
+        "control": "intent-form",
+        "elapsed_ms": 91
+      },
+      {
+        "event": "click",
+        "control": "execute-workflow",
+        "elapsed_ms": 428
+      }
+    ],
+    "driver_actions": [
+      {
+        "event": "text_entry",
+        "control": "objective"
+      },
+      {
+        "event": "submit",
+        "control": "plan"
+      },
+      {
+        "event": "click",
+        "control": "execute"
+      }
+    ],
+    "interaction_count": 3,
+    "collector_count": 3,
+    "count_validation": true,
+    "oracle": {
+      "oracle": true,
+      "unrelated_unchanged": true,
+      "order_total_mismatches": 0,
+      "state": {
+        "capture_minor": 500000,
+        "payment_status": "captured",
+        "payment_version": 1,
+        "refund_rows": 0,
+        "refunded_minor": 0,
+        "remaining_minor": 500000,
+        "ticket_assignee": null,
+        "ticket_version": 1
+      }
+    },
+    "goal_verified": true,
+    "ui_result_to_ack_observed_ms": 348.25169999999343,
+    "system_requests": [
+      {
+        "path": "/api/v1/intents",
+        "http_status": 200,
+        "network_ms": 142.57459999999264
+      },
+      {
+        "path": "/api/v1/workflows/f9214fab-ffc3-4564-98b4-37b6f934d40e/execute",
+        "http_status": 200,
+        "network_ms": 316.47559999999066
+      },
+      {
+        "path": "/api/v1/payments",
+        "http_status": 200,
+        "network_ms": 30.500199999994948
+      },
+      {
+        "path": "/api/v1/workflows/f9214fab-ffc3-4564-98b4-37b6f934d40e/ui-ack",
+        "http_status": 200,
+        "network_ms": 77.96890000000712
+      }
+    ],
+    "server_metrics": {
+      "interpretation_ms": 5.967299977783114,
+      "resolution_ms": 6.166299979668111,
+      "planner_ms": 0.6324000423774123,
+      "expanded_states": 6,
+      "path_length": 4,
+      "modeled_cost": 5,
+      "resolution_and_planning_ms": 15.061599959153682,
+      "execution_ms": 284.4959999783896
+    },
+    "workflow_status": "succeeded",
+    "business_status": "verified",
+    "ui_status": "acknowledged",
+    "error": null
+  }
+]

@@ -1,0 +1,6 @@
+stage,backend,frontend,browser,source
+Task 01,42,6,2,docs/TASK_01_COMPLETION_REPORT.md
+Task 02,91,9,5,docs/TASK_02_COMPLETION_REPORT.md
+Task 03,104,15,8,docs/TASK_03_COMPLETION_REPORT.md
+Task 04,199,22,10,docs/TASK_04_COMPLETION_REPORT.md
+Task 05,199,22,10,results/final_regression.json

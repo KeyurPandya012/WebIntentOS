@@ -1,0 +1,37 @@
+[
+  {
+    "stage": "Task 01",
+    "backend": 42,
+    "frontend": 6,
+    "browser": 2,
+    "source": "docs/TASK_01_COMPLETION_REPORT.md"
+  },
+  {
+    "stage": "Task 02",
+    "backend": 91,
+    "frontend": 9,
+    "browser": 5,
+    "source": "docs/TASK_02_COMPLETION_REPORT.md"
+  },
+  {
+    "stage": "Task 03",
+    "backend": 104,
+    "frontend": 15,
+    "browser": 8,
+    "source": "docs/TASK_03_COMPLETION_REPORT.md"
+  },
+  {
+    "stage": "Task 04",
+    "backend": 199,
+    "frontend": 22,
+    "browser": 10,
+    "source": "docs/TASK_04_COMPLETION_REPORT.md"
+  },
+  {
+    "stage": "Task 05",
+    "backend": 199,
+    "frontend": 22,
+    "browser": 10,
+    "source": "results/final_regression.json"
+  }
+]

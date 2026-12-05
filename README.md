@@ -100,7 +100,7 @@ API login requires JSON email/password and `Origin: http://localhost:5173`. Pres
 
 [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/SYSTEM_ARCHITECTURE.md) · [Data baseline](docs/DATA_MODEL.md) · [Security](docs/SECURITY_DESIGN.md) · [Scenarios](docs/DEMO_SCENARIOS.md) · [Task 01 decisions](docs/TASK_01_ARCHITECTURE_NOTES.md) · [AI disclosure](docs/AI_USE_DISCLOSURE.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md) · [Compliance](docs/HACKATHON_COMPLIANCE.md).
 
-Task 04 is complete for review. No remote, deployment or submission exists. Task 05 has not started and requires subsequent authorization. See the [Task 04 report](docs/TASK_04_COMPLETION_REPORT.md). See the [Task 03 completion report](docs/TASK_03_COMPLETION_REPORT.md) and [screenshot index](docs/TASK_03_SCREENSHOT_INDEX.md).
+Task 05 is complete for review. No remote, deployment or submission exists. Task 06 has not started and requires subsequent authorization. See the [Task 05 report](docs/TASK_05_COMPLETION_REPORT.md) and [measured summary](docs/FINAL_EVALUATION_SUMMARY.md). See the [Task 03 completion report](docs/TASK_03_COMPLETION_REPORT.md) and [screenshot index](docs/TASK_03_SCREENSHOT_INDEX.md).
 
 ## Using the intent engine
 
@@ -149,4 +149,13 @@ The built app and authentication/header/static configuration are tested locally;
 
 A lost response after a committed write is recovered through persisted idempotency/step/artifact evidence on explicit authenticated resume. A lost browser acknowledgment leaves business verification intact and presentation pending; reopen history and use Open result view. Do not create a new financial request to repair presentation. The Trust panel reports only available persisted evidence; historical executions without new metadata show Evidence unavailable.
 
-Formal controlled trials, latency percentiles and held-out interpretation accuracy remain Task 05. The event collector excludes passwords even inside instrumented forms, freezes completed/failed/denied trials, and distinguishes observed interaction time from workflow system timing. No held-out corpus was opened or tuned. Task 04 ends at review; Task 05 is not authorized by this implementation.
+Task 05 now records scripted controlled trials and latency percentiles; its corpus is post-development rather than independently pre-frozen. The event collector excludes passwords even inside instrumented forms, freezes completed/failed/denied trials, and distinguishes observed interaction time from workflow system timing. No held-out corpus was opened or tuned. Task 04 ended at review; the separately authorized Task 05 results appear below.
+
+
+## Task 05 measured evaluation
+
+Application source remains `57364f1`; only evaluation infrastructure/evidence changed. [Reproduce benchmarks](benchmarks/README.md), [read results](docs/BENCHMARK_RESULTS.md), or use the [judge summary](docs/FINAL_EVALUATION_SUMMARY.md).
+
+Post-development corpus: **21/30 goal recognition, 25/30 parameter exact match**. Nine scenarios / 54 scripted UI trials all met independent goals and three-way event-count validation. Manual versus intent used **111 versus 96 interactions**: **13.51% aggregate, 0% median paired reduction**, missing the proposed 30% median target. This is scripted behavior, not a human usability/speed study.
+
+Returned planner paths matched the exhaustive optimum **60/60** (129 total bounded cases retained); actual context cost is **5→2**. Defined forbidden/unapproved requests blocked **17/17**, with zero unauthorized/extra duplicate effects, but only **3/17** correlated rejection audits. Recoverable faults **5/5**; independent integrity **21/21**, zero false successes. Latency profiles contain 30 samples for each of eight workflows; final tests remain **199 backend + 22 frontend + 10 browser**, build passed. These are limited measured results, not unrestricted language understanding, universal security or enterprise capacity. Task 06 remains unstarted.
