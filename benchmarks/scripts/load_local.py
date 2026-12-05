@@ -1,5 +1,5 @@
 ﻿"""E09 modest local HTTP load, with measured Windows process resources."""
-import ctypes,math,statistics,subprocess,threading,time
+import ctypes,math,socket,statistics,subprocess,threading,time
 from ctypes import wintypes
 from concurrent.futures import ThreadPoolExecutor
 import httpx
@@ -18,24 +18,29 @@ def resources(pid):
  finally:kernel.CloseHandle.argtypes=[wintypes.HANDLE];kernel.CloseHandle(handle)
 def main():
  meta=metadata();rows=[]
- try:httpx.get('http://localhost:8000/health',timeout=.5)
- except httpx.ConnectError:pass
- else:raise RuntimeError('Refusing occupied localhost:8000')
+ guards=[]
+ try:
+  for family,address in [(socket.AF_INET,('127.0.0.1',8000)),(socket.AF_INET6,('::1',8000))]:
+   guard=socket.socket(family,socket.SOCK_STREAM);guards.append(guard);guard.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
+   if family==socket.AF_INET6:guard.setsockopt(socket.IPPROTO_IPV6,socket.IPV6_V6ONLY,1)
+   guard.bind(address)
+ finally:
+  for guard in guards:guard.close()
  server=subprocess.Popen([sys.executable,str(BENCH/'scripts/browser_server.py'),'--scenario','S01','--trial','load-'+uuid4().hex],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
  try:
   for _ in range(200):
    try:
-    if httpx.get('http://localhost:8000/ready',timeout=.5).status_code==200:break
+    if httpx.get('http://127.0.0.1:8000/ready',timeout=.5).status_code==200:break
    except httpx.HTTPError:pass
    time.sleep(.1)
   else:raise RuntimeError('Load server startup failed')
-  with httpx.Client(base_url='http://localhost:8000') as control:
+  with httpx.Client(base_url='http://127.0.0.1:8000') as control:
    response=control.post('/api/v1/auth/login',headers={'Origin':ORIGIN},json={'email':'ops.a@webintent.example','password':PASSWORD});assert response.status_code==200
    cookies=dict(control.cookies)
    for _ in range(3):assert control.get('/api/v1/products?page_size=20').status_code==200
   resource_pid=load(TMP/'active-browser.json')['pid']
   for concurrent in (1,5,10,20):
-   clients=[httpx.Client(base_url='http://localhost:8000',cookies=cookies,timeout=15) for _ in range(concurrent)];barrier=threading.Barrier(concurrent);samples=[];errors=[];memory=[];done=threading.Event()
+   clients=[httpx.Client(base_url='http://127.0.0.1:8000',cookies=cookies,timeout=15) for _ in range(concurrent)];barrier=threading.Barrier(concurrent);samples=[];errors=[];memory=[];done=threading.Event()
    def monitor():
     while not done.is_set():
      memory.append(resources(resource_pid)['working_set_bytes']);done.wait(.05)
@@ -58,5 +63,6 @@ def main():
   write('E09_concurrency',rows)
  finally:server.terminate();server.wait(timeout=20)
 if __name__=='__main__':logging.getLogger().setLevel(logging.ERROR);main()
+
 
 
