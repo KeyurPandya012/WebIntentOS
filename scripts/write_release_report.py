@@ -30,6 +30,14 @@ def main():
  ('Final release recommendation','Ready for PM review as a **local release and submission preparation package**, with measured shortcomings disclosed. Mandatory content takes priority over unneeded hosting infrastructure. Approve owner identity, exported deck, real recording and actual links before manual submission. Public publication and submission remain pending owner actions; this task stops here.')]
  assert len(sections)==19
  body='# TASK 06 — Local release and submission preparation report\n\nWebIntentOS · Web Development · SNH-WD-05 · 6 December 2026 (Asia/Kolkata).\n\n'+'\n\n'.join(f'## {i}. {title}\n\n{body}' for i,(title,body) in enumerate(sections,1))+'\n'
+ manifest=ROOT/'submission/release-artifacts.json'
+ if manifest.exists():
+  archive=json.loads(manifest.read_text())
+  note='Local archive source checkpoint: **'+archive['source_revision'][:7]+'**. '
+  note+='; '.join(f"`{a['path']}`: {a['bytes']:,} bytes, {a['entries']} entries" for a in archive['archives'])+'. SHA-256 values are in the manifest. The later handoff commit records this evidence separately.\n\n'
+  body=body.replace('## 3. Release verification results',note+'## 3. Release verification results')
+ if e.get('runtime_archive_smoke'):
+  body=body.replace('## 15. Known limitations','The actual extracted runtime ZIP also passed migration to 0002_engine, static root/health/readiness HTTP 200 and production docs HTTP 404 on an isolated database. No fixture fault hook was attached.\n\n## 15. Known limitations')
  (ROOT/'docs/TASK_06_COMPLETION_REPORT.md').write_text(body,encoding='utf-8')
  print('Generated nineteen-section release report from sanitized evidence; owner identity/links remain explicit.')
 if __name__=='__main__':main()

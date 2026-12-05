@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-12-05T18:40:09.866224+00:00",
+  "source_revision": "179b125b7e25d24da47a9c73a2083a8f23b2326b",
+  "application_source": "57364f1",
+  "status": "private local archives only; no upload or deployment",
+  "archives": [
+    {
+      "path": ".tmp/task06-release/WebIntentOS-source.zip",
+      "bytes": 10438287,
+      "sha256": "10e33bd4ff1c0f5147ef87d613d194c5fd1585425938c24af70f969b175e69c5",
+      "entries": 403,
+      "actual_configured_secrets_absent": true,
+      "test_controls_excluded": false
+    },
+    {
+      "path": ".tmp/task06-release/WebIntentOS-runtime.zip",
+      "bytes": 257584,
+      "sha256": "282e83b2f2eda14776ff0e82f15e2ec0a0c1f2328db4156b6e197b3cca67f7c8",
+      "entries": 45,
+      "actual_configured_secrets_absent": true,
+      "test_controls_excluded": true
+    }
+  ],
+  "source_policy": "Full committed reproducible source including clearly separated tests/benchmarks. Test-only synthetic credentials are fixture literals, not owner credentials.",
+  "runtime_policy": "Allowlisted application, migrations, built assets and notices; no tests, benchmark fault hooks, DB, local configuration or credentials."
+}

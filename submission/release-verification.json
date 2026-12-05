@@ -134,5 +134,16 @@
     "migration": "No new upgrade operations detected.",
     "dependency_consistency": "No broken requirements found.",
     "actual_secret_scan": "Tracked/new text files and production bundle: secret-pattern and actual server-secret checks passed; values never printed."
+  },
+  "runtime_archive_smoke": {
+    "transport": "Local extracted runtime with TestClient HTTPS semantics",
+    "migration": "0002_engine",
+    "http_statuses": {
+      "/": 200,
+      "/health": 200,
+      "/ready": 200,
+      "/docs": 404
+    },
+    "fault_hook_attached": false
   }
 }

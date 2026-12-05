@@ -22,10 +22,14 @@ The current form does not show separate title, impact, innovation, evaluation or
 
 ## Project identity
 
-**Title:** WebIntentOS  
-**Tagline:** From User Intent to Verified Action  
-**Track:** Web Development  
-**Mapped challenge:** SNH-WD-05  
+**Title:** WebIntentOS
+
+**Tagline:** From User Intent to Verified Action
+
+**Track:** Web Development
+
+**Mapped challenge:** SNH-WD-05
+
 **Assigned submission Project ID:** owner to verify independently.
 
 ## Problem statement

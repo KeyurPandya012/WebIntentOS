@@ -10,6 +10,8 @@ Task 06 local release and submission preparation is complete for PM review. The 
 
 Accepted Task 05 checkpoint **1437068**; application source remains **57364f1**. Resolve the final Task 06 handoff checkpoint with `git log -1 --format=%h -- docs/TASK_06_COMPLETION_REPORT.md`. Raw release evidence is [submission/release-verification.json](../submission/release-verification.json). Local archive source checkpoint/hashes are explicitly recorded in [release-artifacts.json](../submission/release-artifacts.json); an archive built at that checkpoint cannot include its own later hash report.
 
+Local archive source checkpoint: **179b125**. `.tmp/task06-release/WebIntentOS-source.zip`: 10,438,287 bytes, 403 entries; `.tmp/task06-release/WebIntentOS-runtime.zip`: 257,584 bytes, 45 entries. SHA-256 values are in the manifest. The later handoff commit records this evidence separately.
+
 ## 3. Release verification results
 
 Final isolated regression passed 199 backend, 22 frontend and 10 actual Edge tests. Separate release checks authenticated all seven accounts across four roles, compared support-ticket counts with independent SQL and verified Analyst detail denial. Production simulation served the built HTML/JS/CSS, health/readiness, Secure/HttpOnly/SameSite cookie, CSP/HSTS, disabled docs and untrusted-Host denial. This uses local TestClient HTTPS semantics, not an external TLS deployment. Browser tests cover representative canonical payment, comparison, assignment/refund, clarification, denial, history and Trust flows. Benchmarks were not retuned or rerun to improve results.
@@ -81,6 +83,8 @@ Backend **199 passed**, zero failures, **38.68 s**; frontend **22 passed**, **4.
 ## 14. Security and privacy checks
 
 Actual owner/recording-secret scans, artifact allowlists and archive entry checks exclude secrets, DB files, private logs/config and runtime test controls. Source distribution retains explicitly separated tests/benchmarks, including synthetic fixture-only literals required to reproduce them; runtime ZIP excludes those modules and browser fixtures. Native recording uses the normal application factory. License metadata/notices accompany source and runtime archives. A new launcher test exposed a temporary recording-only signing secret through a PowerShell case-insensitive variable collision; the variable was corrected, config parsing sanitized and that isolated secret rotated before retesting. Owner secret/passwords were unaffected. Task 05 dependency-advisory results are retained with scan-time limits; no new advisory scan or dependency upgrade is claimed.
+
+The actual extracted runtime ZIP also passed migration to 0002_engine, static root/health/readiness HTTP 200 and production docs HTTP 404 on an isolated database. No fixture fault hook was attached.
 
 ## 15. Known limitations
 
