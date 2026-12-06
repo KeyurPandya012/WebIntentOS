@@ -8,6 +8,8 @@ An enterprise operations web application that turns supported written objectives
 
 [Submission package](submission/README.md) · [Five-minute demo](docs/DEMO_VIDEO_SCRIPT.md) · [Measured results](docs/FINAL_EVALUATION_SUMMARY.md) · [Architecture](docs/RELEASE_ARCHITECTURE.md) · [AI disclosure](docs/AI_USE_DISCLOSURE.md)
 
+Task 07 cloud preparation: [hosting comparison](docs/HOSTING_COMPARISON.md), [deployment guide](docs/CLOUD_DEPLOYMENT_GUIDE.md), [GitHub publishing](docs/GITHUB_PUBLISHING.md) and [judge access](docs/JUDGE_ACCESS.md). The Render candidate needs an owner-approved account/cost and exact repository destination. **No public deployment or GitHub push has occurred; public URL is unavailable.** [Task 07 status](docs/TASK_07_COMPLETION_REPORT.md).
+
 ## Problem and solution
 
 Investigating a failed payment or assigning a ticket can require several screens, record lookups and knowledge of the allowed sequence. WebIntentOS lets a user state a supported objective, inspect its plan and execute through the same authorization gateway as conventional controls. Business verification and browser presentation have separate statuses, so a lost screen update does not imply a failed or duplicated write.

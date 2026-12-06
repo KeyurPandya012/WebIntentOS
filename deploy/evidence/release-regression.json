@@ -1,0 +1,61 @@
+{
+  "timestamp_utc": "2026-12-06T05:38:12.727738+00:00",
+  "baseline": "b1f590c",
+  "application_source": "57364f1",
+  "regression": {
+    "backend_passed": 199,
+    "backend_failed": 0,
+    "backend_skipped": 0,
+    "backend_seconds": 55.126,
+    "frontend_passed": 22,
+    "frontend_duration": "9.56s (transform 3.57s, setup 10.15s, import 5.57s, tests 9.74s, environment 34.64s)",
+    "browser_passed": 10,
+    "browser_duration": "1.8m",
+    "total_passed": 231,
+    "typescript": "passed via tsc --noEmit",
+    "vite_build": "6.12s",
+    "warnings": "two existing upstream deprecations"
+  },
+  "owner_preservation": {
+    "fixture_version": "webintentos-demo-v1.1",
+    "counts": {
+      "roles": 4,
+      "users": 7,
+      "customers": 120,
+      "products": 60,
+      "inventory": 60,
+      "sales_orders": 600,
+      "order_items": 1200,
+      "payments": 700,
+      "refunds": 3,
+      "support_tickets": 100
+    },
+    "business_hash": "129eaeab0a65a416d9cd6b621d1ddd441ad6c57c9e44cc3b04bf092abbefbcd4",
+    "integrity": "passed"
+  },
+  "inspected_owner_configuration": {
+    "app_env": "development",
+    "cookie_secure": false,
+    "serve_frontend": false,
+    "frontend_origin": "http://localhost:5173",
+    "signing_secret": "validated length; value withheld",
+    "status": "local owner environment, not cloud configuration"
+  },
+  "public_deployment": {
+    "status": "not provisioned; destination/account/cost approval required",
+    "public_url": null,
+    "github_remote": null,
+    "independent_public_browser_verified": false,
+    "cloud_restart_verified": false,
+    "screenshots": "none; no local screenshot relabeled as deployed"
+  },
+  "commands": {
+    "backend": "PYTHONPATH=backend; backend/.venv/Scripts/python.exe -m pytest backend/tests -q --basetemp=.tmp/task07-final --tb=short -o junit_family=xunit1 --junitxml=.tmp/task07-final.xml",
+    "frontend": "npm test (frontend)",
+    "build": "npm run build (frontend)",
+    "browser": "npm run smoke (frontend)",
+    "deployment_smoke": "backend/.venv/Scripts/python.exe deploy/verify_preparation.py",
+    "configuration": "python deploy/check_configuration.py",
+    "repository": "backend/.venv/Scripts/python.exe deploy/audit_repository.py"
+  }
+}

@@ -1,5 +1,7 @@
 # Deployment preparation and actual status
 
+Task 07 adds a researched cloud candidate, guarded public-synthetic bootstrap and explicit owner gates: see [CLOUD_DEPLOYMENT_GUIDE.md](CLOUD_DEPLOYMENT_GUIDE.md), [HOSTING_COMPARISON.md](HOSTING_COMPARISON.md) and [live verification checklist](LIVE_DEMO_VERIFICATION.md). This earlier Task 06 guide remains the local baseline. Public deployment has not occurred.
+
 **Actual release status: native Windows localhost only. No public deployment, paid hosting, remote push or hackathon submission has occurred.** The tested application revision remains 57364f1. Docker is optional; its previously unavailable engine is not a release prerequisite. No Docker troubleshooting was needed for this task.
 
 ## Feasible options

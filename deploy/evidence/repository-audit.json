@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-12-06T05:49:17.646617+00:00",
+  "tracked_files": 380,
+  "current_text_files_scanned": 308,
+  "historical_text_blobs_scanned": 364,
+  "configured_secret_and_token_pattern_findings": 0,
+  "tracked_private_paths": [],
+  "historical_private_paths": [],
+  "largest_current_files": [
+    {
+      "path": "benchmarks/raw/E05_latency.json",
+      "bytes": 989375
+    },
+    {
+      "path": "benchmarks/results/latency_samples.json",
+      "bytes": 989375
+    },
+    {
+      "path": "submission/THIRD_PARTY_NOTICES.txt",
+      "bytes": 695326
+    },
+    {
+      "path": "benchmarks/raw/E05_latency.csv",
+      "bytes": 656215
+    },
+    {
+      "path": "benchmarks/results/latency_samples.csv",
+      "bytes": 656215
+    },
+    {
+      "path": "benchmarks/raw/E04_interactions.json",
+      "bytes": 318250
+    },
+    {
+      "path": "benchmarks/results/interaction_trials.json",
+      "bytes": 247575
+    },
+    {
+      "path": "benchmarks/raw/E02_planner.json",
+      "bytes": 225479
+    },
+    {
+      "path": "benchmarks/results/planner_oracle.json",
+      "bytes": 225479
+    },
+    {
+      "path": "benchmarks/raw/initial/E02_planner.json",
+      "bytes": 225439
+    }
+  ],
+  "historical_blobs_at_least_5MiB": [],
+  "limitations": "Pattern/actual configured-secret scan, not proof against every possible unknown credential. Synthetic fixture-only test literals remain explicitly separated. Historical baseline path strings are provenance, not uploaded DBs.",
+  "git_remotes_configured": false,
+  "publication": "not pushed; destination approval required"
+}

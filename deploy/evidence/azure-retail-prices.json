@@ -1,0 +1,24 @@
+{
+  "source": "https://prices.azure.com/api/retail/prices?%24filter=serviceName+eq+%27Azure+App+Service%27+and+armRegionName+eq+%27centralindia%27+and+skuName+eq+%27B1%27+and+priceType+eq+%27Consumption%27",
+  "rows": [
+    {
+      "productName": "Azure App Service Basic Plan - Linux",
+      "skuName": "B1",
+      "armRegionName": "centralindia",
+      "retailPrice": 0.018,
+      "unitOfMeasure": "1 Hour",
+      "currencyCode": "USD",
+      "effectiveStartDate": "2019-06-01T00:00:00Z"
+    },
+    {
+      "productName": "Azure App Service Basic Plan",
+      "skuName": "B1",
+      "armRegionName": "centralindia",
+      "retailPrice": 0.083,
+      "unitOfMeasure": "1 Hour",
+      "currencyCode": "USD",
+      "effectiveStartDate": "2016-01-25T00:00:00Z"
+    }
+  ],
+  "next_page_present": false
+}

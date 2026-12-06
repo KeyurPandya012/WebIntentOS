@@ -1,0 +1,101 @@
+{
+  "timestamp_utc": "2026-12-06T05:44:45.660613+00:00",
+  "application_source": "57364f1",
+  "baseline": "b1f590c",
+  "scope": "Local isolated production settings / TestClient HTTPS simulation plus real local HTTP Uvicorn; NOT a public cloud test",
+  "checks": [
+    {
+      "case": "explicit_deployment_gate",
+      "passed": true
+    },
+    {
+      "case": "first_boot_opt_in",
+      "passed": true
+    },
+    {
+      "case": "missing_password",
+      "passed": true
+    },
+    {
+      "case": "distinct_passwords",
+      "passed": true
+    },
+    {
+      "case": "insecure_origin",
+      "passed": true
+    },
+    {
+      "case": "multi_worker",
+      "passed": true
+    },
+    {
+      "case": "owner_data_path",
+      "passed": true
+    },
+    {
+      "case": "linux_missing_mount_refused",
+      "passed": true
+    },
+    {
+      "case": "render_assigned_origin_resolution",
+      "passed": true
+    },
+    {
+      "case": "unknown_database_preserved",
+      "passed": true
+    },
+    {
+      "case": "ordinary_local_fixture_copy_refused",
+      "passed": true
+    },
+    {
+      "case": "synthetic_initialization",
+      "passed": true
+    },
+    {
+      "case": "admin_disabled_assignment_target_active",
+      "passed": true
+    },
+    {
+      "case": "three_distinct_judge_accounts",
+      "passed": true
+    },
+    {
+      "case": "secure_cookie_csrf_rbac",
+      "passed": true
+    },
+    {
+      "case": "private_paths_absent",
+      "passed": true
+    },
+    {
+      "case": "safe_assignment_idempotency",
+      "passed": true
+    },
+    {
+      "case": "exact_refund_approval_idempotency_persistence",
+      "passed": true
+    },
+    {
+      "case": "support_scope",
+      "passed": true
+    },
+    {
+      "case": "report_persistence",
+      "passed": true
+    },
+    {
+      "case": "restart_preserves_passwords_assignment_history",
+      "passed": true
+    },
+    {
+      "case": "actual_production_process_local_http",
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "public_url": null,
+  "cloud_restart_verified": false,
+  "local_restart_preservation_verified": true,
+  "docker_build": "not run: Docker Linux engine unavailable"
+}

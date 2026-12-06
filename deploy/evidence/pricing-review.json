@@ -1,0 +1,52 @@
+{
+  "review_date_local": "2026-12-06",
+  "timezone": "Asia/Calcutta",
+  "currency": "USD",
+  "status": "Public list prices reviewed; no account-specific quote, provisioning or purchase",
+  "render_candidate": {
+    "compute_plan": "0.5c-512mb",
+    "compute_monthly": 7,
+    "cpu": 0.5,
+    "ram_mb": 512,
+    "disk_gb": 1,
+    "disk_monthly_per_gb": 0.25,
+    "estimated_base_monthly": 7.25,
+    "taxes_and_overages_included": false,
+    "sources": ["https://render.com/pricing?trk=public_profile__reactions-text", "https://render.com/docs/blueprint-spec", "https://render.com/docs/disks"]
+  },
+  "render_free": {
+    "price": 0,
+    "ram_mb": 512,
+    "cpu": 0.1,
+    "idle_minutes": 15,
+    "persistent_disk": false,
+    "source": "https://render.com/docs/free"
+  },
+  "railway": {
+    "trial_credit_once": 5,
+    "trial_max_days": 30,
+    "trial_ram_gb": 1,
+    "free_ram_gb": 0.5,
+    "free_volume_gb": 0.5,
+    "hobby_minimum_monthly": 5,
+    "free_recurring_credit": null,
+    "unresolved_official_source_conflict": "Pricing/plans say $1; fetched Free Plan page says $5. Confirm actual owner dashboard allowance before choosing.",
+    "compatibility_limit": "Special healthcheck.railway.app Host is rejected by unchanged exact-Host production policy. No unverified Railway configuration shipped.",
+    "sources": ["https://railway.com/pricing", "https://docs.railway.com/pricing/plans", "https://docs.railway.com/pricing/free-plan", "https://docs.railway.com/deployments/healthchecks"]
+  },
+  "azure": {
+    "free_f1_monthly": 0,
+    "free_cpu_minutes_daily": 60,
+    "free_ram_gb": 1,
+    "free_storage_gb": 1,
+    "b1_linux_centralindia_hourly": 0.018,
+    "b1_estimated_730_hours": 13.14,
+    "b1_cores": 1,
+    "b1_ram_gb": 1.75,
+    "b1_storage_gb": 10,
+    "retail_api_evidence": "azure-retail-prices.json",
+    "sources": ["https://azure.microsoft.com/en-us/pricing/details/app-service/linux/", "https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container?pivots=container-linux&tabs=debian"]
+  },
+  "selected_recommendation": "Render paid candidate, conditional on owner approval of destination, account and charges",
+  "public_url": null
+}
