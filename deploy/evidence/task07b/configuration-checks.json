@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-06T06:32:16.439835+00:00",
+  "yaml_parser": "PyYAML 6.0.2 in existing global tooling environment",
+  "yaml_syntax": "passed",
+  "render_fields": "passed local structural checks; not submitted to provider API",
+  "same_origin_bundle": "passed: /api/v1, no localhost/127.0.0.1 backend literals",
+  "docker_copy_policy": "explicit source allowlist; no test servers or owner data copied",
+  "docker_linux_engine": "unavailable",
+  "docker_image_build": "NOT RUN",
+  "live_tls": "NOT VERIFIED",
+  "bundle_files": [
+    {
+      "name": "index-wZFyK5yR.js",
+      "sha256": "431821c2dd94a8ddc0353803881bcfa127d68d4ed7b18f3a553f3672be75ae83"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "timestamp_utc": "2026-12-06T06:30:10.215685+00:00",
+  "scope": "isolated Windows production simulation, no actual cloud reset",
+  "checks": [
+    {
+      "case": "render_defaults_production_secure_origin",
+      "passed": true
+    },
+    {
+      "case": "generated_signing_secret",
+      "passed": true
+    },
+    {
+      "case": "distinct_generated_judge_passwords",
+      "passed": true
+    },
+    {
+      "case": "free_profile_no_mount_required",
+      "passed": true
+    },
+    {
+      "case": "automatic_missing_database_initialization",
+      "passed": true
+    },
+    {
+      "case": "no_fault_injection",
+      "passed": true
+    },
+    {
+      "case": "generated_operations_login",
+      "passed": true
+    },
+    {
+      "case": "secure_httponly_cookie",
+      "passed": true
+    },
+    {
+      "case": "safe_verified_assignment",
+      "passed": true
+    },
+    {
+      "case": "csrf_enforced",
+      "passed": true
+    },
+    {
+      "case": "private_credentials_not_served",
+      "passed": true
+    },
+    {
+      "case": "dashboard_business_data",
+      "passed": true
+    },
+    {
+      "case": "analyst_login",
+      "passed": true
+    },
+    {
+      "case": "analyst_permissions_restricted",
+      "passed": true
+    },
+    {
+      "case": "admin_disabled",
+      "passed": true
+    },
+    {
+      "case": "assignment_idempotent",
+      "passed": true
+    },
+    {
+      "case": "existing_database_not_reset",
+      "passed": true
+    },
+    {
+      "case": "existing_passwords_preserved",
+      "passed": true
+    },
+    {
+      "case": "same_filesystem_secret_stable",
+      "passed": true
+    },
+    {
+      "case": "filesystem_loss_generates_new_secret",
+      "passed": true
+    },
+    {
+      "case": "filesystem_loss_recreates_pristine_synthetic_data",
+      "passed": true
+    },
+    {
+      "case": "filesystem_loss_clears_history",
+      "passed": true
+    },
+    {
+      "case": "diagnostic_APP_ENV",
+      "passed": true
+    },
+    {
+      "case": "redacted_APP_ENV",
+      "passed": true
+    },
+    {
+      "case": "diagnostic_COOKIE_SECURE",
+      "passed": true
+    },
+    {
+      "case": "redacted_COOKIE_SECURE",
+      "passed": true
+    },
+    {
+      "case": "diagnostic_SIMULATED_PAYMENTS_ONLY",
+      "passed": true
+    },
+    {
+      "case": "redacted_SIMULATED_PAYMENTS_ONLY",
+      "passed": true
+    },
+    {
+      "case": "diagnostic_SESSION_SECRET",
+      "passed": true
+    },
+    {
+      "case": "redacted_SESSION_SECRET",
+      "passed": true
+    },
+    {
+      "case": "diagnostic_PORT",
+      "passed": true
+    },
+    {
+      "case": "redacted_PORT",
+      "passed": true
+    },
+    {
+      "case": "diagnostic_WEB_CONCURRENCY",
+      "passed": true
+    },
+    {
+      "case": "redacted_WEB_CONCURRENCY",
+      "passed": true
+    },
+    {
+      "case": "diagnostic_PUBLIC_DEMO_DEPLOYMENT",
+      "passed": true
+    },
+    {
+      "case": "redacted_PUBLIC_DEMO_DEPLOYMENT",
+      "passed": true
+    },
+    {
+      "case": "persistent_mount_still_required",
+      "passed": true
+    },
+    {
+      "case": "origin_diagnostic_redacted",
+      "passed": true
+    }
+  ],
+  "passed": 38,
+  "owner_data_used": false,
+  "persistent_profile_mount_guard_preserved": true,
+  "durability": "free database lifetime only"
+}

@@ -9,14 +9,15 @@ RUN npm run build
 FROM python:3.13-slim-bookworm AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     APP_ENV=production COOKIE_SECURE=true SERVE_FRONTEND=true \
-    SIMULATED_PAYMENTS_ONLY=true PUBLIC_DATA_DIR=/var/data \
-    DATABASE_URL=sqlite:////var/data/webintentos.db PORT=10000
+    SIMULATED_PAYMENTS_ONLY=true DEPLOYMENT_PROFILE=free-demo \
+    PUBLIC_DEMO_DEPLOYMENT=true PUBLIC_DATA_DIR=/tmp/webintentos-demo \
+    DATABASE_URL=sqlite:////tmp/webintentos-demo/webintentos.db PORT=10000
 WORKDIR /app
 COPY backend/requirements.lock.txt /app/backend/requirements.lock.txt
 RUN python -m pip install --no-cache-dir -r backend/requirements.lock.txt \
     && groupadd --gid 10001 webintent \
     && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin webintent \
-    && mkdir -p /var/data && chown 10001:10001 /var/data
+    && mkdir -p /var/data /tmp/webintentos-demo && chown 10001:10001 /var/data /tmp/webintentos-demo
 COPY backend/app /app/backend/app
 COPY backend/migrations /app/backend/migrations
 COPY backend/alembic.ini /app/backend/alembic.ini

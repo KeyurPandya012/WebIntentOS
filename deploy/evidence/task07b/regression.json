@@ -1,0 +1,31 @@
+{
+  "backend": 199,
+  "frontend": 22,
+  "browser": 10,
+  "total": 231,
+  "typescript_build": "passed",
+  "backend_seconds": 110.01,
+  "frontend_seconds": 19.17,
+  "browser_minutes": 2.5,
+  "vite_seconds": 7.36,
+  "free_profile_checks": 38,
+  "persistent_profile_checks": 22,
+  "owner_preservation": {
+    "fixture_version": "webintentos-demo-v1.1",
+    "counts": {
+      "roles": 4,
+      "users": 7,
+      "customers": 120,
+      "products": 60,
+      "inventory": 60,
+      "sales_orders": 600,
+      "order_items": 1200,
+      "payments": 700,
+      "refunds": 3,
+      "support_tickets": 100
+    },
+    "business_hash": "129eaeab0a65a416d9cd6b621d1ddd441ad6c57c9e44cc3b04bf092abbefbcd4",
+    "integrity": "passed"
+  },
+  "credentials_exported": false
+}

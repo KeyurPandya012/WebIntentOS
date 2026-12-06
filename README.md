@@ -8,7 +8,7 @@ An enterprise operations web application that turns supported written objectives
 
 [Submission package](submission/README.md) · [Five-minute demo](docs/DEMO_VIDEO_SCRIPT.md) · [Measured results](docs/FINAL_EVALUATION_SUMMARY.md) · [Architecture](docs/RELEASE_ARCHITECTURE.md) · [AI disclosure](docs/AI_USE_DISCLOSURE.md)
 
-Task 07 cloud preparation: [hosting comparison](docs/HOSTING_COMPARISON.md), [deployment guide](docs/CLOUD_DEPLOYMENT_GUIDE.md), [GitHub publishing](docs/GITHUB_PUBLISHING.md) and [judge access](docs/JUDGE_ACCESS.md). The Render candidate needs an owner-approved account/cost and exact repository destination. **No public deployment or GitHub push has occurred; public URL is unavailable.** [Task 07 status](docs/TASK_07_COMPLETION_REPORT.md).
+Task 07B repairs the owner-created **Render Free** service at [webintentos-klb6.onrender.com](https://webintentos-klb6.onrender.com). See the [Free demo guide](docs/RENDER_FREE_DEMO.md) and [actual repair/verification status](docs/TASK_07B_COMPLETION_REPORT.md). It uses isolated temporary synthetic data: sleep/restart can erase sessions, mutations and history. No paid plan or disk is used. The earlier persistent candidate remains available separately.
 
 ## Problem and solution
 

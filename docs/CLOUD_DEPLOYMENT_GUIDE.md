@@ -1,5 +1,7 @@
 # Owner-authorized cloud deployment procedure
 
+**Current Task 07B exception:** the owner selected a Free ephemeral demo. Use [RENDER_FREE_DEMO.md](RENDER_FREE_DEMO.md) and its actual repair report. The persistent instructions below are historical/optional and use **deploy/render.persistent.yaml**, not the current root Free Blueprint. No paid deployment is authorized.
+
 **Status: prepared and locally checked, not publicly deployed.** Baseline b1f590c and application 57364f1 remain intact. [Hosting comparison](HOSTING_COMPARISON.md) recommends Render paid single-service plus persistent disk, estimated base US$7.25/month. Do not purchase/provision until the owner approves the account and cost. Do not push until the exact repository destination is approved.
 
 ## Prepared files

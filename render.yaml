@@ -1,20 +1,19 @@
-# REVIEW ONLY: importing this Blueprint provisions PAID compute/storage.
-# Owner must approve the destination account and cost before creating resources.
+# Free temporary synthetic demonstration only. Repair the existing service;
+# do not import this as a second service. Persistent candidate: deploy/render.persistent.yaml.
 services:
   - type: web
-    name: webintentos-judge-demo
+    name: WebIntentOS
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
+    branch: main
     region: singapore
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    autoDeployTrigger: 'off'
+    autoDeployTrigger: commit
     healthCheckPath: /ready
-    disk:
-      name: webintentos-public-demo
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
+      - key: DEPLOYMENT_PROFILE
+        value: free-demo
       - key: APP_ENV
         value: production
       - key: COOKIE_SECURE
@@ -24,18 +23,16 @@ services:
       - key: SIMULATED_PAYMENTS_ONLY
         value: 'true'
       - key: PUBLIC_DATA_DIR
-        value: /var/data
+        value: /tmp/webintentos-demo
       - key: DATABASE_URL
-        value: sqlite:////var/data/webintentos.db
+        value: sqlite:////tmp/webintentos-demo/webintentos.db
       - key: PUBLIC_DEMO_DEPLOYMENT
         value: 'true'
-      - key: INITIALIZE_PUBLIC_DEMO
-        sync: false
       - key: SESSION_SECRET
         generateValue: true
       - key: JUDGE_ANALYST_PASSWORD
-        sync: false
+        generateValue: true
       - key: JUDGE_OPERATIONS_PASSWORD
-        sync: false
+        generateValue: true
       - key: JUDGE_SUPPORT_PASSWORD
-        sync: false
+        generateValue: true

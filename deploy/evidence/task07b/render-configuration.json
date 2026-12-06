@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-12-06T06:42:47.831962+00:00",
+  "service_id": "srv-dcafm2lg1s2s73autbgg",
+  "owner_workspace_verified": true,
+  "repo": "https://github.com/KeyurPandya012/WebIntentOS",
+  "branch": "main",
+  "runtime": "docker",
+  "plan": "free",
+  "url": "https://webintentos-klb6.onrender.com",
+  "initial_environment_keys": [],
+  "initial_session_secret_status": "missing",
+  "configured_this_run": true,
+  "configured_environment_keys": [
+    "APP_ENV",
+    "COOKIE_SECURE",
+    "DATABASE_URL",
+    "DEPLOYMENT_PROFILE",
+    "FRONTEND_ORIGIN",
+    "INITIALIZE_PUBLIC_DEMO",
+    "JUDGE_ANALYST_PASSWORD",
+    "JUDGE_OPERATIONS_PASSWORD",
+    "JUDGE_SUPPORT_PASSWORD",
+    "PUBLIC_DATA_DIR",
+    "PUBLIC_DEMO_DEPLOYMENT",
+    "SERVE_FRONTEND",
+    "SESSION_SECRET",
+    "SIMULATED_PAYMENTS_ONLY",
+    "WEB_CONCURRENCY"
+  ],
+  "health_check_path": "/ready",
+  "credentials_location": ".tmp/task07b-private/judge-access.json",
+  "expenditure": "no purchase or plan upgrade; existing Free service only"
+}

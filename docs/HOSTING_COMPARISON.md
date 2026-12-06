@@ -1,5 +1,7 @@
 # Hosting comparison and recommendation
 
+Task 07B changes the requirement explicitly: the existing Render Free service may lose all synthetic state. The current choice is therefore Free with the disclosures in [RENDER_FREE_DEMO.md](RENDER_FREE_DEMO.md). The earlier rejection below applies to guaranteed persistent SQLite storage; it does not forbid this authorized temporary demonstration.
+
 Reviewed **6 December 2026**, prices in USD. No provider account was created, subscription purchased or resource provisioned. Published rates are not an account-specific bill or a spending cap. Taxes, exchange rates and usage overages may apply.
 
 | Platform / option | Current published price and limits | Persistence / idle behavior | Decision for this app |

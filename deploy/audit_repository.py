@@ -12,6 +12,10 @@ def main():
  values=[Settings().session_secret.get_secret_value().encode()]
  p=ROOT/'.tmp/task06-demo/local.json'
  if p.exists():values.append(json.loads(p.read_text())['session_secret'].encode())
+ judge=ROOT/'.tmp/task07b-private/judge-access.json'
+ if judge.exists():
+  private=json.loads(judge.read_text());values.append(private['SESSION_SECRET'].encode())
+  values.extend(a['password'].encode() for a in private['accounts'].values())
  patterns=[re.compile(rb'sk-proj-[A-Za-z0-9_-]{20,}'),re.compile(rb'ghp_[A-Za-z0-9]{30,}'),re.compile(rb'AKIA[0-9A-Z]{16}'),re.compile(rb'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----')]
  objects={line.split(' ',1)[0]:line.split(' ',1)[1] for line in git('rev-list','--objects','--all').decode().splitlines() if ' ' in line}
  historical_private=[n for n in objects.values() if n=='.env' or n.endswith(('.db','.sqlite','.sqlite3','.pem','.key')) or n.startswith(('.aws/','.codex/','.agents/','.tmp/','data/'))]
