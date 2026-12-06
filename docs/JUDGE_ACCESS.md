@@ -1,6 +1,6 @@
 # Judge access instructions
 
-**Public URL: not yet available.** Deployment has not been provisioned or verified. Do not replace this status with a guessed service address. The owner supplies the actual verified HTTPS URL and access instructions after the cloud acceptance checklist passes.
+**Verified public URL: https://webintentos-klb6.onrender.com**. Task 07B repaired the existing Free service and independently verified HTTPS, login, workflows, restrictions and mobile layout. The owner's private passwords are in `.tmp/task07b-private/judge-login.txt`, outside Git. See [repair evidence](TASK_07B_COMPLETION_REPORT.md). This is ephemeral synthetic storage; a service restart was observed to erase mutations/history and require signing in again.
 
 | Account | Access / distribution |
 | --- | --- |

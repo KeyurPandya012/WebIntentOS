@@ -14,15 +14,15 @@ Original regression: **199 backend + 22 frontend + 10 actual Edge browser tests 
 
 ## 4. GitHub
 
-Owner-authorized repository: https://github.com/KeyurPandya012/WebIntentOS. Changes will be committed and pushed to main after final review and secret scan, without force-push or history rewriting. Final checkpoint/push evidence is recorded after the operation.
+Owner-authorized repository: https://github.com/KeyurPandya012/WebIntentOS. Correction **c1066b1** was committed and successfully pushed to main, without force-push or history rewriting. Render automatically deployed that exact commit. This later evidence/handoff update is pushed separately with auto-deploy paused so documentation changes do not erase the verified ephemeral demo. Runtime files remain identical to c1066b1. Resolve the final handoff checkpoint with `git log -1 --format=%h -- docs/TASK_07B_COMPLETION_REPORT.md`.
 
 ## 5. Render status
 
-Existing service: `srv-dcafm2lg1s2s73autbgg`, owner workspace verified through authorized official CLI/API. Compute remains **Free**, Docker, main. Strong private environment values and `/ready` have been configured. Corrected code deployment/live acceptance is pending this report's initial code checkpoint. No new service, paid disk or upgrade was created.
+**Live and independently verified.** Existing service: `srv-dcafm2lg1s2s73autbgg`, owner workspace verified through authorized official CLI/API. Compute remains **Free**, Docker, main. Deployment **dep-dcagae3bc2fs73efuq1g** built and went live at c1066b1. Strong private environment values and `/ready` are configured. No new service, paid disk or upgrade was created. Actual plan/deploy metadata: [render-live-service.json](../deploy/evidence/task07b/render-live-service.json).
 
 ## 6. Actual assigned URL
 
-**https://webintentos-klb6.onrender.com** was read from the actual Render service, not guessed. It is not declared working until hosted health/login/application verification completes.
+**https://webintentos-klb6.onrender.com**. Real HTTPS homepage, `/health` and `/ready` returned HTTP 200. A fresh installed Edge session, with certificate verification enabled and no mocked responses, passed **54 public-browser checks**: all three judge logins, secure HttpOnly cookie, dashboard/records, payment investigation, actual modeled costs 5 then 2, clarification, verified assignment, Workflow Studio/Trust, exact approved simulation refund, CSV, history, Analyst rejection and mobile layout. A focused loaded-inventory mobile check also passed at 390×844. Re-executing the same approved live refund produced **zero extra effects**. Evidence: [live browser](../deploy/evidence/task07b/live-verification.json), [mobile](../deploy/evidence/task07b/mobile-followup.json), [live idempotency](../deploy/evidence/task07b/live-idempotency.json), [genuine screenshot index](../deploy/evidence/task07b/LIVE_SCREENSHOTS.md).
 
 ## 7. Judge login IDs
 
@@ -30,12 +30,14 @@ Existing service: `srv-dcafm2lg1s2s73autbgg`, owner workspace verified through a
 
 ## 8. Secure passwords
 
-Owner-private credentials: `.tmp/task07b-private/judge-access.json`, also configured in the authorized Render environment. Values are never printed or committed. Open that ignored file privately. No credential is required in chat. The owner completed the single CLI authorization step; technical configuration is handled by the agent.
+Open **`.tmp/task07b-private/judge-login.txt` locally and privately** for the three judge login passwords. This owner-facing file excludes the server signing secret. The underlying ignored operational JSON and authorized Render environment also retain the private settings. No actual passwords, signing secrets or CLI tokens are printed, committed or placed in screenshots. Share only the needed account through a private judge channel. The owner completed one CLI authorization step; all technical configuration was handled by the agent.
 
 ## 9. Free limitations
 
-Sleep/restart/redeploy may discard the entire ephemeral DB and recreate pristine synthetic data. Sessions, mutations, history, artifacts, audits and idempotency last only as long as that database. This does not provide persistent cloud storage or real financial transfers. Cold starts and free quotas apply. All unfavorable Task 05 results remain unchanged.
+**Actual Free-service restart verified data loss and safe recovery:** TKT-002 returned from Support B/version 2 to Unassigned/version 1, PAY-0102 returned from one INR 500 refund/INR 4,500 remaining to no refunds/INR 5,000 remaining, and history returned from 7 workflows to 0. The old session received HTTP 401, and the configured judge password logged in again. [Restart evidence](../deploy/evidence/task07b/live-restart.json). Sleep/restart/redeploy may discard sessions, mutations, history, artifacts, audits and idempotency. These controls are durable only within the lifetime of that DB. This is not persistent cloud storage or a real financial service. Cold starts and free quotas apply. All unfavorable Task 05 results remain unchanged.
 
 ## 10. Remaining actions and preservation
 
-The agent is completing commit/push, actual deployment and independent live verification. No additional owner technical setup is requested. Owner business hash remains subject to final read-only confirmation; no owner DB/configuration/password was used for deployment. Final results, public checks and any unavoidable blocker will replace these pending statuses after observation.
+No remaining owner technical setup or account authorization is required for this repair. The verified service is left on Free with a fresh canonical synthetic fixture for judges; auto-deploy is deliberately off to prevent report-only pushes from resetting it. Future code deployment can be triggered through the existing Render Manual Deploy/official CLI; enabling automatic deploys is optional. Local native services are restored separately. Owner counts/integrity and business hash **129eaeab0a65a416d9cd6b621d1ddd441ad6c57c9e44cc3b04bf092abbefbcd4** are unchanged. No owner password/configuration/database was copied or changed. No hackathon submission was made.
+
+The first live probe checked history before its loading state completed; that probe/screenshot is retained, and the corrected driver waits for rendered history rows. An initial restart scoring check expected null while the API labels it Unassigned; raw observations and the first scoring are retained, and the corrected predicate was verified on a real subsequent restart. These are verification-harness corrections, not application fixes or altered Task 05 metrics.

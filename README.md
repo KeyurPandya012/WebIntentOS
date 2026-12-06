@@ -8,7 +8,7 @@ An enterprise operations web application that turns supported written objectives
 
 [Submission package](submission/README.md) · [Five-minute demo](docs/DEMO_VIDEO_SCRIPT.md) · [Measured results](docs/FINAL_EVALUATION_SUMMARY.md) · [Architecture](docs/RELEASE_ARCHITECTURE.md) · [AI disclosure](docs/AI_USE_DISCLOSURE.md)
 
-Task 07B repairs the owner-created **Render Free** service at [webintentos-klb6.onrender.com](https://webintentos-klb6.onrender.com). See the [Free demo guide](docs/RENDER_FREE_DEMO.md) and [actual repair/verification status](docs/TASK_07B_COMPLETION_REPORT.md). It uses isolated temporary synthetic data: sleep/restart can erase sessions, mutations and history. No paid plan or disk is used. The earlier persistent candidate remains available separately.
+**Live Free demo:** [webintentos-klb6.onrender.com](https://webintentos-klb6.onrender.com). Task 07B independently verified HTTPS login, business workflows, role restrictions and mobile layout. See the [Free demo guide](docs/RENDER_FREE_DEMO.md) and [repair evidence](docs/TASK_07B_COMPLETION_REPORT.md). It uses isolated temporary synthetic data: sleep/restart can erase sessions, mutations and history. No paid plan or disk is used. The persistent candidate remains available separately.
 
 ## Problem and solution
 
@@ -134,7 +134,7 @@ Argon2 hashes, HttpOnly sessions, exact Origin and per-session CSRF protect muta
 
 Search limits: 5,000 states, 12 actions, 500 ms. Retry/replan limits: two each. Deadlines are cooperative. SQLite persists business data, workflows, report artifacts, approvals, idempotency and audit. Startup never reseeds or calls `create_all`.
 
-[Same-origin deployment preparation](docs/DEPLOYMENT.md) covers built frontend serving, HTTPS proxying, Secure cookies, persistent database paths and backup. **Actual status: local only. No public deployment, remote push or submission.**
+[Same-origin deployment preparation](docs/DEPLOYMENT.md) describes the persistent candidate. The actual [Task 07B public demo](docs/RENDER_FREE_DEMO.md) is now live on Render Free with ephemeral storage and independently verified HTTPS. Source was pushed to the owner-authorized repository. No paid hosting or hackathon submission occurred.
 
 ## Verify and explore
 

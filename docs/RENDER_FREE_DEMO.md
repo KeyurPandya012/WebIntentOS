@@ -21,7 +21,7 @@ When absent, cryptographic session/judge secrets are generated into `.runtime-se
 - Operations Manager: `ops.a@webintent.example` (private protected-action walkthrough only).
 - Support: `support.a@webintent.example`.
 
-Passwords are in the owner's ignored local `.tmp/task07b-private/judge-access.json` and the authorized Render environment. Open the local file privately; do not copy it into GitHub, slides, screenshots or chat. `SESSION_SECRET` in that file is not a login password. Do not publish an administrator credential. The public repository contains only names and generation logic, no actual judge password.
+Passwords are in the owner's ignored local **`.tmp/task07b-private/judge-login.txt`** and the authorized Render environment. Open the local file privately; do not copy it into GitHub, slides, screenshots or chat. That owner-facing text file excludes the server signing secret. Operational `judge-access.json` is also private and must never be shared. Do not publish an administrator credential. The public repository contains only names and generation logic, no actual judge password.
 
 ## Free hosting limits
 
@@ -44,3 +44,5 @@ backend/.venv/Scripts/python.exe deploy/audit_repository.py
 The legacy persistent verifier writes its original evidence path; Task 07B keeps a separate snapshot and restores historical evidence afterward. The new free profile tests cover regeneration after filesystem loss, redacted diagnostics, private credentials, strong production settings, restricted accounts and retained mount enforcement. All Task 05 benchmark files remain unchanged.
 
 Owner account access uses the official Render CLI authorization flow; no API key/password is requested in chat. `deploy/manage_render_free.py` verifies the exact service/repository/workspace and Free plan before scoped configuration. Local private files and CLI authorization state are never committed. No paid service is provisioned.
+
+After the successful c1066b1 deployment and independent live checks, automatic deploys were paused on the existing service. This keeps evidence-only Git pushes from resetting the temporary demo. Runtime code is the tested correction; later source changes are evidence/tests/documentation only. Use the existing service's Manual Deploy or official CLI for a deliberate future code update. A fresh fixture was left for judges after testing.

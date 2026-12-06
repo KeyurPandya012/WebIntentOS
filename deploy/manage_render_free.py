@@ -16,7 +16,7 @@ def private_write(path,data):
  with os.fdopen(os.open(path,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),'w',encoding='utf-8') as stream:json.dump(data,stream,indent=2)
 
 def main():
- parser=argparse.ArgumentParser();parser.add_argument('--configure',action='store_true');args=parser.parse_args()
+ parser=argparse.ArgumentParser();parser.add_argument('--configure',action='store_true');parser.add_argument('--final-state',action='store_true');args=parser.parse_args()
  config=yaml.safe_load((Path.home()/'.render/cli.yaml').read_text())
  token=config['api']['key']
  def api(method,path,data=None):
@@ -30,6 +30,12 @@ def main():
  assert service['ownerId']==config['workspace'] and service['serviceDetails']['plan']=='free'
  assert service['branch']=='main' and service['serviceDetails']['runtime']=='docker'
  url=service['serviceDetails']['url'].rstrip('/');assert url.startswith('https://') and url.endswith('.onrender.com')
+ if args.final_state:
+  rows=api('GET','services/'+SERVICE+'/deploys?limit=1');latest=rows[0].get('deploy',rows[0])
+  result={'service_id':SERVICE,'url':url,'plan':service['serviceDetails']['plan'],'health_check_path':service['serviceDetails']['healthCheckPath'],'auto_deploy':service.get('autoDeploy'),'auto_deploy_trigger':service.get('autoDeployTrigger'),'deployment_id':latest['id'],'deployment_status':latest['status'],'deployed_commit':latest.get('commit',{}).get('id'),'observed_utc':datetime.now(timezone.utc).isoformat(),'auto_deploy_note':'Paused after live verification so evidence-only pushes do not reset the ephemeral demo. Runtime source remains the tested fix commit.'}
+  assert result['deployment_status']=='live' and result['health_check_path']=='/ready'
+  assert result['auto_deploy']=='no' or result['auto_deploy_trigger']=='off'
+  dest=ROOT/'deploy/evidence/task07b';dest.mkdir(exist_ok=True);(dest/'render-live-service.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result));return
  env={};cursor=None
  while True:
   query='?limit=100'+('&cursor='+cursor if cursor else '')

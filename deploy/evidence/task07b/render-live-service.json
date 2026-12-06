@@ -1,0 +1,13 @@
+{
+  "service_id": "srv-dcafm2lg1s2s73autbgg",
+  "url": "https://webintentos-klb6.onrender.com",
+  "plan": "free",
+  "health_check_path": "/ready",
+  "auto_deploy": "no",
+  "auto_deploy_trigger": "off",
+  "deployment_id": "dep-dcagae3bc2fs73efuq1g",
+  "deployment_status": "live",
+  "deployed_commit": "c1066b1604e40f3ca821d463226038faccfb7ddd",
+  "observed_utc": "2026-12-06T07:16:08.565449+00:00",
+  "auto_deploy_note": "Paused after live verification so evidence-only pushes do not reset the ephemeral demo. Runtime source remains the tested fix commit."
+}

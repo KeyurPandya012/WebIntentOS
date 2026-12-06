@@ -1,0 +1,11 @@
+{
+  "url": "https://webintentos-klb6.onrender.com",
+  "scope": "Actual public HTTPS API, repeated execution of the same approved synthetic-refund workflow",
+  "http_status": 200,
+  "before_remaining_minor": 450000,
+  "after_remaining_minor": 450000,
+  "before_refund_count": 1,
+  "after_refund_count": 1,
+  "duplicate_effects": 0,
+  "passed": true
+}

@@ -1,0 +1,25 @@
+{
+  "url": "https://webintentos-klb6.onrender.com",
+  "service_id": "srv-dcafm2lg1s2s73autbgg",
+  "started_utc": "2026-12-06T07:03:44.120933+00:00",
+  "scope": "Actual owner-authorized Free-service restart; no database reset endpoint and no owner data",
+  "before": {
+    "ticket_assignee": "Support Agent B",
+    "ticket_version": 2,
+    "refund_count": 1,
+    "remaining_minor": 450000,
+    "history_total": 7
+  },
+  "after": {
+    "ticket_assignee": "Unassigned",
+    "ticket_version": 1,
+    "refund_count": 0,
+    "remaining_minor": 500000,
+    "history_total": 0
+  },
+  "filesystem_loss_observed": true,
+  "old_session_status": 401,
+  "judge_login_after_restart": "passed",
+  "finished_utc": "2026-12-06T07:04:24.251533+00:00",
+  "status": "passed"
+}

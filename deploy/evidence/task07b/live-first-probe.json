@@ -1,0 +1,203 @@
+{
+  "timestamp_utc": "2026-12-06T06:52:20.931Z",
+  "url": "https://webintentos-klb6.onrender.com",
+  "scope": "Independent installed Edge, new contexts, real public HTTPS, no certificate bypass or mocked responses",
+  "checks": [
+    {
+      "case": "/health_200",
+      "passed": true
+    },
+    {
+      "case": "/ready_200",
+      "passed": true
+    },
+    {
+      "case": "/.env_not_exposed",
+      "passed": true
+    },
+    {
+      "case": "/backend/app/main.py_not_exposed",
+      "passed": true
+    },
+    {
+      "case": "/docs_not_exposed",
+      "passed": true
+    },
+    {
+      "case": "/openapi.json_not_exposed",
+      "passed": true
+    },
+    {
+      "case": "authentication_required",
+      "passed": true
+    },
+    {
+      "case": "https_homepage_200",
+      "passed": true
+    },
+    {
+      "case": "login_ops.a@webintent.example",
+      "passed": true
+    },
+    {
+      "case": "secure_httponly_session",
+      "passed": true
+    },
+    {
+      "case": "database_dashboard_600_orders",
+      "passed": true
+    },
+    {
+      "case": "business_orders",
+      "passed": true
+    },
+    {
+      "case": "business_payments",
+      "passed": true
+    },
+    {
+      "case": "business_products",
+      "passed": true
+    },
+    {
+      "case": "business_inventory",
+      "passed": true
+    },
+    {
+      "case": "business_tickets",
+      "passed": true
+    },
+    {
+      "case": "plan_request_200",
+      "passed": true
+    },
+    {
+      "case": "business_verified",
+      "passed": true
+    },
+    {
+      "case": "real_presentation_acknowledged",
+      "passed": true
+    },
+    {
+      "case": "stored_failure_reason",
+      "passed": true
+    },
+    {
+      "case": "plan_request_200",
+      "passed": true
+    },
+    {
+      "case": "dashboard_modeled_cost_5",
+      "passed": true
+    },
+    {
+      "case": "business_verified",
+      "passed": true
+    },
+    {
+      "case": "real_presentation_acknowledged",
+      "passed": true
+    },
+    {
+      "case": "plan_request_200",
+      "passed": true
+    },
+    {
+      "case": "validated_context_cost_2",
+      "passed": true
+    },
+    {
+      "case": "business_verified",
+      "passed": true
+    },
+    {
+      "case": "real_presentation_acknowledged",
+      "passed": true
+    },
+    {
+      "case": "plan_request_200",
+      "passed": true
+    },
+    {
+      "case": "clarification_required",
+      "passed": true
+    },
+    {
+      "case": "plan_request_200",
+      "passed": true
+    },
+    {
+      "case": "business_verified",
+      "passed": true
+    },
+    {
+      "case": "real_presentation_acknowledged",
+      "passed": true
+    },
+    {
+      "case": "assignment_persisted",
+      "passed": true
+    },
+    {
+      "case": "workflow_studio_trust",
+      "passed": true
+    },
+    {
+      "case": "plan_request_200",
+      "passed": true
+    },
+    {
+      "case": "approved_refund_ack",
+      "passed": true
+    },
+    {
+      "case": "simulation_one_effect",
+      "passed": true
+    },
+    {
+      "case": "plan_request_200",
+      "passed": true
+    },
+    {
+      "case": "business_verified",
+      "passed": true
+    },
+    {
+      "case": "real_presentation_acknowledged",
+      "passed": true
+    },
+    {
+      "case": "real_csv_report",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "deploy/evidence/task07b/live/01-dashboard.png",
+    "deploy/evidence/task07b/live/02-payment-investigation.png",
+    "deploy/evidence/task07b/live/03-context-plan.png",
+    "deploy/evidence/task07b/live/04-clarification.png",
+    "deploy/evidence/task07b/live/05-verified-assignment.png",
+    "deploy/evidence/task07b/live/06-studio-trust.png",
+    "deploy/evidence/task07b/live/07-exact-approval.png",
+    "deploy/evidence/task07b/live/08-verified-simulation.png",
+    "deploy/evidence/task07b/live/09-report.png",
+    "deploy/evidence/task07b/live/failure-history.png"
+  ],
+  "source_commit": "c1066b1",
+  "assignment": {
+    "code": "TKT-002",
+    "assignee": "Support Agent B",
+    "version": 2
+  },
+  "simulated_refund": {
+    "payment": "PAY-0102",
+    "amount_minor": 50000,
+    "remaining_minor": 450000,
+    "simulation_only": true
+  },
+  "status": "failed",
+  "failure_phase": "history",
+  "failure_type": "Error",
+  "passed": 42
+}
