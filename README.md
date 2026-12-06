@@ -1,170 +1,360 @@
-# WebIntentOS
+<div align="center">
+  <img src="docs/assets/branding/webintentos-wordmark.svg" width="480" alt="WebIntentOS product wordmark">
 
-**From User Intent to Verified Action**
+  <h1>WebIntentOS</h1>
+  <p><strong>From User Intent to Verified Action</strong></p>
+  <p>An intent-driven enterprise web platform for permission-aware planning, controlled business execution and independently verified results.</p>
+  <p><strong><a href="https://webintentos-klb6.onrender.com">Live Demo</a></strong> · <a href="#system-architecture">Architecture</a> · <a href="#key-features">Features</a> · <a href="#benchmark-results">Benchmark Results</a> · <a href="#getting-started">Getting Started</a></p>
+  <p>
+    <a href="https://webintentos-klb6.onrender.com"><img src="https://img.shields.io/badge/Live_Demo-Render-2563eb?style=flat-square" alt="Live Demo on Render"></a>
+    <img src="https://img.shields.io/badge/Regression_Tests-231_passed-15803d?style=flat-square" alt="231 regression tests passed">
+    <img src="https://img.shields.io/badge/SpectoV-National_Hackathon_2026-172554?style=flat-square" alt="SpectoV National Hackathon 2026">
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/React-19-149eca?style=flat-square" alt="React 19">
+    <img src="https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat-square" alt="TypeScript 5.9">
+    <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square" alt="FastAPI">
+    <img src="https://img.shields.io/badge/Python-3.13-3776ab?style=flat-square" alt="Python 3.13">
+    <img src="https://img.shields.io/badge/SQLite-003b57?style=flat-square" alt="SQLite">
+    <img src="https://img.shields.io/badge/Docker-2496ed?style=flat-square" alt="Docker">
+    <img src="https://img.shields.io/badge/Render-Free-262626?style=flat-square" alt="Render Free">
+  </p>
+</div>
 
-An enterprise operations web application that turns supported written objectives into reviewable, permission-aware plans and verifies their business results. Built for the Web Development track of **SpectoV National Hackathon 2026**, challenge **SNH-WD-05**. The assigned submission Project ID remains owner-supplied.
+![WebIntentOS enterprise dashboard with synthetic business summaries, payment outcomes and inventory alerts](docs/assets/screenshots/enterprise-dashboard.png)
 
-![Enterprise dashboard](benchmarks/screenshots/QA-dashboard.png)
+*Actual deployed application: a connected operations workspace backed by an isolated synthetic business dataset.*
 
-[Submission package](submission/README.md) · [Five-minute demo](docs/DEMO_VIDEO_SCRIPT.md) · [Measured results](docs/FINAL_EVALUATION_SUMMARY.md) · [Architecture](docs/RELEASE_ARCHITECTURE.md) · [AI disclosure](docs/AI_USE_DISCLOSURE.md)
+## Overview
 
-**Live Free demo:** [webintentos-klb6.onrender.com](https://webintentos-klb6.onrender.com). Task 07B independently verified HTTPS login, business workflows, role restrictions and mobile layout. See the [Free demo guide](docs/RENDER_FREE_DEMO.md) and [repair evidence](docs/TASK_07B_COMPLETION_REPORT.md). It uses isolated temporary synthetic data: sleep/restart can erase sessions, mutations and history. No paid plan or disk is used. The persistent candidate remains available separately.
+WebIntentOS transforms supported natural-language business objectives into permission-aware, dynamically planned and independently verified application workflows. Users describe what they want to accomplish, review the proposed actions and execute them without manually navigating every application step.
 
-## Problem and solution
+The deployed product combines a conventional enterprise workspace with an Intent Command Center and Workflow Intelligence Studio. Its interpreter uses a bounded deterministic grammar; runtime interpretation does not use a generative language model.
 
-Investigating a failed payment or assigning a ticket can require several screens, record lookups and knowledge of the allowed sequence. WebIntentOS lets a user state a supported objective, inspect its plan and execute through the same authorization gateway as conventional controls. Business verification and browser presentation have separate statuses, so a lost screen update does not imply a failed or duplicated write.
+Built for **SpectoV National Hackathon 2026**, Web Development track, challenge **SNH-WD-05**.
 
-The interpreter uses a bounded deterministic offline grammar. No trained language model, provider key or external payment service participates in execution. Unsupported requests can be rejected or clarified. Refunds are synthetic simulations only.
+## Contents
 
-## Key capabilities
+[Live Demo](#live-demo) · [Problem Statement](#problem-statement) · [Our Solution](#our-solution) · [Key Features](#key-features) · [Application Showcase](#application-showcase) · [How It Works](#how-it-works) · [System Architecture](#system-architecture) · [Workflow Planning](#workflow-planning) · [Security and Reliability](#security-and-reliability) · [Technology Stack](#technology-stack) · [Business Use Cases](#business-use-cases) · [Benchmark Results](#benchmark-results) · [Business Value](#business-value) · [Getting Started](#getting-started) · [Deployment](#deployment) · [Project Structure](#project-structure) · [Limitations and Future Roadmap](#limitations-and-future-roadmap) · [Author and Acknowledgments](#author-and-acknowledgments)
 
-- Database-backed dashboard, orders, payments, products, inventory, customers, support tickets and monthly reports/CSV.
-- Scoped entity clarification and actual bounded Dijkstra search over grounded actions and application state.
-- Manual and intent controls share registered actions, role/resource scope and current-state checks.
-- Exact refund confirmation, transactional idempotency and optimistic versions protect supported writes.
-- Workflow Intelligence Studio, step details, persisted history, Trust and Reliability evidence and explicit recovery.
-- Fresh database verification and allowlisted browser effects with rendered-result acknowledgment.
+## Live Demo
+
+### [Open WebIntentOS →](https://webintentos-klb6.onrender.com)
+
+The React frontend and FastAPI backend are hosted together under one HTTPS origin. All business records are synthetic, and financial actions are simulations: **no real payment or refund is performed**.
+
+| Demonstration role | Login ID | Scope |
+| --- | --- | --- |
+| Analyst | `analyst.a@webintent.example` | Business summaries, products, inventory and bounded reports |
+| Operations Manager | `ops.a@webintent.example` | Business investigation, ticket assignment and explicitly confirmed refund simulation |
+| Support Agent | `support.a@webintent.example` | Assigned support tickets and limited related context |
+
+Authorized demonstration credentials are supplied separately through private hackathon submission materials. Passwords are excluded from the public repository; administrator login is disabled for the public demo.
+
+**Render Free may take time to wake after inactivity.** Temporary data, sessions, workflow history, artifacts, audit and idempotency records may be lost after sleep, restart or redeployment. A missing demo database is safely initialized with fresh synthetic records. The fixture business clock is **5 December 2026, 12:00 Asia/Kolkata**.
+
+## Problem Statement
+
+Enterprise applications often require users to understand menus, locate records across modules and reconstruct the sequence needed to complete a business objective. Investigating a failed customer payment can involve finding an order, locating its payment and inspecting stored failure evidence. Search retrieves records, but completing a workflow also requires permission checks, accountability and proof that the intended result occurred.
+
+## Our Solution
+
+WebIntentOS interprets a supported objective into a structured goal, resolves scoped entities and validates trusted application context. A dynamic planner selects eligible registered actions; the execution gateway rechecks authorization, versions and any required confirmation before dispatch. An independent verifier reads persisted state to test the outcome, and the interface separately acknowledges the rendered result.
+
+The result is an application that carries out authorized business operations and exposes their evidence. Workflow, artifact and audit records persist in the local database; the public Free demo retains them only for that ephemeral database's lifetime.
+
+## Key Features
+
+| Capability | Implemented behavior |
+| --- | --- |
+| **Intent Command Center** | Supported business objectives, structured previews, scoped entity resolution, ambiguity clarification and role-aware command suggestions |
+| **Dynamic Workflow Planner** | Bounded Dijkstra state-space search, non-negative modeled costs, permission-aware transitions and validated context reuse |
+| **Workflow Intelligence Studio** | Actual sequential plan graph, interactive step inspector, action inputs/outputs, verification evidence, failed attempts and recovery details |
+| **Enterprise Business Modules** | Dashboard, orders, payments, products, inventory, customers, support, reports, actor-owned workflow history and audit views |
+| **Secure Business Execution** | Role/resource policy, exact sensitive-action confirmation, idempotency, transactional writes, optimistic concurrency and fresh-state verification |
+| **Professional User Experience** | Responsive layout, data-driven summaries, manual business controls, search/filtering, interactive results, CSV export and keyboard/focus improvements |
+
+## Application Showcase
+
+These are genuine captures of the **deployed HTTPS application**, using synthetic data. Click an image to inspect it at full resolution. The [asset provenance index](docs/assets/README.md) identifies each original capture; original evidence is preserved.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/intent-product-comparison.png" alt="Intent Command Center with verified product comparison and validated-context plan"><br><strong>Intent and context.</strong> A supported comparison objective uses validated product context to reduce modeled work.</td>
+    <td width="50%"><img src="docs/assets/screenshots/payment-investigation.png" alt="Verified failed-payment investigation showing the recorded payment failure reason"><br><strong>Payment investigation.</strong> The workflow retrieves the stored failure reason and verifies its result.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screenshots/workflow-studio-trust.png" alt="Workflow Intelligence Studio with sequential actions, selected step inspector and Trust and Reliability evidence"><br><strong>Studio, inspector and trust.</strong> Inspect registered actions, observed state and action-level evidence.</td>
+    <td><img src="docs/assets/screenshots/customer-clarification.png" alt="Customer clarification interface showing authorized candidates for an ambiguous customer name"><br><strong>Clarification.</strong> Ambiguous customer names require an explicit authorized choice.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/screenshots/refund-confirmation.png" alt="Exact confirmation dialog for an INR 500 synthetic refund with bound payment and reason"><br><strong>Controlled simulation.</strong> A sensitive synthetic refund pauses for exact confirmation.</td>
+    <td><img src="docs/assets/screenshots/net-receipts-report.png" alt="November net-receipts report generated from actual synthetic payment and refund records"><br><strong>Reports.</strong> Generate bounded net-receipts results and download an actual CSV artifact.</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/assets/screenshots/execution-history.png" alt="Actor-owned execution history with persisted workflow outcomes"><br><strong>Execution history.</strong> Reopen recorded workflows and inspect their outcomes within the database lifetime.</td>
+  </tr>
+</table>
+
+## How It Works
+
+1. Describe a supported business objective.
+2. The deterministic interpreter identifies its intent and parameters.
+3. The resolver finds relevant entities within the authenticated user's scope.
+4. The server validates current application state and reusable context.
+5. The planner searches for a feasible minimum modeled-cost workflow.
+6. The gateway checks current permissions, versions and required approvals.
+7. Registered handlers execute against business data.
+8. Independent verification checks observed persisted outcomes.
+9. The interface presents the result and acknowledges matching rendered effects.
+10. Execution, verification and audit evidence are recorded.
 
 ```mermaid
-flowchart LR
- U[Business user] --> UI[React workspace]
- UI --> API[FastAPI session / CSRF / scope]
- API --> IR[Offline interpreter and resolver]
- IR --> P[State registry and bounded Dijkstra]
- P --> E[Executor / registered-action gateway]
- API --> E
- E --> DB[(SQLite business state / workflows / artifacts / audits)]
- E --> V[Fresh-state verifier]
- V --> DB
- V --> UI
- UI --> ACK[Rendered-result acknowledgment]
- ACK --> API
+flowchart TD
+    Objective[Business objective] --> Resolve{Supported and unambiguous?}
+    Resolve -->|Ambiguous| Clarify[User chooses scoped entity]
+    Clarify --> Resolve
+    Resolve -->|Unsupported| Stop[Explain and stop]
+    Resolve -->|Yes| Plan[Validate context and plan]
+    Plan --> Gate{Authorized and current?}
+    Gate -->|Denied| Stop
+    Gate -->|Approval needed| Confirm[Exact user confirmation]
+    Confirm --> Gate
+    Gate -->|Ready| Execute[Dispatch registered action]
+    Execute --> Verify{Fresh postconditions hold?}
+    Verify -->|Yes| Present[Present and acknowledge result]
+    Present --> History[Record execution evidence]
+    Execute -->|Failure| Recover{Safe recovery available?}
+    Verify -->|No| Recover
+    Recover -->|Bounded retry or replan| Plan
+    Recover -->|Unsafe or exhausted| Partial[Stop with failure or partial evidence]
+    Partial --> History
 ```
 
-Stack: React 19, TypeScript, Vite, Lucide, FastAPI, Pydantic, SQLAlchemy, Alembic, Argon2 and SQLite. pytest, Vitest/Testing Library and Playwright/Edge verify behavior. [Exact versions and licenses](docs/DEPENDENCIES.md).
+A committed write is reconciled before any retry. Business verification and browser presentation have separate statuses, so a lost screen update does not justify repeating a financial simulation.
 
-## Native Windows quick start
+## System Architecture
 
-Tested with Windows 11, Python 3.13.6, Node 24.16.0 and npm 11.13.0. Edge is needed for browser tests. Docker is unnecessary. From PowerShell:
-
-```powershell
-cd B:\SpectoVX
-.\scripts\setup.ps1
-# Only for a NEW empty database; secure password prompt:
-.\scripts\seed.ps1
-.\scripts\start.ps1
+```mermaid
+flowchart TD
+    subgraph Browser[Browser]
+        UI[React enterprise workspace]
+    end
+    subgraph Service[Single Docker service on Render Free]
+        API[FastAPI session and CSRF boundary]
+        Interpreter[Deterministic intent interpreter]
+        Resolver[Scoped entity resolver]
+        State[Trusted state registry]
+        Planner[Permission-aware Dijkstra planner]
+        Registry[Registered action definitions]
+        Gateway[Approval and authorization gateway]
+        Engine[Sequential execution engine]
+        Business[Business action handlers]
+        DB[(SQLite synthetic database)]
+        Verifier[Independent fresh-state verifier]
+        History[Workflow and audit history]
+        API --> Interpreter --> Resolver --> State --> Planner
+        Registry --> Planner
+        Planner --> Gateway --> Engine --> Business --> DB
+        Registry --> Gateway
+        Engine --> Verifier
+        Verifier --> DB
+        Engine --> History
+        History --> DB
+    end
+    UI -->|Same-origin HTTPS JSON API| API
+    UI -->|Manual controls through shared gateway| API
+    API --> Gateway
+    Verifier -->|Typed result and allowed UI effects| API
+    API -->|JSON result| UI
+    UI -->|Rendered-result acknowledgment| API
 ```
 
-Setup creates the backend venv, installs locked dependencies, creates an ignored `.env` with a fresh secret if absent and applies migrations. Existing configuration and business records are preserved. Seed refuses populated databases. Python uses public PyPI; npm tries cache then its public registry. Respect organization-managed PowerShell policy.
+The built React assets are served by FastAPI. Planning never grants write authority: the shared gateway checks current server policy again at execution. There are no distributed workers, external AI models or payment services in the runtime. See the [implemented architecture](docs/RELEASE_ARCHITECTURE.md) for source boundaries and persistence details.
 
-**Existing workspace:** skip seeding. Run `scripts/passwords.ps1` if you need to set your own password. This guarded, explicitly invoked procedure updates seven recognized synthetic accounts and revokes sessions without changing business records. It refuses production/non-demo databases.
+## Workflow Planning
 
-The launcher checks dependencies, configuration, migrated database/accounts and ports. It starts both services, prints URLs and never resets data or terminates unrelated processes. `scripts/start.ps1 -CheckOnly` performs preflight without launching. Stop with `scripts/stop.ps1`. Logs and process identity records are ignored under `.tmp/native-launch/`.
+The planner operates over **S**, finite application states; **A**, registered grounded actions; **T**, valid state transitions; **C**, non-negative modeled action costs; and **G**, goal predicates. Dijkstra search returns the minimum-cost feasible sequence within the modeled state/depth bounds, subject to permissions and preconditions.
 
-| Service | Actual local URL |
+$$C(\pi) = \sum_{i=1}^{n} C(a_i)$$
+
+The search is bounded to **5,000 states, 12 actions and 500 ms**. Exhaustion returns an explicit bounded-search outcome. Modeled cost is an operation weight, not latency, monetary cost or measured user clicks; global optimality outside this evaluated model is not claimed.
+
+| Same product-comparison objective | Modeled cost |
+| --- | ---: |
+| Start from dashboard | 5 |
+| Reuse current, validated actor-owned Products context | 2 |
+| Reduction in this modeled example | **60%** |
+
+![Measured product-comparison modeled cost for dashboard, validated and invalidated contexts](benchmarks/charts/05-context-cost.png)
+
+*Measured context experiment: stale, missing or corrupt context requires retrieval; a changed permission denies planning. [Source observations](benchmarks/results/context_planning.json).*
+
+## Security and Reliability
+
+| Boundary | Safeguards |
 | --- | --- |
-| Application | http://localhost:5173 |
-| API / development OpenAPI | http://localhost:8000 / http://localhost:8000/docs |
-| Health / readiness | http://localhost:8000/health / http://localhost:8000/ready |
+| Authentication | Argon2 password hashes; HttpOnly cookie sessions; Secure cookies on the HTTPS deployment |
+| Request integrity | Exact Origin and per-session CSRF checks; strict typed action schemas |
+| Authorization | Server-side role and resource scope, scoped entity lookup and fresh checks at dispatch |
+| Sensitive execution | Approval bound to the exact action, payload and version; one-use confirmation for supported sensitive actions |
+| Business consistency | Transactional mutation/evidence commits, persisted idempotency and optimistic version checks |
+| Verification | Fresh database postconditions separate from browser-rendering acknowledgment |
+| Failure handling | At most two retries and two replans; committed outcomes reconciled before retry; failed attempts retained |
+| Accountability | Actor-owned history, action evidence and audits; correlated rejection auditing remains incomplete |
 
-Use `localhost` consistently for cookies and origins. Fallback: run `scripts/backend.ps1` and `scripts/frontend.ps1` in separate terminals, then Ctrl+C in each to stop.
+In a local or durable-storage deployment, evidence and idempotency survive process restarts with the database. **Render Free has ephemeral storage**, so these guarantees end when that database is lost. Audit records are not claimed to be tamper-proof, and no enterprise security certification is claimed. [Security design](docs/SECURITY_DESIGN.md) · [Validation and scope](docs/SECURITY_VALIDATION.md).
 
-## Demo accounts and safe recording
+## Technology Stack
 
-No shared plaintext password is published. Each synthetic account uses the password configured locally.
-
-| Exact email | Role |
+| Layer | Actual technologies |
 | --- | --- |
-| admin@webintent.example | Administrator |
-| ops.a@webintent.example | Operations Manager |
-| ops.b@webintent.example | Operations Manager |
-| support.a@webintent.example | Support Agent |
-| support.b@webintent.example | Support Agent |
-| analyst.a@webintent.example | Analyst |
-| analyst.b@webintent.example | Analyst |
+| Frontend | React 19, TypeScript 5.9, Vite 7, Lucide icons, native CSS |
+| Backend | Python 3.13, FastAPI, Pydantic/settings, Uvicorn |
+| Database and ORM | SQLite, SQLAlchemy 2 |
+| Database migrations | Alembic |
+| Workflow planning | Python state registry, action registry and bounded heap-based Dijkstra search |
+| Authentication and security | Argon2 via argon2-cffi, server-side sessions, CSRF, role/resource policy |
+| API communication | Browser Fetch API, typed JSON contracts; HTTPX in verification tooling |
+| Testing | pytest, Vitest, Testing Library, jsdom, Playwright with Microsoft Edge |
+| Benchmarking | Python/Node harnesses, JSON/CSV observations, independent bounded graph and SQL oracles |
+| Visualization | Native CSS workflow graph and dashboard graphics; Matplotlib/NumPy for offline benchmark charts; Mermaid documentation |
+| Containerization | Docker multi-stage build |
+| Cloud hosting | Render Free, single-origin HTTPS |
+| Version control | Git and GitHub |
 
-Stop existing servers, then use `scripts/start.ps1 -Demo` to record writes on a separate fixture. The first launch securely prompts for a password and creates `.tmp/task06-demo/recording.db`. Later launches preserve that state. For an existing recording fixture, `scripts/start.ps1 -Demo -SetDemoPassword` securely configures a new password. No fault injector or test-only HTTP control runs in this mode. [Recording and reset runbook](docs/DEMO_RUNBOOK.md).
+[Dependency versions and licenses](docs/DEPENDENCIES.md) · [Python lockfile](backend/requirements.lock.txt) · [Frontend lockfile](frontend/package-lock.json).
 
-## Supported objectives
+## Business Use Cases
 
-Enter one objective in **Business objective**, choose **Plan objective**, review the steps and choose **Execute workflow**. Refund simulation requires exact confirmation.
+Paste these supported commands into **Business objective**, choose **Plan objective**, inspect the steps and choose **Execute workflow**. Roles below are demonstrated permitted accounts, not an exhaustive policy matrix.
 
-| Exact objective | Suggested account |
-| --- | --- |
-| `Find why the payment for ORD-0101 failed` | ops.a |
-| `Compare SKU-001, SKU-002 and SKU-003` | analyst.a or ops.a |
-| `Show products below their reorder point` | analyst.a or ops.a |
-| `Export November 2026 net receipts report as CSV` | analyst.a |
-| `Open my unresolved tickets for customer CUS-007` | support.a |
-| `Show Asha Demo's tickets` | ops.a, then clarify |
-| `Assign TKT-002 to support agent B` | ops.a or admin |
-| `Simulate a refund of INR 500 for PAY-0102 because of a damaged item` | ops.a or admin |
+| Use case | Exact supported command | Demonstration role | Outcome |
+| --- | --- | --- | --- |
+| Failed-payment investigation | `Find why the payment for ORD-0101 failed` | Operations Manager | Stored failure reason and verified payment result |
+| Product comparison | `Compare SKU-001, SKU-002 and SKU-003` | Analyst / Operations Manager | Actual price and available-stock comparison |
+| Low-stock detection | `Show products below their reorder point` | Analyst / Operations Manager | Scoped low-stock result including SKU-004 |
+| Monthly net receipts | `Export November 2026 net receipts report as CSV` | Analyst | Bounded report and CSV artifact |
+| Scoped ticket lookup | `Open my unresolved tickets for customer CUS-007` | Support Agent | Assigned tickets within authorized scope |
+| Ambiguous customer | `Show Asha Demo's tickets` | Operations Manager | Explicit choice between authorized candidates |
+| Refund simulation | `Simulate a refund of INR 500 for PAY-0102 because of a damaged item` | Operations Manager | Exact approval followed by a **simulation-only** ledger entry |
+| Ticket assignment | `Assign TKT-002 to support agent B` | Operations Manager | Verified assignee change with version protection |
 
-An Analyst requesting the refund must receive a denial. Support users see assigned tickets and limited related context. Analysts cannot access customer/ticket detail. Manual forms use the same gateway.
+An Analyst requesting a refund is denied. Shared demo writes affect later walkthroughs until the ephemeral database resets. [Supported walkthrough](docs/QUICK_DEMO_COMMANDS.md).
 
-Comparison costs 5 from dashboard and 2 after validating a current actor-owned Products result. These are modeled operation weights. Route/selection alone cannot prove freshness. Reports use Asia/Kolkata boundaries with exclusive end dates. The fixture business clock stays at **5 December 2026, 12:00 Asia/Kolkata**, even when recorded later.
+## Benchmark Results
 
-## Actual evaluation
+Measured on **5 December 2026** using fixed synthetic fixtures and the unchanged evaluated application. Results below describe a controlled engineering benchmark, rather than a human usability study or a cloud performance test.
 
-Accepted Task 05 checkpoint: `1437068`. Evaluated application source: `57364f1`. Task 06 preserves application code and frozen benchmark evidence.
-
-| Measure | Observed result |
-| --- | --- |
-| Intent recognition | **21/30, 70%** |
-| Parameter exact match | **25/30, 83.33%** |
-| Scripted UI goals | **54/54** |
-| Manual / intent interactions | **111 / 96** |
-| Aggregate / median paired reduction | **13.51% / 0%** |
-| Returned optimal plans / total bounded cases | **60/60 / 129** |
+| Metric | Result |
+| --- | ---: |
+| Intent recognition accuracy | **70% (21/30)** |
+| Parameter exact match | **83.33% (25/30)** |
+| Scripted UI goal completion | **54/54** |
+| Traditional manual interactions | **111** |
+| Intent-based interactions | **96** |
+| Aggregate interaction reduction | **13.51%** |
+| Median paired interaction reduction | **0%** |
+| Optimal returned plans | **60/60** |
+| Bounded planner evaluation cases | **129** |
 | Forbidden requests blocked | **17/17** |
-| Correlated rejection audits | **3/17**, incomplete |
+| Correlated rejection audits | **3/17** |
 | Recoverable faults recovered | **5/5** |
-| Integrity agreement | **21/21**, zero false successes |
-| Accepted regression baseline | **199 backend + 22 frontend + 10 browser = 231**, build passed |
+| Business integrity checks | **21/21** |
+| False successes in integrity evaluation | **0** |
+| Regression tests passed | **231**: 199 backend + 22 frontend + 10 browser |
 
-The 90% recognition, 85% extraction and 30% median interaction-reduction proposals were missed. The same development agent authored the post-development corpus and froze labels before execution. This is a controlled scripted study with **zero human participants** and no measured human speedup. Returned-plan optimality is separate from 129 bounded outcomes, including no-path and budget exhaustion.
+The deterministic interpreter has bounded language coverage. The same development agent authored the post-development corpus and froze labels before execution; it is not an independent pre-development held-out corpus. All interaction trials were scripted, with **zero human participants**. The 90% recognition, 85% parameter accuracy and 30% median interaction-reduction targets were missed. Some simple flows require more intent interactions than manual ones. Returned-plan optimality covers the **60 returned plans**, with no-path and budget-exhaustion outcomes retained among all 129 cases. Rejection auditing remains partial.
 
-API sequence p95 spans **365.59–889.00 ms**, 30 samples per eight workflows, excluding auth/setup/human/UI. Real local HTTP read p95 was **22.29/96.12/207.83/412.66 ms** at 1/5/10/20 clients, 60 requests each, zero failures among 240 requests. Twenty-client p95 missed the 300 ms proposal. [Methods and all CSV/JSON/chart assets](benchmarks/README.md).
+### Latency and concurrency
 
-![Measured interaction reductions, including regressions](benchmarks/charts/04-interaction-reduction.png)
+API request-sequence p95 ranged from **365.59–889.00 ms**, with **30 samples for each of eight workflows** in a warmed local in-process harness. Authentication, fixture setup, human time and browser presentation are excluded. These are not public-cloud latency measurements.
 
-## Security, persistence and recovery
+| Concurrent local HTTP clients | Read requests | p95 latency | Failures |
+| ---: | ---: | ---: | ---: |
+| 1 | 60 | 22.29 ms | 0 |
+| 5 | 60 | 96.12 ms | 0 |
+| 10 | 60 | 207.83 ms | 0 |
+| 20 | 60 | 412.66 ms | 0 |
 
-Argon2 hashes, HttpOnly sessions, exact Origin and per-session CSRF protect mutations. The server supplies trusted role/scope facts. Protected writes recheck approval fields, current permissions and versions, then atomically commit business changes and execution/audit evidence. Persistent idempotency reconciles duplicate execution and lost postcommit responses. A missing browser acknowledgment leaves presentation pending. Reopen the result rather than submit a new financial request.
+All **240 local HTTP reads** completed; the 20-client p95 exceeded the proposed 300 ms target. [Latency observations](benchmarks/results/latency_summary.json) · [Load observations](benchmarks/results/concurrency_resources.json).
 
-Search limits: 5,000 states, 12 actions, 500 ms. Retry/replan limits: two each. Deadlines are cooperative. SQLite persists business data, workflows, report artifacts, approvals, idempotency and audit. Startup never reseeds or calls `create_all`.
+### Measured visualizations
 
-[Same-origin deployment preparation](docs/DEPLOYMENT.md) describes the persistent candidate. The actual [Task 07B public demo](docs/RENDER_FREE_DEMO.md) is now live on Render Free with ephemeral storage and independently verified HTTPS. Source was pushed to the owner-authorized repository. No paid hosting or hackathon submission occurred.
+<table>
+  <tr>
+    <td width="50%"><img src="benchmarks/charts/03-interaction-counts.png" alt="Measured manual versus intent interaction counts by scenario"><br><strong>Interaction counts.</strong> Gains and regressions across the scripted scenarios remain visible.</td>
+    <td width="50%"><img src="benchmarks/charts/02-recognition-parameters.png" alt="Measured intent recognition and parameter extraction results"><br><strong>Interpretation.</strong> Recognition and parameter accuracy include the missed targets.</td>
+  </tr>
+  <tr>
+    <td><img src="benchmarks/charts/07-execution-latency.png" alt="Measured API execution latency across eight benchmark workflows"><br><strong>Execution latency.</strong> Local request-sequence measurements, excluding human and browser time.</td>
+    <td><img src="benchmarks/charts/09-security-outcomes.png" alt="Security benchmark with blocked forbidden requests and incomplete correlated rejection auditing"><br><strong>Security outcomes.</strong> Blocking and correlated rejection auditing are separate measures.</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="benchmarks/charts/10-recovery-outcomes.png" alt="Measured recoverable faults and permanent safe-stop outcomes"><br><strong>Recovery.</strong> Recoverable faults and permanent safe stops retain their distinct denominators.</td>
+  </tr>
+</table>
 
-## Verify and explore
+Together with the context-cost chart above, these six figures are existing measured artifacts. [All fifteen PNG/SVG chart pairs](benchmarks/charts) · [Full benchmark report](docs/BENCHMARK_RESULTS.md) · [Evaluation summary](docs/FINAL_EVALUATION_SUMMARY.md) · [Reproduction instructions](benchmarks/README.md) · [Raw observations](benchmarks/raw) · [Result tables](benchmarks/results) · [Evaluation limitations](docs/KNOWN_LIMITATIONS.md).
 
-```powershell
-.\scripts\seed.ps1 -ValidateOnly
-.\scripts\test.ps1
-# Stop servers first; browser tests use isolated databases on ports 8000/5173:
-.\scripts\test.ps1 -Browser
-backend/.venv/Scripts/python.exe scripts/audit_secrets.py
-backend/.venv/Scripts/python.exe benchmarks/scripts/validate_artifacts.py
+### Deployment validation
+
+Separate deployment suites passed **38 Free-profile checks**, **22 persistent-profile checks** and **54 live browser checks**. These counts are reported separately from the 231-test regression suite and the 54 scripted evaluation goals; they are not a deduplicated combined test total. Actual live checks covered HTTPS, three role logins, records, context-sensitive planning, protected simulation, reports, Studio/history, role denial and responsive layout. A real service restart demonstrated data loss, safe fixture recovery and session invalidation. [Deployment guide and verification context](docs/RENDER_FREE_DEMO.md).
+
+## Business Value
+
+The demonstrated workflows address e-commerce operations, inventory review, customer support and business reporting. The same pattern—structured objectives, policy-aware planning and verified actions—could inform ERP tools, analytics workspaces and internal dashboards. These are potential application areas; no commercial organization deployment or measured business ROI is claimed.
+
+## Getting Started
+
+**[Open the live application](https://webintentos-klb6.onrender.com)** without installing anything. Use an authorized demonstration account and begin with a read-only command from the examples above.
+
+For development:
+
+```sh
+git clone https://github.com/KeyurPandya012/WebIntentOS.git
 ```
 
-Tests use separate fixtures. Browser regression refreshes historical screenshot paths. Frozen Task 05 captures remain in `benchmarks/`. [Final release verification](docs/TASK_06_COMPLETION_REPORT.md) · [Machine-readable release evidence](submission/release-verification.json).
+Follow the [developer setup guide](docs/DEVELOPER_SETUP.md) for verified Windows prerequisites, installation, safe initialization, local startup and testing.
 
-| Directory | Contents |
-| --- | --- |
-| `backend/app`, `backend/migrations` | Application and schema migrations |
-| `frontend/src` | Enterprise workspace and UI tests |
-| `backend/tests`, `frontend/e2e` | Security, integrity and genuine browser regression |
-| `scripts` | Setup, seed, password configuration, native launcher and release tooling |
-| `benchmarks` | Frozen datasets, raw/results, reproducible scripts, charts and captures |
-| `submission` | Exact asset index, diagrams, release checklist and dependency notices |
-| `docs` | Architecture, security, evaluation, presentation, demo and submission text |
+## Deployment
 
-## Limits and future scope
+The [live website](https://webintentos-klb6.onrender.com) uses a multi-stage Docker build: Vite produces the React frontend, and FastAPI serves those static assets and the API from one HTTPS origin. A single API worker uses an isolated synthetic SQLite database on **Render Free**.
 
-Limited paraphrase coverage, single-node SQLite, process-local throttling, sequential synchronous execution, cooperative deadlines, partial rejection auditing, owner-only history, capped reads and incomplete accessibility certification remain. Local static/configuration tests do not certify a deployed TLS service or enterprise capacity. [Known limitations](docs/KNOWN_LIMITATIONS.md).
+The free-demo profile automatically initializes a missing synthetic database and preserves an existing recognized one. Free storage is temporary; cold starts and resets can affect access and retained records. A separate persistent profile retains explicit durable-mount and first-initialization requirements for suitable environments. It is available as configuration, not a claim of persistent storage on the live Free instance. [Free deployment guide](docs/RENDER_FREE_DEMO.md) · [Persistent deployment guide](docs/DEPLOYMENT.md).
 
-Future work includes independently evaluated language coverage, complete rejection auditing, human usability research, accessibility review and separately validated production persistence/execution. No distributed architecture or runtime LLM integration is claimed.
+## Project Structure
 
-## AI and third-party disclosure
+```text
+WebIntentOS/
+├── backend/
+│   ├── app/              # API, auth, intents, planner, actions and execution
+│   ├── migrations/       # Alembic schema history
+│   └── tests/            # Backend, security and integrity regression
+├── frontend/
+│   ├── src/              # Enterprise workspace, Studio and UI tests
+│   └── e2e/              # Playwright browser regression
+├── deploy/               # Container bootstrap, profiles and deployment checks
+├── benchmarks/           # Datasets, raw observations, results and 15 chart pairs
+├── docs/
+│   └── assets/           # Public wordmark, selected captures and provenance
+├── scripts/              # Setup, migration, seed, launch and verification tools
+└── submission/           # Presentation assets, diagrams and dependency notices
+```
 
-Codex assisted implementation, tests, evaluation and release materials. The owner must verify and understand the work. Data comes from the deterministic synthetic generator. Product screenshots are genuine, and charts derive from measured artifacts. [Full disclosure](docs/AI_USE_DISCLOSURE.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md). Original project licensing remains the owner's decision. Upstream license terms continue to apply.
+## Limitations and Future Roadmap
+
+Current boundaries include bounded language interpretation, recognition/parameter accuracy below original targets, modest measured interaction savings, incomplete rejection auditing, single-node synchronous execution, SQLite write constraints and ephemeral public storage. Process-local throttling, cooperative deadlines, actor-owned history, capped reads and incomplete formal accessibility certification also remain. Public HTTPS functionality has been verified; enterprise capacity, comprehensive accessibility and production backup/restore operations have not been established. [Detailed evaluation-era limitations](docs/KNOWN_LIMITATIONS.md) · [Current deployment limits](docs/RENDER_FREE_DEMO.md).
+
+**Future improvements, not current functionality:** broader independently evaluated intent coverage; optional grounded language-model interpretation behind strict contracts; richer workflow optimization; PostgreSQL persistence; asynchronous/distributed execution; expanded authorization-aware rejection audits; accessibility review; and larger independent usability studies. Language coverage and audit gaps should be addressed before broader capability claims.
+
+## Author and Acknowledgments
+
+**[Keyur Pandya](https://github.com/KeyurPandya012)**<br>
+M.Sc. Data Science · Dhirubhai Ambani University
+
+Created for **SpectoV National Hackathon 2026**, **Web Development**, challenge **SNH-WD-05**.
+
+OpenAI Codex assisted implementation, testing, evaluation and documentation. Screenshots are genuine application captures, benchmark charts derive from measured data, and the public wordmark is an original code-authored vector. Historical development records remain available for transparency. [AI-use disclosure](docs/AI_USE_DISCLOSURE.md) · [Third-party notices](docs/THIRD_PARTY_NOTICES.md).
+
+No open-source license has been assigned to the original project; upstream dependencies retain their respective license terms.
