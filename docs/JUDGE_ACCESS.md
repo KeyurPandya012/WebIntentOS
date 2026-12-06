@@ -9,7 +9,7 @@
 | ops.a@webintent.example | Privately shared only for the synthetic protected-action walkthrough: assignment and explicitly confirmed simulation refund |
 | admin@webintent.example | Disabled in a freshly initialized public demo; no administrator credential shared |
 
-The owner chooses distinct private judge passwords in the host secret dashboard. No passwords appear in this repository. Share credentials through an owner-approved private judge channel, not the public README, screenshots or slide source. Support B remains an active assignment target with a random unretained password; Ops B and Analyst B start inactive. All records are generated synthetic examples, with no real payment provider.
+The owner has authorized publishing the dedicated Analyst demo password in the [README](../README.md#live-demo--demo-accounts). Operations Manager and Support Agent credentials remain private and are shared only through an owner-approved judge channel. No administrator, owner, local or infrastructure credential is published. Visitors sharing the Analyst login can see that account's workflows and reports; do not enter personal/confidential information. Support B remains an active assignment target with a random unretained password; Ops B and Analyst B start inactive. All records are synthetic, with no real payment provider. See the [public access policy](PUBLIC_DEMO_ACCESS.md).
 
 ## Suggested five-minute walkthrough after deployment
 

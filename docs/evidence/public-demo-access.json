@@ -1,0 +1,95 @@
+{
+  "live_access": {
+    "url": "https://webintentos-klb6.onrender.com",
+    "observed_utc": "2026-12-06T07:50:52.957257+00:00",
+    "dedicated_credentials_not_valid_for_any_local_owner_account": true,
+    "private_login_file_matches_configuration": true,
+    "roles": [
+      {
+        "email": "analyst.a@webintent.example",
+        "role": "analyst",
+        "login": 200,
+        "dashboard": 200,
+        "logout": 204,
+        "after_logout": 401
+      },
+      {
+        "email": "ops.a@webintent.example",
+        "role": "operations_manager",
+        "login": 200,
+        "dashboard": 200,
+        "logout": 204,
+        "after_logout": 401
+      },
+      {
+        "email": "support.a@webintent.example",
+        "role": "support_agent",
+        "login": 200,
+        "dashboard": 200,
+        "logout": 204,
+        "after_logout": 401
+      }
+    ],
+    "actual_render_environment_matches_dedicated_synthetic_profile": true,
+    "analyst_protected_actions_denied": true,
+    "administrator_unavailable_with_public_credential": true,
+    "live_login_throttle_statuses": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      429
+    ],
+    "status": "passed"
+  },
+  "public_analyst_browser_commands": {
+    "url": "https://webintentos-klb6.onrender.com",
+    "observed_utc": "2026-12-06T07:54:14.480Z",
+    "account": "analyst.a@webintent.example",
+    "commands": [
+      {
+        "command": "Compare SKU-001, SKU-002 and SKU-003",
+        "business_verified": true,
+        "rendered_result_acknowledged": true,
+        "artifact_kinds": [
+          "products.search",
+          "products.compare"
+        ]
+      },
+      {
+        "command": "Show products below their reorder point",
+        "business_verified": true,
+        "rendered_result_acknowledged": true,
+        "artifact_kinds": [
+          "inventory.low_stock"
+        ]
+      },
+      {
+        "command": "Export November 2026 net receipts report as CSV",
+        "business_verified": true,
+        "rendered_result_acknowledged": true,
+        "artifact_kinds": [
+          "reports.aggregate",
+          "reports.export"
+        ]
+      }
+    ],
+    "certificate_verification": true,
+    "logout_verified": true,
+    "status": "passed"
+  },
+  "review": {
+    "published_roles": [
+      "analyst"
+    ],
+    "elevated_credentials_kept_private": true,
+    "secret_scanner_exception_checks_passed": 12,
+    "repository_link_and_anchor_checks": 74,
+    "unchanged_benchmark_manifest_files": 141,
+    "owner_business_data_unchanged": true,
+    "application_and_deployed_configuration_unchanged": true,
+    "readme_outside_demo_section_and_contents_unchanged": true,
+    "existing_branding_screenshots_charts_disclosures_preserved": true
+  }
+}

@@ -21,7 +21,7 @@ When absent, cryptographic session/judge secrets are generated into `.runtime-se
 - Operations Manager: `ops.a@webintent.example` (private protected-action walkthrough only).
 - Support: `support.a@webintent.example`.
 
-Passwords are in the owner's ignored local **`.tmp/task07b-private/judge-login.txt`** and the authorized Render environment. Open the local file privately; do not copy it into GitHub, slides, screenshots or chat. That owner-facing text file excludes the server signing secret. Operational `judge-access.json` is also private and must never be shared. Do not publish an administrator credential. The public repository contains only names and generation logic, no actual judge password.
+The owner has authorized the dedicated Analyst password in the [public README](../README.md#live-demo--demo-accounts). Operations Manager and Support passwords remain in the ignored private login file and authorized Render environment; never publish those files or their contents. The owner-facing login text excludes the server signing secret, while operational `judge-access.json` remains private and must never be shared. No administrator, owner, local or infrastructure credential is published. The [public access policy](PUBLIC_DEMO_ACCESS.md) documents shared history, elevated-role risks and the exact Analyst-only secret-scan exception.
 
 ## Free hosting limits
 

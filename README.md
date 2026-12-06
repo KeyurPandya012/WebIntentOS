@@ -35,23 +35,38 @@ Built for **SpectoV National Hackathon 2026**, Web Development track, challenge 
 
 ## Contents
 
-[Live Demo](#live-demo) · [Problem Statement](#problem-statement) · [Our Solution](#our-solution) · [Key Features](#key-features) · [Application Showcase](#application-showcase) · [How It Works](#how-it-works) · [System Architecture](#system-architecture) · [Workflow Planning](#workflow-planning) · [Security and Reliability](#security-and-reliability) · [Technology Stack](#technology-stack) · [Business Use Cases](#business-use-cases) · [Benchmark Results](#benchmark-results) · [Business Value](#business-value) · [Getting Started](#getting-started) · [Deployment](#deployment) · [Project Structure](#project-structure) · [Limitations and Future Roadmap](#limitations-and-future-roadmap) · [Author and Acknowledgments](#author-and-acknowledgments)
+[Live Demo & Demo Accounts](#live-demo--demo-accounts) · [Problem Statement](#problem-statement) · [Our Solution](#our-solution) · [Key Features](#key-features) · [Application Showcase](#application-showcase) · [How It Works](#how-it-works) · [System Architecture](#system-architecture) · [Workflow Planning](#workflow-planning) · [Security and Reliability](#security-and-reliability) · [Technology Stack](#technology-stack) · [Business Use Cases](#business-use-cases) · [Benchmark Results](#benchmark-results) · [Business Value](#business-value) · [Getting Started](#getting-started) · [Deployment](#deployment) · [Project Structure](#project-structure) · [Limitations and Future Roadmap](#limitations-and-future-roadmap) · [Author and Acknowledgments](#author-and-acknowledgments)
 
-## Live Demo
+## Live Demo & Demo Accounts
 
 ### [Open WebIntentOS →](https://webintentos-klb6.onrender.com)
 
-The React frontend and FastAPI backend are hosted together under one HTTPS origin. All business records are synthetic, and financial actions are simulations: **no real payment or refund is performed**.
+**No registration or local installation is required.** Use the Analyst account below for general exploration. The React frontend and FastAPI backend are hosted together under one HTTPS origin.
 
-| Demonstration role | Login ID | Scope |
-| --- | --- | --- |
-| Analyst | `analyst.a@webintent.example` | Business summaries, products, inventory and bounded reports |
-| Operations Manager | `ops.a@webintent.example` | Business investigation, ticket assignment and explicitly confirmed refund simulation |
-| Support Agent | `support.a@webintent.example` | Assigned support tickets and limited related context |
+| Account role | Login email | Public demo password | Available capabilities |
+| --- | --- | --- | --- |
+| Analyst (recommended) | `analyst.a@webintent.example` | `aMkHQsDt8GVZYhV0dswkeZNJRcdvgHcI` | View dashboard, orders, payments, products and inventory; compare products, find low stock and generate/export bounded reports. No customer/ticket detail, refunds, assignment or account management. |
 
-Authorized demonstration credentials are supplied separately through private hackathon submission materials. Passwords are excluded from the public repository; administrator login is disabled for the public demo.
+This password is intentionally public and dedicated to the isolated synthetic demo. Operations Manager and Support Agent credentials remain private for authorized judge walkthroughs. Operations Managers can perform confirmed **simulated refunds and ticket assignments**; those capabilities are not granted to the public Analyst account. Administrator login is disabled in the public demo.
 
-**Render Free may take time to wake after inactivity.** Temporary data, sessions, workflow history, artifacts, audit and idempotency records may be lost after sleep, restart or redeployment. A missing demo database is safely initialized with fresh synthetic records. The fixture business clock is **5 December 2026, 12:00 Asia/Kolkata**.
+### Quick visitor guide
+
+1. [Open the live website](https://webintentos-klb6.onrender.com).
+2. Sign in with the public Analyst email and password above.
+3. Open the Intent Command Center using **Business objective** at the top of the workspace.
+4. Enter one of these supported commands:
+
+   - `Compare SKU-001, SKU-002 and SKU-003`
+   - `Show products below their reorder point`
+   - `Export November 2026 net receipts report as CSV`
+
+5. Choose **Plan objective** and inspect the generated workflow.
+6. Choose **Execute workflow** to run the permitted actions.
+7. Review the verified result; use **Inspect in Studio** for action-level evidence. Sign out when finished.
+
+**Shared public demo:** all customer, order and payment records are synthetic; financial operations are simulations only. Administrative access is restricted. Visitors sharing the Analyst login can see that account's workflow history and generated reports. Authorized elevated demo users may change permitted synthetic records, affecting later walkthroughs. Do not enter confidential or personal information. Shared login throttling or free-hosting quotas can temporarily affect access.
+
+**Render Free may take time to wake after inactivity.** Sessions, generated artifacts, demonstration changes, workflow history, audit and idempotency records may reset after sleep, restart or redeployment. A missing demo database is safely initialized with fresh synthetic records; storage is not permanent. The fixture business clock is **5 December 2026, 12:00 Asia/Kolkata**. [Public access policy and safeguards](docs/PUBLIC_DEMO_ACCESS.md).
 
 ## Problem Statement
 
